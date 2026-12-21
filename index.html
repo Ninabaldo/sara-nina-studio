@@ -224,6 +224,9 @@
 .public-detail-time{font-size:10px;color:#9b978c;letter-spacing:.03em}
 .public-detail-schedule small{font-size:9px;color:#aaa69b}
 
+
+.public-actions button.withdraw-approval{margin-left:auto;background:#fff;border-color:#e4d7d2;color:#8a5148}
+.public-actions button.withdraw-approval:hover{background:#f8eeeb}
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
@@ -852,7 +855,10 @@ function clientFeedbackMarkup(post){
  const status=f
   ?'<div class="public-current">'+clientText('Estat:','Estado:')+' <strong>'+esc(clientFeedbackLabel(f.decision))+'</strong>'+(f.comment?' · '+esc(f.comment):'')+'</div>'
   :'<div class="public-current">'+clientText('Encara no heu respost a aquesta publicació.','Todavía no habéis respondido a esta publicación.')+'</div>';
- return '<div class="public-response"><label for="client-comment-'+id+'">'+clientText('Comentari o nota','Comentario o nota')+'</label><textarea id="client-comment-'+id+'" placeholder="'+clientText('Escriviu què voldríeu canviar o afegir…','Escribid qué os gustaría cambiar o añadir…')+'">'+esc(f?.comment||'')+'</textarea><div class="public-actions"><button class="primary" onclick="submitClientFeedback(\''+id+'\',\'ok\',this)">OK</button><button class="request" onclick="submitClientFeedback(\''+id+'\',\'modify\',this)">'+clientText('Demanar modificacions','Solicitar modificaciones')+'</button><button onclick="submitClientFeedback(\''+id+'\',\'note\',this)">'+clientText('Afegir nota','Añadir nota')+'</button></div>'+status+'</div>';
+ const withdraw=f?.decision==='ok'
+  ?'<button type="button" class="withdraw-approval" data-withdraw-approval="'+id+'">'+clientText('Retirar OK','Retirar OK')+'</button>'
+  :'';
+ return '<div class="public-response"><label for="client-comment-'+id+'">'+clientText('Comentari o nota','Comentario o nota')+'</label><textarea id="client-comment-'+id+'" placeholder="'+clientText('Escriviu què voldríeu canviar o afegir…','Escribid qué os gustaría cambiar o añadir…')+'">'+esc(f?.comment||'')+'</textarea><div class="public-actions"><button class="primary" data-client-feedback="'+id+'" data-decision="ok">OK</button><button class="request" data-client-feedback="'+id+'" data-decision="modify">'+clientText('Demanar modificacions','Solicitar modificaciones')+'</button><button data-client-feedback="'+id+'" data-decision="note">'+clientText('Afegir nota','Añadir nota')+'</button>'+withdraw+'</div>'+status+'</div>';
 }
 function publicImageItemMarkup(src,title,index){
  const baseName=String(title||'imatge').trim().replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'imatge';
@@ -922,6 +928,12 @@ function bindClientPortalEvents(shell){
  shell.querySelectorAll('[data-close-client-post]').forEach(button=>button.addEventListener('click',closeClientPost));
  const languageSelect=shell.querySelector('#client-language-select');
  if(languageSelect)languageSelect.addEventListener('change',()=>setLanguage(languageSelect.value));
+ shell.addEventListener('click',event=>{
+  const feedbackButton=event.target.closest('[data-client-feedback]');
+  if(feedbackButton){submitClientFeedback(feedbackButton.dataset.clientFeedback,feedbackButton.dataset.decision,feedbackButton);return}
+  const withdrawButton=event.target.closest('[data-withdraw-approval]');
+  if(withdrawButton)withdrawClientApproval(withdrawButton.dataset.withdrawApproval,withdrawButton);
+ });
  const modal=shell.querySelector('#client-post-modal');
  if(modal)modal.addEventListener('click',event=>{if(event.target===modal)closeClientPost()});
 }
@@ -950,12 +962,33 @@ async function submitClientFeedback(postId,decision,button){
  try{
   const {data,error}=await supabaseClient.rpc('submit_client_feedback',{p_token:clientShareToken,p_post_id:postId,p_decision:decision,p_comment:comment});
   if(error)throw error;
-  const existing=(clientProposal.feedback||[]).findIndex(f=>f.postId===postId);
+  clientProposal.feedback=clientProposal.feedback||[];
+  const existing=clientProposal.feedback.findIndex(f=>f.postId===postId);
   if(existing>=0)clientProposal.feedback[existing]=data;else clientProposal.feedback.push(data);
-  renderPublicProposal();toast(clientText('Resposta enviada correctament.','Respuesta enviada correctamente.'));
+  const openId=clientOpenPostId;renderPublicProposal();if(openId)openClientPost(openId);
+  toast(clientText('Resposta enviada correctament.','Respuesta enviada correctamente.'));
  }catch(err){console.error(err);toast(err.message||clientText('No s’ha pogut enviar la resposta.','No se ha podido enviar la respuesta.'));button.disabled=false}
 }
-
+async function withdrawClientApproval(postId,button){
+ if(!confirm(clientText('Vols retirar l’aprovació d’aquesta publicació?','¿Quieres retirar la aprobación de esta publicación?')))return;
+ button.disabled=true;
+ try{
+  const {data,error}=await supabaseClient.rpc('clear_client_feedback',{p_token:clientShareToken,p_post_id:postId});
+  if(error)throw error;
+  if(data?.cleared){
+   clientProposal.feedback=(clientProposal.feedback||[]).filter(f=>!(f.postId===postId&&f.decision==='ok'));
+   const openId=clientOpenPostId;renderPublicProposal();if(openId)openClientPost(openId);
+   toast(clientText('Aprovació retirada. Pots tornar a marcar OK quan vulguis.','Aprobación retirada. Puedes volver a marcar OK cuando quieras.'));
+  }else{
+   toast(clientText('No hi havia cap OK per retirar.','No había ningún OK para retirar.'));
+   button.disabled=false;
+  }
+ }catch(err){
+  console.error(err);
+  toast(err.message||clientText('No s’ha pogut retirar l’aprovació.','No se ha podido retirar la aprobación.'));
+  button.disabled=false;
+ }
+}
 render();
 initLanguage();
 const mediaDropzone=document.querySelector('.media-upload-note');if(mediaDropzone){mediaDropzone.addEventListener('dragover',e=>{e.preventDefault();mediaDropzone.classList.add('drag-active')});mediaDropzone.addEventListener('dragleave',()=>mediaDropzone.classList.remove('drag-active'));mediaDropzone.addEventListener('drop',async e=>{e.preventDefault();mediaDropzone.classList.remove('drag-active');try{await uploadMediaFiles(e.dataTransfer.files)}catch(err){toast(err.message||'No s’han pogut pujar les imatges.')}})}initCloud();initCloud();
