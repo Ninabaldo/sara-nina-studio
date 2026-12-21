@@ -133,6 +133,81 @@
 @media(max-width:850px){.media-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.media-gallery,.media-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-upload-note{align-items:flex-start;flex-wrap:wrap}.media-upload-note label{margin-left:48px}.media-toolbar{align-items:flex-start;flex-direction:column}.media-toolbar input{width:100%}.media-picker-modal{padding:15px}.public-feed-grid{grid-template-columns:minmax(0,1fr);gap:14px}.public-feed-post .public-card-title{font-size:20px}}
 
+
+/* Client portal: visual profile grid and cleaner information hierarchy */
+.public-shell{max-width:1160px;padding:34px 34px 76px}
+.public-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 0 22px;border-bottom:1px solid #e8e5dd}
+.public-brand-block{display:flex;flex-direction:column;gap:6px;min-width:0}
+.public-brand{font:22px Georgia,serif;letter-spacing:.13em}
+.public-brand-caption{font-size:9px;letter-spacing:.2em;color:#9a978e}
+.public-header-actions{display:flex;align-items:center;gap:14px}
+.public-updated{display:flex;flex-direction:column;gap:3px;padding:8px 13px;border-left:1px solid #e8e5dd;font-size:10px;color:#777}
+.public-updated-label{font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:#a09c91}
+.public-language-picker{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #e8e5dd;border-radius:8px;background:#fff}
+.public-language-picker span{font-size:9px;color:#8a877e;text-transform:uppercase;letter-spacing:.1em}
+.public-language-picker .language-select{border:0;padding:2px 3px;min-width:42px}
+.public-hero{padding:34px 0 26px;max-width:760px}
+.public-hero-kicker{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#9a927f;margin-bottom:10px}
+.public-title{font:42px/1.12 Georgia,serif;font-weight:400;margin:0 0 12px}
+.public-intro{max-width:680px;color:#777;font-size:13px;line-height:1.65;white-space:pre-wrap;margin:0}
+.public-tabs{display:flex;gap:7px;margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid #e8e5dd}
+.public-tabs button{border:1px solid transparent;background:transparent;border-radius:7px;padding:9px 13px;font-size:11px;color:#777}
+.public-tabs button.active{background:#292923;border-color:#292923;color:#fff}
+.public-feed-toolbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;max-width:760px;margin:0 auto 12px}
+.public-feed-heading{font:19px Georgia,serif;font-weight:400;margin:0}
+.public-feed-count{font-size:10px;color:#9a978e}
+.public-feed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:760px;width:100%;margin:0 auto;align-items:start}
+.public-grid-tile{position:relative;display:block;width:100%;padding:0;border:0;background:#eeece6;aspect-ratio:1/1;overflow:hidden;cursor:pointer;text-align:left}
+.public-grid-tile>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.public-grid-tile:hover>img{transform:scale(1.035)}
+.public-grid-placeholder{width:100%;height:100%;display:grid;place-items:center;color:#aaa;font-size:11px}
+.public-grid-format{position:absolute;top:8px;right:8px;color:#fff;background:#252521b8;border-radius:4px;padding:4px 6px;font-size:10px;line-height:1}
+.public-grid-stack{position:absolute;top:8px;left:8px;color:#fff;background:#252521b8;border-radius:4px;padding:4px 6px;font-size:10px;line-height:1}
+.public-grid-overlay{position:absolute;inset:auto 0 0;padding:34px 10px 9px;background:linear-gradient(transparent,#000a);color:white;opacity:0;transition:opacity .2s}
+.public-grid-tile:hover .public-grid-overlay,.public-grid-tile:focus-visible .public-grid-overlay{opacity:1}
+.public-grid-overlay strong{display:block;font-size:11px;font-weight:500;line-height:1.35}
+.public-grid-overlay small{display:block;margin-top:3px;font-size:9px;opacity:.8}
+.public-post-modal{position:fixed;inset:0;z-index:100;background:#1f1e1bd9;display:flex;align-items:center;justify-content:center;padding:22px}
+.public-post-dialog{position:relative;width:min(980px,100%);max-height:92vh;overflow:auto;background:#fbfaf7;border-radius:13px;box-shadow:0 20px 70px #0003}
+.public-post-close{position:sticky;top:0;float:right;z-index:2;margin:10px 10px -44px 0;width:34px;height:34px;border:1px solid #e5e2d9;border-radius:50%;background:#fff;font-size:20px;color:#555}
+.public-detail-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);min-height:500px}
+.public-detail-media{padding:18px;background:#f0eee8;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px}
+.public-detail-image{display:block;overflow:hidden;border-radius:6px;background:#e5e2d9}
+.public-detail-image:first-child:nth-last-child(1){grid-column:1/-1}
+.public-detail-image img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.public-detail-copy{padding:34px 30px 28px;min-width:0}
+.public-detail-topline{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}
+.public-detail-content-title{font:29px/1.15 Georgia,serif;font-weight:400;margin:8px 0 14px}
+.public-detail-caption{font-size:13px;line-height:1.65;color:#5f5d56;white-space:pre-wrap;margin:12px 0}
+.public-detail-hashtags{font-size:12px;line-height:1.6;color:#877961;white-space:pre-wrap;margin:12px 0}
+.public-detail-copy .public-response{margin-top:22px;padding-top:18px}
+.public-detail-copy .public-response textarea{min-height:92px}
+@media(max-width:760px){
+ .public-shell{padding:22px 14px 54px}
+ .public-header{align-items:flex-start;gap:14px}
+ .public-header-actions{gap:8px}
+ .public-updated{display:none}
+ .public-title{font-size:34px}
+ .public-hero{padding:28px 0 22px}
+ .public-detail-layout{grid-template-columns:1fr}
+ .public-detail-media{padding:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .public-detail-copy{padding:22px 18px}
+ .public-feed-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .public-feed-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ .public-grid-format,.public-grid-stack{top:5px;padding:3px 4px;font-size:8px}
+ .public-grid-overlay{display:none}
+}
+@media(max-width:480px){
+ .public-shell{padding:20px 10px 46px}
+ .public-header{flex-direction:row}
+ .public-header-actions{width:auto;justify-content:flex-end}
+ .public-title{font-size:30px}
+ .public-post-modal{padding:8px}
+ .public-post-dialog{max-height:96vh}
+ .public-detail-content-title{font-size:25px}
+}
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
@@ -246,10 +321,8 @@ function setLanguage(language){
  currentLanguage=language==='es'?'es':'ca';
  localStorage.setItem(LANGUAGE_KEY,currentLanguage);
  document.documentElement.lang=currentLanguage;
- // El portal de clienta es bilingüe de manera nativa: es millor tornar-lo a
- // renderitzar amb les etiquetes de l'idioma triat que traduir-ne el DOM.
  if(clientProposal&&document.getElementById('client-shell')?.style.display==='block'){
-  renderPublicProposal();
+  const openId=clientOpenPostId;renderPublicProposal();if(openId)openClientPost(openId);
  }else{
   translateTree(document.body);
  }
@@ -763,17 +836,46 @@ async function downloadPublicImage(button){
   toast(clientText('No s’ha pogut descarregar directament. S’ha obert la imatge perquè la puguis desar.','No se pudo descargar directamente. Se ha abierto la imagen para que puedas guardarla.'));
  }finally{button.disabled=false;button.textContent=original}
 }
+function publicFeedTileMarkup(post){
+ const images=(post.images&&post.images.length?post.images:[post.image]).filter(Boolean);
+ const cover=images[0]||'';
+ const format=post.type==='Reel'?'▶':post.type==='Carrusel'?'▧':'▣';
+ return '<button type="button" class="public-grid-tile" data-client-post-id="'+esc(post.id)+'" aria-label="'+esc(post.title||clientText('Obrir publicació','Abrir publicación'))+'">'+
+  (cover?'<img src="'+esc(cover)+'" alt="'+esc(post.title||'')+'" loading="lazy">':'<span class="public-grid-placeholder">'+clientText('Sense imatge','Sin imagen')+'</span>')+
+  '<span class="public-grid-format">'+format+'</span>'+
+  (images.length>1?'<span class="public-grid-stack">▧ '+images.length+'</span>':'')+
+  '<span class="public-grid-overlay"><strong>'+esc(post.title||clientText('Sense títol','Sin título'))+'</strong><small>'+esc(clientStatusLabel(post.status))+'</small></span></button>';
+}
+function clientPostDetailMarkup(post){
+ const images=(post.images&&post.images.length?post.images:[post.image]).filter(Boolean);
+ const media=images.length?images.map(src=>'<a class="public-detail-image" href="'+esc(src)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(post.title||'')+'"></a>').join(''):'<div class="public-feed-no-image">'+clientText('Publicació sense imatge','Publicación sin imagen')+'</div>';
+ const date=(post.publishDate?esc(post.publishDate):clientText('Data pendent','Fecha pendiente'))+(post.publishTime?' · '+esc(post.publishTime):'');
+ return '<div class="public-detail-layout"><div class="public-detail-media">'+media+'</div><div class="public-detail-copy"><div class="public-detail-topline"><span class="public-meta">'+esc(post.type||'Post')+' · '+esc(post.category||clientText('Altres','Otros'))+'</span><span class="public-feed-format">'+esc(clientStatusLabel(post.status))+'</span></div><div class="public-meta">'+date+'</div><h2 class="public-detail-content-title">'+esc(post.title||clientText('Sense títol','Sin título'))+'</h2>'+(post.caption?'<p class="public-detail-caption">'+esc(post.caption)+'</p>':'')+(post.hashtags?'<p class="public-detail-hashtags">'+esc(post.hashtags)+'</p>':'')+clientFeedbackMarkup(post)+'</div></div>';
+}
+function openClientPost(id){
+ const post=(clientProposal?.posts||[]).find(p=>p.id===id);if(!post)return;
+ clientOpenPostId=id;
+ const modal=document.getElementById('client-post-modal'),body=document.getElementById('client-post-detail');
+ if(!modal||!body)return;
+ body.innerHTML=clientPostDetailMarkup(post);
+ modal.classList.remove('hidden');document.body.style.overflow='hidden';
+}
+function closeClientPost(){
+ const modal=document.getElementById('client-post-modal');
+ if(modal)modal.classList.add('hidden');
+ document.body.style.overflow='';clientOpenPostId=null;
+}
+function bindClientPortalEvents(shell){
+ shell.querySelectorAll('[data-client-post-id]').forEach(tile=>tile.addEventListener('click',()=>openClientPost(tile.dataset.clientPostId)));
+ shell.querySelectorAll('[data-client-tab]').forEach(button=>button.addEventListener('click',()=>switchClientTab(button.dataset.clientTab)));
+ shell.querySelectorAll('[data-close-client-post]').forEach(button=>button.addEventListener('click',closeClientPost));
+ const modal=shell.querySelector('#client-post-modal');
+ if(modal)modal.addEventListener('click',event=>{if(event.target===modal)closeClientPost()});
+}
 function renderPublicProposal(){
  const shell=document.getElementById('client-shell'),posts=clientProposal.posts||[];
  const updated=clientProposal.updatedAt?new Date(clientProposal.updatedAt).toLocaleDateString(currentLanguage==='es'?'es-ES':'ca-ES'):'';
- const cards=posts.map(p=>{
-  const imageList=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean);
-  const media=imageList.length
-   ?'<div class="public-feed-images '+(imageList.length>1?'multiple':'')+'">'+imageList.map((src,index)=>'<a class="public-feed-photo" href="'+esc(src)+'" target="_blank" rel="noopener" aria-label="'+clientText('Obrir imatge ','Abrir imagen ')+(index+1)+'"><img src="'+esc(src)+'" alt="'+esc(p.title||clientText('Publicació','Publicación'))+'"></a>').join('')+'</div>'
-   :'<div class="public-feed-no-image">'+clientText('Publicació sense imatge','Publicación sin imagen')+'</div>';
-  const publicationDate=(p.publishDate?esc(p.publishDate):clientText('Data pendent','Fecha pendiente'))+(p.publishTime?' · '+esc(p.publishTime):'');
-  return '<article class="public-card public-feed-post"><header class="public-feed-post-head"><div><div class="public-feed-account">SARA &amp; NINA STUDIO</div><div class="public-feed-account-sub">'+esc(p.category||clientProposal.projectName||clientText('Contingut','Contenido'))+' · '+esc(publicationDate)+'</div></div><span class="public-feed-format">'+esc(p.type||'Post')+'</span></header>'+media+'<div class="public-card-info"><div class="public-meta">'+esc(clientStatusLabel(p.status))+'</div><h2 class="public-card-title">'+esc(p.title||clientText('Sense títol','Sin título'))+'</h2>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+clientFeedbackMarkup(p)+'</div></article>';
- }).join('');
+ const cards=posts.map(publicFeedTileMarkup).join('');
  const rows=posts.map(p=>{
   const imageList=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean);
   const images=imageList.map((src,index)=>publicImageItemMarkup(src,p.title,index)).join('');
@@ -786,15 +888,15 @@ function renderPublicProposal(){
   return '<article class="public-gallery-post"><div class="public-gallery-post-head"><h3>'+esc(p.title||clientText('Sense títol','Sin título'))+'</h3><span class="public-meta">'+imageList.length+' · '+esc(p.type||'Post')+'</span></div><div class="public-gallery-grid">'+images+'</div></article>';
  }).join('');
  const gallery=galleryPosts||'<p class="public-notfound">'+clientText('Encara no hi ha imatges a la galeria.','Todavía no hay imágenes en la galería.')+'</p>';
- const fallbackTitle=clientText('Proposta de contingut','Propuesta de contenido');
- let title=clientProposal.title||fallbackTitle;
+ let title=clientProposal.title||clientText('Proposta de contingut','Propuesta de contenido');
  if(title==='Proposta de contingut')title=clientText('Proposta de contingut','Propuesta de contenido');
  else if(title.startsWith('Proposta de contingut · '))title=clientText('Proposta de contingut · ','Propuesta de contenido · ')+title.slice('Proposta de contingut · '.length);
  const defaultIntroCa="Hem preparat aquesta selecció d’idees i continguts per al perfil d’Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.";
  const defaultIntroEs="Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos los datos en la lista.";
  let intro=clientProposal.intro||clientText(defaultIntroCa,defaultIntroEs);
  if(intro===defaultIntroCa)intro=clientText(defaultIntroCa,defaultIntroEs);
- shell.innerHTML='<header class="public-header"><div><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-kicker">'+clientText('Proposta de contingut · ','Propuesta de contenido · ')+esc(clientProposal.projectName||'')+'</div></div><div class="public-header-right"><select class="language-select" id="client-language-select" aria-label="'+clientText('Idioma','Idioma')+'" onchange="setLanguage(this.value)"><option value="ca" '+(currentLanguage==='ca'?'selected':'')+'>CAT</option><option value="es" '+(currentLanguage==='es'?'selected':'')+'>ES</option></select><div class="public-updated">'+(updated?clientText('Actualitzada el ','Actualizada el ')+esc(updated):'')+'</div></div></header><h1 class="public-title">'+esc(title)+'</h1><p class="public-intro">'+esc(intro)+'</p><div class="public-tabs"><button class="active" data-tab="feed" onclick="switchClientTab(\'feed\')">'+clientText('Feed visual','Feed visual')+'</button><button data-tab="list" onclick="switchClientTab(\'list\')">'+clientText('Llista de publicacions','Lista de publicaciones')+'</button><button data-tab="gallery" onclick="switchClientTab(\'gallery\')">'+clientText('Galeria','Galería')+'</button></div><section id="public-feed" class="public-feed-grid">'+(cards||'<p>'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</section><section id="public-list" class="public-list hidden">'+(rows||'<p>'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</section><section id="public-gallery-view" class="hidden">'+gallery+'</section><footer class="public-footer">SARA &amp; NINA STUDIO · '+clientText('ESPAI DE REVISIÓ DE CONTINGUTS','ESPACIO DE REVISIÓN DE CONTENIDOS')+'</footer>';
+ shell.innerHTML='<header class="public-header"><div class="public-brand-block"><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-brand-caption">'+clientText('CONTINGUT I ESTRATÈGIA','CONTENIDO Y ESTRATEGIA')+'</div></div><div class="public-header-actions"><div class="public-updated"><span class="public-updated-label">'+clientText('Darrera actualització','Última actualización')+'</span><strong>'+esc(updated||'—')+'</strong></div><label class="public-language-picker"><span>'+clientText('Idioma','Idioma')+'</span><select class="language-select" id="client-language-select" aria-label="'+clientText('Idioma','Idioma')+'"><option value="ca" '+(currentLanguage==='ca'?'selected':'')+'>CAT</option><option value="es" '+(currentLanguage==='es'?'selected':'')+'>ES</option></select></label></div></header><section class="public-hero"><div class="public-hero-kicker">'+clientText('PROPOSTA DE CONTINGUT','PROPUESTA DE CONTENIDO')+' · '+esc(clientProposal.projectName||'')+'</div><h1 class="public-title">'+esc(title)+'</h1><p class="public-intro">'+esc(intro)+'</p></section><nav class="public-tabs"><button class="active" data-client-tab="feed">'+clientText('Feed visual','Feed visual')+'</button><button data-client-tab="list">'+clientText('Llista de publicacions','Lista de publicaciones')+'</button><button data-client-tab="gallery">'+clientText('Galeria','Galería')+'</button></nav><section id="public-feed"><div class="public-feed-toolbar"><h2 class="public-feed-heading">'+clientText('Vista del perfil','Vista del perfil')+'</h2><span class="public-feed-count">'+posts.length+' '+clientText('publicacions','publicaciones')+'</span></div><div class="public-feed-grid">'+(cards||'<p class="public-notfound">'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</div></section><section id="public-list" class="public-list hidden">'+(rows||'<p>'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</section><section id="public-gallery-view" class="hidden">'+gallery+'</section><div id="client-post-modal" class="public-post-modal hidden"><div class="public-post-dialog"><button class="public-post-close" type="button" data-close-client-post aria-label="'+clientText('Tancar','Cerrar')+'">×</button><div id="client-post-detail"></div></div></div><footer class="public-footer">SARA &amp; NINA STUDIO · '+clientText('ESPAI DE REVISIÓ DE CONTINGUTS','ESPACIO DE REVISIÓN DE CONTENIDOS')+'</footer>';
+ bindClientPortalEvents(shell);
 }
 async function submitClientFeedback(postId,decision,button){
  const box=button.closest('.public-response'),input=box?.querySelector('textarea'),comment=(input?.value||'').trim();
