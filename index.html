@@ -71,6 +71,16 @@
  .public-image-tools a,.public-image-tools button{font-size:8px}
 }
 
+/* Client image gallery */
+.public-gallery-post{background:#fff;border:1px solid #e8e5dd;border-radius:10px;padding:14px;margin-bottom:12px}
+.public-gallery-post-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.public-gallery-post-head h3{font:19px Georgia,serif;font-weight:400;margin:0}
+.public-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.public-gallery-grid .public-image-open img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.public-gallery-grid .public-image-tools{margin-top:5px}
+@media(max-width:760px){.public-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.public-gallery-post{padding:11px}}
+@media(max-width:480px){.public-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.public-gallery-post-head h3{font-size:17px}}
+
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
@@ -111,7 +121,9 @@ const CA_ES={
 Object.assign(CA_ES,{
  'Obrir':'Abrir','Descarregar':'Descargar','Descarregant…':'Descargando…',
  'Imatge descarregada':'Imagen descargada',
- 'No s’ha pogut descarregar directament. S’ha obert la imatge perquè la puguis desar.':'No se pudo descargar directamente. Se ha abierto la imagen para que puedas guardarla.'
+ 'No s’ha pogut descarregar directament. S’ha obert la imatge perquè la puguis desar.':'No se pudo descargar directamente. Se ha abierto la imagen para que puedas guardarla.',
+ 'Galeria':'Galería','Imatges de les publicacions':'Imágenes de las publicaciones',
+ 'Encara no hi ha imatges a la galeria.':'Todavía no hay imágenes en la galería.'
 });
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
 let currentLanguage=localStorage.getItem(LANGUAGE_KEY)||'ca';
@@ -606,7 +618,8 @@ async function initClientView(token){
  }catch(err){console.error(err);shell.innerHTML='<div class="public-notfound"><h1>No s’ha pogut obrir la proposta</h1><p>Torneu-ho a provar més tard o contacteu amb Sara &amp; Nina Studio.</p></div>'}
 }
 function switchClientTab(tab){
- document.getElementById('public-feed').classList.toggle('hidden',tab!=='feed');document.getElementById('public-list').classList.toggle('hidden',tab!=='list');
+ const sections={feed:'public-feed',list:'public-list',gallery:'public-gallery-view'};
+ for(const [key,id] of Object.entries(sections))document.getElementById(id)?.classList.toggle('hidden',tab!==key);
  document.querySelectorAll('.public-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
 }
 function clientFeedbackMarkup(post){
@@ -653,7 +666,14 @@ function renderPublicProposal(){
   const images=imageList.map((src,index)=>publicImageItemMarkup(src,p.title,index)).join('');
   return '<article class="public-row"><div class="public-row-media">'+(images||'')+'</div><div class="public-row-content"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+clientFeedbackMarkup(p)+'</div></article>';
  }).join('');
- shell.innerHTML='<header class="public-header"><div><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-kicker">Proposta de contingut · '+esc(clientProposal.projectName||'')+'</div></div><div class="public-header-right"><select class="language-select" id="client-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><div class="public-updated">'+(updated?'Actualitzada el '+esc(updated):'')+'</div></div></header><h1 class="public-title">'+esc(clientProposal.title||'Proposta de contingut')+'</h1><p class="public-intro">'+esc(clientProposal.intro||'')+'</p><div class="public-tabs"><button class="active" data-tab="feed" onclick="switchClientTab(\'feed\')">Feed visual</button><button data-tab="list" onclick="switchClientTab(\'list\')">Llista de publicacions</button></div><section id="public-feed" class="public-feed-grid">'+(cards||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><section id="public-list" class="public-list hidden">'+(rows||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><footer class="public-footer">SARA &amp; NINA STUDIO · ESPAI DE REVISIÓ DE CONTINGUTS</footer>';
+ const galleryPosts=posts.map(p=>{
+  const imageList=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean);
+  if(!imageList.length)return '';
+  const images=imageList.map((src,index)=>publicImageItemMarkup(src,p.title,index)).join('');
+  return '<article class="public-gallery-post"><div class="public-gallery-post-head"><h3>'+esc(p.title||'Sense títol')+'</h3><span class="public-meta">'+imageList.length+' · '+esc(p.type||'Post')+'</span></div><div class="public-gallery-grid">'+images+'</div></article>';
+ }).join('');
+ const gallery=galleryPosts||'<p class="public-notfound">Encara no hi ha imatges a la galeria.</p>';
+ shell.innerHTML='<header class="public-header"><div><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-kicker">Proposta de contingut · '+esc(clientProposal.projectName||'')+'</div></div><div class="public-header-right"><select class="language-select" id="client-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><div class="public-updated">'+(updated?'Actualitzada el '+esc(updated):'')+'</div></div></header><h1 class="public-title">'+esc(clientProposal.title||'Proposta de contingut')+'</h1><p class="public-intro">'+esc(clientProposal.intro||'')+'</p><div class="public-tabs"><button class="active" data-tab="feed" onclick="switchClientTab(\'feed\')">Feed visual</button><button data-tab="list" onclick="switchClientTab(\'list\')">Llista de publicacions</button><button data-tab="gallery" onclick="switchClientTab(\'gallery\')">Galeria</button></div><section id="public-feed" class="public-feed-grid">'+(cards||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><section id="public-list" class="public-list hidden">'+(rows||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><section id="public-gallery-view" class="hidden">'+gallery+'</section><footer class="public-footer">SARA &amp; NINA STUDIO · ESPAI DE REVISIÓ DE CONTINGUTS</footer>';
 }
 async function submitClientFeedback(postId,decision,button){
  const box=button.closest('.public-response'),input=box?.querySelector('textarea'),comment=(input?.value||'').trim();
