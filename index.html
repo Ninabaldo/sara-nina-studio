@@ -901,7 +901,7 @@ function renderTaskBoard(){
  });
 }
 function openBoardColumn(id){
- const column=state.boardColumns.find(item=>item.id===id)||{title:''};
+ const column=state.boardColumns.find(item=>item.id===id&&item.projectId===state.activeProjectId)||{title:''};
  boardEditingColumnId=id||null;
  let body='<form id="board-column-form" onsubmit="return false"><div class="field"><label>'+boardText('Nom de la llista','Nombre de la lista')+'</label><input name="title" value="'+esc(column.title)+'" maxlength="60" required autofocus placeholder="'+boardText('Ex. En revisió, Idees de campanya...','Ej. En revisión, Ideas de campaña...')+'"></div>';
  body+='<div class="modalactions"><button type="button" class="btn light" onclick="closeModal()">'+boardText('Cancel·lar','Cancelar')+'</button><button type="button" class="btn" onclick="saveBoardColumnClick(this)">'+boardText('Guardar llista','Guardar lista')+'</button></div></form>';
@@ -912,7 +912,7 @@ async function saveBoardColumnClick(button){
  const title=(form.querySelector('[name="title"]')?.value||'').trim();
  if(!title){form.querySelector('[name="title"]')?.focus();return}
  const previous=state.boardColumns.map(column=>({...column}));
- const old=state.boardColumns.find(column=>column.id===boardEditingColumnId);
+ const old=state.boardColumns.find(column=>column.id===boardEditingColumnId&&column.projectId===state.activeProjectId);
  if(old)old.title=title;
  else{
   const columns=activeBoardColumns();
@@ -923,7 +923,7 @@ async function saveBoardColumnClick(button){
  catch(error){state.boardColumns=previous;button.disabled=false;button.textContent=boardText('Guardar llista','Guardar lista');toast(boardText('No s’ha pogut desar la llista.','No se ha podido guardar la lista.'))}
 }
 async function deleteBoardColumn(id){
- const column=state.boardColumns.find(item=>item.id===id),columns=activeBoardColumns();
+ const column=state.boardColumns.find(item=>item.id===id&&item.projectId===state.activeProjectId),columns=activeBoardColumns();
  if(!column)return;
  if(columns.length<=1){toast(boardText('El tauler ha de tenir almenys una llista.','El tablero debe tener al menos una lista.'));return}
  if(!confirm(boardText('Eliminar aquesta llista? Les targetes passaran a la primera llista restant.','¿Eliminar esta lista? Las tarjetas pasarán a la primera lista restante.')))return;
