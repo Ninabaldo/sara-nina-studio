@@ -415,6 +415,13 @@ async function restoreState(){
  }catch(err){console.error('Error carregant l’espai de treball:',err);toast('No s’ha pogut obrir l’emmagatzematge del navegador.')}
 }
 function setCloudStatus(message){const el=document.getElementById('cloudstatus');if(el)el.textContent=message}
+function withTimeout(promise,ms,message){
+ let timer;
+ return Promise.race([
+  Promise.resolve(promise),
+  new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms)})
+ ]).finally(()=>clearTimeout(timer));
+}
 function showAuth(message=''){
  document.getElementById('app-shell').style.display='none';document.getElementById('authscreen').style.display='flex';
  document.getElementById('autherror').textContent=message;
