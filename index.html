@@ -184,6 +184,16 @@ Object.assign(CA_ES,{
  'Galeria':'Galería','Imatges de les publicacions':'Imágenes de las publicaciones','Seleccionar des de la galeria':'Seleccionar desde la galería','Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.':'Biblioteca compartida de imágenes. Súbelas una vez y reutilízalas en cualquier publicación.','＋ Pujar imatges':'＋ Subir imágenes','Cercar per nom…':'Buscar por nombre…','Arrossega imatges aquí o selecciona-les des del teu ordinador':'Arrastra imágenes aquí o selecciónalas desde tu ordenador','Seleccionar fitxers':'Seleccionar archivos','Afegir selecció':'Añadir selección','Tria una o diverses imatges de la biblioteca.':'Elige una o varias imágenes de la biblioteca.','Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.':'Sube las primeras desde el ordenador o añádelas desde una publicación.','No hi ha cap imatge amb aquest nom.':'No hay imágenes con ese nombre.','Carregant imatges…':'Cargando imágenes…','Pujant ':'Subiendo ',' de ':' de ','imatge(s) pujades correctament.':'imagen(es) subidas correctamente.','imatge(s) afegida(es) a la publicació.':'imagen(es) añadida(s) a la publicación.','Imatge eliminada de la galeria.':'Imagen eliminada de la galería.','No s’ha pogut carregar la galeria.':'No se ha podido cargar la galería.','No s’ha pogut pujar el fitxer.':'No se pudo subir el archivo.','La galeria està buida. Tanca aquesta finestra i puja imatges a la galeria.':'La galería está vacía. Cierra esta ventana y sube imágenes a la galería.',
  'Encara no hi ha imatges a la galeria.':'Todavía no hay imágenes en la galería.'
 });
+Object.assign(CA_ES,{
+ 'Publicació sense imatge':'Publicación sin imagen',
+ 'Data pendent':'Fecha pendiente',
+ 'Contingut':'Contenido',
+ 'Altres':'Otros',
+ 'Publicació sense títol':'Publicación sin título',
+ 'Actualitzada el':'Actualizada el',
+ 'Proposta de contingut':'Propuesta de contenido',
+ 'Espai de revisió de continguts':'Espacio de revisión de contenidos'
+});
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
 let currentLanguage=localStorage.getItem(LANGUAGE_KEY)||'ca';
 function translateTextNode(node){
@@ -245,6 +255,10 @@ function initLanguage(){
  document.querySelectorAll('.language-select').forEach(el=>el.value=currentLanguage);
  if(!languageObserver){
   languageObserver=new MutationObserver(records=>{
+   // Els components dinàmics es generen en català. Quan la interfície és en castellà,
+   // traduïm els nodes nous una sola vegada; en català no fem la traducció inversa,
+   // perquè podria convertir textos propis de la clienta.
+   if(currentLanguage!=='es')return;
    for(const record of records){
     for(const node of record.addedNodes||[])if(node.nodeType===1||node.nodeType===3){
      if(node.nodeType===3)translateTextNode(node);else translateTree(node);
