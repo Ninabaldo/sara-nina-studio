@@ -175,7 +175,7 @@ function showAuth(message=''){
  document.getElementById('app-shell').style.display='none';document.getElementById('authscreen').style.display='flex';
  document.getElementById('autherror').textContent=message;
 }
-async function signOut(){if(supabaseClient)await supabaseClient.auth.signOut();remoteReady=false;currentUser=null;if(remoteChannel)supabaseClient.removeChannel(remoteChannel);if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);showAuth('Has tancat la sessió.')}
+async function signOut(){if(supabaseClient)await supabaseClient.auth.signOut();remoteReady=false;currentUser=null;if(remoteChannel)supabaseClient.removeChannel(remoteChannel);if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);if(mediaRealtimeChannel)supabaseClient.removeChannel(mediaRealtimeChannel);showAuth('Has tancat la sessió.')}
 async function loadCloudWorkspace(){
  setCloudStatus('Sincronitzant…');
  const {data,error}=await supabaseClient.from('studio_workspace').select('data').eq('id','main').maybeSingle();
@@ -191,6 +191,8 @@ async function loadCloudWorkspace(){
  }).subscribe();
  if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);
  remoteFeedbackChannel=supabaseClient.channel('studio-client-feedback-live').on('postgres_changes',{event:'*',schema:'public',table:'studio_client_snapshot'},async()=>{await loadClientFeedback()}).subscribe();
+ if(mediaRealtimeChannel)supabaseClient.removeChannel(mediaRealtimeChannel);
+ mediaRealtimeChannel=supabaseClient.channel('studio-media-library-live').on('postgres_changes',{event:'*',schema:'public',table:'studio_media_library'},async()=>{if(!document.getElementById('view-media').classList.contains('hidden'))await loadMediaLibrary();if(document.getElementById('media-picker-back').classList.contains('show'))await refreshMediaPicker()}).subscribe();
 }
 async function onAuthenticated(user){
  const email=(user.email||'').toLowerCase();
@@ -232,6 +234,121 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dat
 function render(){renderProjectControls();renderPosts();renderFeed()}
 function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' notes';let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
 el.querySelectorAll('.note').forEach(card=>{card.addEventListener('dragstart',()=>dragId=card.dataset.id);card.addEventListener('dragover',e=>e.preventDefault());card.addEventListener('drop',e=>{e.preventDefault();let target=card.dataset.id;let a=state.notes.findIndex(x=>x.id===dragId),b=state.notes.findIndex(x=>x.id===target);if(a>-1&&b>-1){let [it]=state.notes.splice(a,1);state.notes.splice(b,0,it);save()}})})}
+
+function mediaPublicUrl(path){return supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl}
+function prettyFileSize(bytes){const n=Number(bytes)||0;if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(0)+' KB';return (n/(1024*1024)).toFixed(1)+' MB'}
+function prettyMediaDate(value){if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString('ca-ES')}
+async function registerMediaObject(path,fileName,mimeType,fileSize,projectId=state.activeProjectId){
+ const {data,error}=await supabaseClient.from('studio_media_library').insert({
+  project_id:projectId,storage_path:path,file_name:fileName,mime_type:mimeType||'image/jpeg',file_size:fileSize||0,uploaded_by:currentUser?.email||''
+ }).select().single();
+ if(error)throw error;
+ return {...data,url:mediaPublicUrl(path)};
+}
+function safeMediaFileName(name){
+ const raw=String(name||'image').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+ return (raw||'image').slice(-100);
+}
+async function loadMediaLibrary(){
+ if(!supabaseClient||!currentUser||!remoteReady)return;
+ const el=document.getElementById('media-gallery');if(el)el.innerHTML='<div class="media-empty">Carregant imatges…</div>';
+ const {data,error}=await supabaseClient.from('studio_media_library').select('*').eq('project_id',state.activeProjectId).order('created_at',{ascending:false});
+ if(error)throw error;
+ mediaItems=(data||[]).map(item=>({...item,url:mediaPublicUrl(item.storage_path)}));
+ const brand=document.getElementById('media-brand-label');if(brand)brand.textContent=' · '+activeProject().name;
+ renderMediaGrid();
+}
+function renderMediaGrid(){
+ const el=document.getElementById('media-gallery');if(!el)return;
+ const search=(document.getElementById('media-search')?.value||'').trim().toLowerCase();
+ const filtered=mediaItems.filter(item=>!search||item.file_name.toLowerCase().includes(search));
+ const count=document.getElementById('media-count');if(count)count.textContent=mediaItems.length+' '+(mediaItems.length===1?'imatge':'imatges');
+ if(!filtered.length){el.innerHTML='<div class="media-empty">'+(search?'No hi ha cap imatge amb aquest nom.':'Encara no hi ha imatges a la biblioteca d’aquesta marca. Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.')+'</div>';return}
+ el.innerHTML=filtered.map(item=>'<article class="media-card"><img class="media-card-image" src="'+esc(item.url)+'" alt="'+esc(item.file_name)+'" loading="lazy"><div class="media-card-info"><div class="media-card-name" title="'+esc(item.file_name)+'">'+esc(item.file_name)+'</div><div class="media-card-meta">'+prettyFileSize(item.file_size)+' · '+prettyMediaDate(item.created_at)+'</div><div class="media-card-actions"><button type="button" onclick="downloadMedia(\''+item.id+'\')">Descarregar</button><button type="button" class="danger" onclick="deleteMedia(\''+item.id+'\')">Eliminar</button></div></div></article>').join('');
+}
+async function uploadMediaFiles(files,{silent=false}={}){
+ if(!supabaseClient||!currentUser||!remoteReady)throw new Error('Cal iniciar sessió per pujar imatges.');
+ const chosen=[...files];if(!chosen.length)return [];
+ const status=document.getElementById('media-upload-status');
+ const uploaded=[];
+ for(let i=0;i<chosen.length;i++){
+  const file=chosen[i];
+  if(!['image/jpeg','image/png','image/webp','image/gif','image/avif'].includes(file.type))throw new Error('Format no admès: '+file.name);
+  if(file.size>25*1024*1024)throw new Error(file.name+' supera el límit de 25 MB.');
+  const fileName=safeMediaFileName(file.name);
+  const path=state.activeProjectId+'/'+Date.now()+'-'+uid()+'-'+fileName;
+  if(status&&!silent)status.textContent='Pujant '+(i+1)+' de '+chosen.length+': '+file.name;
+  const {error:uploadError}=await supabaseClient.storage.from(MEDIA_BUCKET).upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
+  if(uploadError)throw uploadError;
+  try{
+   const item=await registerMediaObject(path,fileName,file.type,file.size,state.activeProjectId);
+   uploaded.push(item);
+  }catch(err){
+   await supabaseClient.storage.from(MEDIA_BUCKET).remove([path]);
+   throw err;
+  }
+ }
+ if(!silent){
+  if(status)status.textContent=uploaded.length+' imatge(s) pujades correctament.';
+  toast(uploaded.length+' imatge(s) afegida(es) a Media.');
+ }
+ if(document.getElementById('view-media')&&!document.getElementById('view-media').classList.contains('hidden')){
+  mediaItems=[...uploaded,...mediaItems.filter(old=>!uploaded.some(item=>item.id===old.id))];renderMediaGrid();
+ }
+ return uploaded;
+}
+async function uploadMediaFromPage(input){
+ try{await uploadMediaFiles(input.files);input.value='';}
+ catch(err){console.error(err);const status=document.getElementById('media-upload-status');if(status)status.textContent=err.message||'No s’ha pogut pujar el fitxer.';toast(err.message||'No s’ha pogut pujar el fitxer.')}
+}
+async function downloadMedia(id){
+ const item=mediaItems.find(x=>x.id===id);if(!item)return;
+ try{
+  const {data,error}=await supabaseClient.storage.from(MEDIA_BUCKET).download(item.storage_path);
+  if(error)throw error;
+  const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=item.file_name||'imatge';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ }catch(err){console.error(err);toast('No s’ha pogut descarregar aquesta imatge.')}
+}
+async function deleteMedia(id){
+ const item=mediaItems.find(x=>x.id===id);if(!item)return;
+ const allUsed=JSON.stringify({posts:state.posts,notes:state.notes}).includes(item.storage_path);
+ if(allUsed){toast('No es pot eliminar: aquesta imatge està utilitzada en una publicació o nota.');return}
+ if(!confirm('Eliminar definitivament «'+item.file_name+'» de la biblioteca?'))return;
+ try{
+  const {error:removeError}=await supabaseClient.storage.from(MEDIA_BUCKET).remove([item.storage_path]);
+  if(removeError)throw removeError;
+  const {error:deleteError}=await supabaseClient.from('studio_media_library').delete().eq('id',id);
+  if(deleteError)throw deleteError;
+  mediaItems=mediaItems.filter(x=>x.id!==id);renderMediaGrid();toast('Imatge eliminada de Media.');
+ }catch(err){console.error(err);toast(err.message||'No s’ha pogut eliminar la imatge.')}
+}
+async function openMediaPicker(){
+ mediaPickerSelection=new Set();
+ document.getElementById('media-picker-back').classList.add('show');
+ await refreshMediaPicker();
+}
+async function refreshMediaPicker(){
+ const grid=document.getElementById('media-picker-grid');if(!grid)return;
+ const subtitle=document.getElementById('media-picker-subtitle');
+ if(subtitle)subtitle.textContent='Biblioteca de '+activeProject().name+' · Pots seleccionar diverses imatges.';
+ try{await loadMediaLibrary();renderMediaPicker()}
+ catch(err){console.error(err);grid.innerHTML='<div class="media-picker-empty">No s’ha pogut carregar la biblioteca.</div>'}
+}
+function renderMediaPicker(){
+ const grid=document.getElementById('media-picker-grid');if(!grid)return;
+ if(!mediaItems.length){grid.innerHTML='<div class="media-picker-empty">La biblioteca està buida. Tanca aquesta finestra i puja imatges a Media o selecciona-les des del teu ordinador.</div>';return}
+ grid.innerHTML=mediaItems.map(item=>'<button type="button" class="media-picker-card '+(mediaPickerSelection.has(item.id)?'selected':'')+'" onclick="toggleMediaPickerItem(\''+item.id+'\')"><img src="'+esc(item.url)+'" alt="'+esc(item.file_name)+'"><span>'+esc(item.file_name)+(mediaPickerSelection.has(item.id)?' · Seleccionada':'')+'</span></button>').join('');
+}
+function toggleMediaPickerItem(id){if(mediaPickerSelection.has(id))mediaPickerSelection.delete(id);else mediaPickerSelection.add(id);renderMediaPicker()}
+function applyMediaSelection(){
+ const chosen=mediaItems.filter(item=>mediaPickerSelection.has(item.id)).map(item=>item.url);
+ window.pendingGallery=[...(window.pendingGallery||[])];
+ for(const url of chosen)if(!window.pendingGallery.includes(url))window.pendingGallery.push(url);
+ drawGallery();closeMediaPicker();
+ if(chosen.length)toast(chosen.length+' imatge(s) afegida(es) a la publicació.');
+}
+function closeMediaPicker(){document.getElementById('media-picker-back').classList.remove('show');mediaPickerSelection.clear()}
+
 function formatIcon(type){return type==='Reel'?'▶':type==='Carrusel'?'▧':'▣'}
 function coverOf(p){return p.image||(p.images&&p.images[0])||''}
 function dateParts(p){
@@ -481,5 +598,11 @@ async function submitClientFeedback(postId,decision,button){
 }
 
 render();
+const mediaDropzone=document.querySelector('.media-upload-note');
+if(mediaDropzone){
+ mediaDropzone.addEventListener('dragover',e=>{e.preventDefault();mediaDropzone.classList.add('drag-active')});
+ mediaDropzone.addEventListener('dragleave',()=>mediaDropzone.classList.remove('drag-active'));
+ mediaDropzone.addEventListener('drop',async e=>{e.preventDefault();mediaDropzone.classList.remove('drag-active');try{await uploadMediaFiles(e.dataTransfer.files)}catch(err){toast(err.message||'No s’han pogut pujar les imatges')}});
+}
 initCloud();
 </script></body></html>
