@@ -473,23 +473,44 @@ async function onAuthenticated(user){
 async function initCloud(){
  const clientToken=new URLSearchParams(window.location.search).get('client');
  if(clientToken){await initClientView(clientToken);return}
- await restoreState();
- if(!window.supabase?.createClient){showAuth('No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.');return}
+ // Do not wait for IndexedDB before opening the app or checking the cloud session.
+ if(!window.supabase?.createClient){
+  showAuth('No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.');
+  return;
+ }
  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const {data:{session}}=await supabaseClient.auth.getSession();
- if(session)await onAuthenticated(session.user);else showAuth();
- supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session)onAuthenticated(session.user);else{remoteReady=false;authLoadUserId=null;authLoadPromise=null;currentUser=null;showAuth()}});
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  if(session)onAuthenticated(session.user);
+  else{remoteReady=false;authLoadUserId=null;authLoadPromise=null;currentUser=null;showAuth();}
+ });
  document.getElementById('authform').addEventListener('submit',async e=>{
-  e.preventDefault();const email=document.getElementById('auth-email').value.trim().toLowerCase(),password=document.getElementById('auth-password').value;
+  e.preventDefault();
+  const email=document.getElementById('auth-email').value.trim().toLowerCase(),password=document.getElementById('auth-password').value;
   if(!EDITOR_EMAILS.includes(email)){document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';return}
-  const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)document.getElementById('autherror').textContent=error.message;
+  const button=e.target.querySelector('button[type="submit"]');if(button)button.disabled=true;
+  try{
+   const {error}=await withTimeout(supabaseClient.auth.signInWithPassword({email,password}),12000,'La verificació ha trigat massa. Torna-ho a provar.');
+   if(error)document.getElementById('autherror').textContent=error.message;
+  }catch(err){document.getElementById('autherror').textContent=err.message||'No s’ha pogut iniciar la sessió.'}
+  finally{if(button)button.disabled=false}
  });
  document.getElementById('signup-btn').addEventListener('click',async()=>{
   const email=document.getElementById('auth-email').value.trim().toLowerCase(),password=document.getElementById('auth-password').value;
   if(!EDITOR_EMAILS.includes(email)){document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';return}
   if(password.length<6){document.getElementById('autherror').textContent='La contrasenya ha de tenir almenys 6 caràcters.';return}
-  const {error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});document.getElementById('autherror').textContent=error?error.message:'Compte creat. Revisa el correu i obre l’enllaç de confirmació. Tornaràs a aquesta aplicació.';
+  const {error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
+  document.getElementById('autherror').textContent=error?error.message:'Compte creat. Revisa el correu i obre l’enllaç de confirmació. Tornaràs a aquesta aplicació.';
  });
+ // Read the auth session independently; the app is no longer blocked by local IndexedDB.
+ try{
+  const {data,error}=await withTimeout(supabaseClient.auth.getSession(),10000,'La sessió està trigant massa a carregar. Torna a provar.');
+  if(error)throw error;
+  if(data?.session)await onAuthenticated(data.session.user);
+  else showAuth();
+ }catch(err){
+  console.error('Error comprovant la sessió:',err);
+  showAuth(err.message||'No s’ha pogut comprovar la sessió.');
+ }
 }
 function save(){
  state.feed=state.posts.filter(p=>!p.archived).map(p=>p.id);
