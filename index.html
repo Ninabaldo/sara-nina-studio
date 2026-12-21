@@ -307,8 +307,18 @@ async function loadCloudWorkspace(){
  setCloudStatus('Sincronitzant…');
  const {data,error}=await supabaseClient.from('studio_workspace').select('data').eq('id','main').maybeSingle();
  if(error)throw error;
- if(data?.data){state=normalize(data.data);await saveLocalState();renderProjectControls();render()}
- else {state=normalize(state);remoteReady=true;await persistState()}
+ if(data?.data){
+  state=normalize(data.data);
+  // Render cloud data immediately. A failure in the browser's IndexedDB cache
+  // must never prevent the editor from showing the posts received from Supabase.
+  renderProjectControls();render();
+  remoteReady=true;setCloudStatus('Sincronitzat');
+  try{await saveLocalState()}
+  catch(cacheError){console.warn('Les dades del núvol s’han carregat, però no s’ha pogut actualitzar la còpia local:',cacheError)}
+ }else{
+  state=normalize(state);remoteReady=true;
+  await persistState();
+ }
  renderProjectControls();
  remoteReady=true;setCloudStatus('Sincronitzat');
  await loadClientFeedback();
