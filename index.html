@@ -140,13 +140,14 @@ function initLanguage(){
  if(!languageObserver){
   languageObserver=new MutationObserver(records=>{
    for(const record of records){
-    if(record.type==='characterData')translateTextNode(record.target);
     for(const node of record.addedNodes||[])if(node.nodeType===1||node.nodeType===3){
      if(node.nodeType===3)translateTextNode(node);else translateTree(node);
     }
    }
   });
-  languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+  // Observe only inserted nodes. Observing characterData would watch the
+  // translations made by translateTextNode and could create an endless loop.
+  languageObserver.observe(document.body,{subtree:true,childList:true});
  }
 }
 
