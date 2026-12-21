@@ -196,31 +196,21 @@ const CA_ES={
 'No s’ha pogut obrir l’emmagatzematge del navegador':'No se ha podido abrir el almacenamiento del navegador','No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.':'No se ha podido cargar el servicio de conexión. Comprueba la conexión a internet e inténtalo de nuevo.','No s’ha pogut carregar la biblioteca de Media':'No se ha podido cargar la biblioteca de Media','Nom de la nova marca o compte:':'Nombre de la nueva marca o cuenta:','Ja existeix una marca amb aquest nom.':'Ya existe una marca con ese nombre.','Marca canviada:':'Marca cambiada:','Marca creada:':'Marca creada:'
 };
 Object.assign(CA_ES,{
- 'Publicació guardada correctament':'Publicación guardada correctamente',
- 'Publicació eliminada':'Publicación eliminada',
- 'No s’ha pogut eliminar. Torna-ho a provar.':'No se ha podido eliminar. Vuelve a intentarlo.',
- 'Convertir en post ↗':'Convertir en publicación ↗',
- 'Convertir en post':'Convertir en publicación',
- 'Arxivada':'Archivada',
- 'Ex. 3 looks per aquestes festes':'Ej. 3 looks para estas fiestas',
- 'Ex. Campanya, Idees, Producte':'Ej. Campaña, Ideas, Producto',
- 'Ex. Campanya, Novetats, Editorial':'Ej. Campaña, Novedades, Editorial',
- 'Escriviu aquí totes les idees, referències, guió, observacions...':'Escribe aquí todas las ideas, referencias, guion y observaciones...',
- 'No s’han pogut pujar les imatges':'No se han podido subir las imágenes',
- 'Format no admès: ':'Formato no admitido: ',
- ' supera el límit de 25 MB.':' supera el límite de 25 MB.',
- 'Pujant ':'Subiendo ',
- ' de ':' de ',
- 'No s’ha pogut eliminar la imatge.':'No se ha podido eliminar la imagen.',
- 'No s’ha pogut carregar la biblioteca de Media':'No se ha podido cargar la biblioteca de Media',
- 'Aquesta imatge està utilitzada en una publicació o nota.':'Esta imagen se está utilizando en una publicación o nota.',
- 'Crear / actualitzar enllaç':'Crear / actualizar enlace',
- 'S’ha cancel·lat el desament':'Se ha cancelado el guardado',
- 'Error desant les dades':'Error al guardar los datos',
- 'No s’ha pogut obrir l’emmagatzematge del navegador':'No se ha podido abrir el almacenamiento del navegador',
- 'Nova idea / publicació':'Nueva idea / publicación',
- 'Enllaç copiat':'Enlace copiado',
- 'Pots seleccionar diverses imatges.':'Puedes seleccionar varias imágenes.'
+ '01 / Content library':'01 / Biblioteca de contenido',
+ '02 / Instagram preview':'02 / Vista previa de Instagram',
+ '03 / Shared asset library':'03 / Biblioteca de recursos',
+ '04 / Client approval':'04 / Aprobación de la clienta',
+ 'SARA & NINA STUDIO · CREATIVE SPACE':'SARA & NINA STUDIO · ESPACIO CREATIVO',
+ 'imatges':'imágenes',
+ 'imatge':'imagen',
+ 'publicacions':'publicaciones',
+ 'No s’han pogut carregar les imatges':'No se han podido cargar las imágenes',
+ 'Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.':'Sube las primeras desde tu ordenador o añádelas desde una publicación.',
+ 'No s’ha pogut publicar la proposta.':'No se ha podido publicar la propuesta.',
+ 'No s’ha pogut connectar amb el núvol':'No se ha podido conectar con la nube',
+ 'No s’ha pogut obrir l’emmagatzematge del navegador.':'No se ha podido abrir el almacenamiento del navegador.',
+ 'Selecciona una marca':'Selecciona una marca',
+ 'Arrossega les publicacions':'Arrastra las publicaciones'
 });
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
 let currentLanguage=localStorage.getItem(LANGUAGE_KEY)||'ca';
@@ -235,16 +225,31 @@ function translateTextNode(node){
    ['Actualitzada el ','Actualizada el '],
    ['Estat: ','Estado: '],
    ['Marca canviada: ','Marca cambiada: '],
-   ['Marca creada: ','Marca creada: ']
+   ['Marca creada: ','Marca creada: '],
+   ['Pujant ','Subiendo '],
+   ['Format no admès: ','Formato no admitido: '],
+   ['Imatge ','Imagen '],
+   ['Convertir en post','Convertir en publicación']
   ]:[
    ['No se ha podido conectar con la nube: ','No s’ha pogut connectar amb el núvol: '],
    ['Propuesta de contenido · ','Proposta de contingut · '],
    ['Actualizada el ','Actualitzada el '],
    ['Estado: ','Estat: '],
    ['Marca cambiada: ','Marca canviada: '],
-   ['Marca creada: ','Marca creada: ']
+   ['Marca creada: ','Marca creada: '],
+   ['Subiendo ','Pujant '],
+   ['Formato no admitido: ','Format no admès: '],
+   ['Imagen ','Imatge '],
+   ['Convertir en publicación','Convertir en post']
   ];
   for(const [from,to] of specials){if(trimmed.startsWith(from)){next=to+trimmed.slice(from.length);break}}
+  if(next===undefined){
+   const countMatch=trimmed.match(/^(\\d+) (imatges|imatge|publicacions)(.*)$/);
+   if(countMatch){
+    const noun=currentLanguage==='es'?(countMatch[2]==='publicacions'?'publicaciones':countMatch[2]==='imatges'?'imágenes':'imagen'):(countMatch[2]==='publicacions'?'publicacions':countMatch[2]==='imatges'?'imatges':'imatge');
+    next=countMatch[1]+' '+noun+countMatch[3];
+   }
+  }
  }
  if(next!==undefined){
   const parent=node.parentElement;
