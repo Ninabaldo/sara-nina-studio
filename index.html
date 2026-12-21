@@ -268,17 +268,22 @@
 @media(max-width:850px){.planner-day{min-height:108px;padding:5px}.planner-event img,.planner-event-placeholder{width:29px;height:29px;flex-basis:29px}.planner-event-title{font-size:9px}.planner-day-week{min-height:260px}}
 @media(max-width:620px){.planner-toolbar{align-items:flex-start;flex-direction:column}.planner-period{width:100%;justify-content:space-between}.planner-controls{width:100%;justify-content:flex-end}.planner-calendar{gap:1px}.planner-weekday{padding:7px 1px;font-size:8px}.planner-day{min-height:86px;padding:3px}.planner-day-number{font-size:9px;margin-bottom:4px}.planner-events{gap:3px}.planner-event{justify-content:center;padding:2px}.planner-event img,.planner-event-placeholder{width:31px;height:31px;flex-basis:31px}.planner-event-copy{display:none}.planner-more{font-size:8px;text-align:center}.planner-day-week{min-height:205px;padding:4px}.planner-day-week .planner-event{padding:3px;align-items:center}.planner-day-week .planner-event img,.planner-day-week .planner-event-placeholder{width:34px;height:34px;flex-basis:34px}.planner-day-week .planner-event-copy{display:grid}.planner-day-week .planner-event-title{font-size:9px}.planner-day-week .planner-event-meta{font-size:8px}.planner-period h2{font-size:22px}}
 
-/* Private editor task board */
-.kanban-board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:13px;align-items:start;overflow-x:auto;padding:2px 2px 14px}
-.kanban-column{background:#efeee8;border:1px solid #e6e3da;border-radius:10px;min-height:330px;padding:11px;transition:background .15s,border-color .15s}
+/* Private editor Trello-style board */
+.kanban-board{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;min-height:420px;padding:2px 2px 18px;scrollbar-width:thin}
+.kanban-column{flex:0 0 280px;max-width:280px;background:#efeee8;border:1px solid #e6e3da;border-radius:10px;padding:9px;min-height:170px;transition:background .15s,border-color .15s}
 .kanban-column.drop-target{background:#e8e5dc;border-color:#b6a58d}
-.kanban-column-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 2px 11px}
-.kanban-column-head strong{font:18px Georgia,serif;font-weight:400}
+.kanban-column-head{display:flex;align-items:center;gap:7px;padding:3px 2px 11px;cursor:grab}
+.kanban-column-head.dragging{opacity:.4}
+.kanban-column-title{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:5px 6px;border-radius:5px;font-size:13px;font-weight:650;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kanban-column-title:hover{background:#e5e3dc}
 .kanban-count{background:#fff;border-radius:20px;padding:3px 8px;color:#777;font-size:10px}
-.kanban-card-list{display:grid;gap:9px;min-height:260px}
-.kanban-card{background:#fff;border:1px solid #e7e4dc;border-radius:8px;padding:12px;cursor:grab;box-shadow:0 2px 7px #302b200b;transition:opacity .15s,transform .15s}
+.kanban-column-delete{border:0;background:transparent;color:#9a8f81;font-size:15px;border-radius:5px;width:25px;height:25px}
+.kanban-column-delete:hover{background:#e3e0d7;color:#8a5148}
+.kanban-card-list{display:grid;align-content:start;gap:8px;min-height:45px}
+.kanban-card{background:#fff;border:1px solid #e7e4dc;border-radius:8px;padding:11px;cursor:grab;box-shadow:0 2px 7px #302b200b;transition:opacity .15s,transform .15s,border-color .15s}
 .kanban-card:hover{border-color:#c8bda9;transform:translateY(-1px)}
 .kanban-card.dragging{opacity:.35}
+.kanban-card.drop-target{border-color:#a99a82;box-shadow:0 0 0 2px #b6a58d55}
 .kanban-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
 .kanban-card-tag{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#827967}
 .kanban-card h3{font:17px/1.2 Georgia,serif;font-weight:400;margin:4px 0 7px}
@@ -287,9 +292,13 @@
 .kanban-card-date{display:inline-flex;align-items:center;gap:4px}
 .kanban-card-date.overdue{color:#98594e}
 .kanban-card-owner{background:#f4f2ec;border-radius:20px;padding:3px 7px}
-.kanban-empty{border:1px dashed #d1cdc2;border-radius:7px;padding:18px 10px;text-align:center;color:#989489;font-size:10px}
+.kanban-add-card{width:100%;margin-top:8px;border:0;background:transparent;color:#747168;text-align:left;padding:9px 8px;border-radius:6px;font-size:11px}
+.kanban-add-card:hover{background:#e5e3dc;color:var(--ink)}
+.kanban-add-list{flex:0 0 255px;min-height:54px;border:1px dashed #c9c6bc;background:#ffffff85;border-radius:10px;padding:15px;text-align:left;color:#77756e;font-size:12px}
+.kanban-add-list:hover{background:#fff;border-color:#b6a58d;color:var(--ink)}
+.kanban-empty{border:1px dashed #d1cdc2;border-radius:7px;padding:14px 10px;text-align:center;color:#989489;font-size:10px}
 .kanban-help{font-size:11px;color:#888;margin:-12px 0 18px}
-@media(max-width:850px){.kanban-board{grid-template-columns:repeat(4,minmax(205px,1fr))}}
+@media(max-width:620px){.kanban-board{min-height:320px;gap:9px}.kanban-column{flex-basis:260px}.kanban-add-list{flex-basis:230px}}
 
 </style></head>
 <body>
@@ -306,7 +315,7 @@
 <div id="posts-list-view"><div class="postlist-wrap"><div class="postlist-head"><span>DATA DE PUBLICACIÓ</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></div>
 <div id="posts-calendar-view" class="hidden"><div class="planner-toolbar"><div class="planner-period"><h2 id="planner-period-label">Calendari</h2><button type="button" class="btn light small" onclick="goPlannerToday()">Avui</button></div><div class="planner-controls"><div class="planner-mode-switch"><button type="button" id="planner-month-button" class="active" onclick="setPlannerMode('month')">Mes</button><button type="button" id="planner-week-button" onclick="setPlannerMode('week')">Setmana</button></div><button type="button" class="planner-nav" aria-label="Anterior" onclick="shiftPlanner(-1)">‹</button><button type="button" class="planner-nav" aria-label="Següent" onclick="shiftPlanner(1)">›</button></div></div><div id="planner-calendar" class="planner-calendar"></div><div id="planner-unscheduled" class="planner-unscheduled"></div></div>
 </section>
-<section id="view-board" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Private workspace</div><h1>Tauler de l’equip</h1><div class="sub">Idees, notes i tasques internes. Només visible per les editores.</div></div><button class="btn" type="button" onclick="openBoardCard()">＋ Nova targeta</button></div><p class="kanban-help">Arrossega les targetes entre columnes per canviar-ne l’estat. Clica una targeta per editar-ne les notes o la data.</p><div id="kanban-board" class="kanban-board"></div></section>
+<section id="view-board" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Private workspace</div><h1>Tauler de l’equip</h1><div class="sub">Un espai privat per organitzar idees, tasques i continguts de l’equip.</div></div><button class="btn" type="button" onclick="openBoardColumn()">＋ Afegir llista</button></div><p class="kanban-help">Arrossega les targetes entre llistes i canvia l’ordre. Pots afegir llistes i canviar-ne el nom en qualsevol moment.</p><div id="kanban-board" class="kanban-board"></div></section>
 <section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>El nostre feed</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
 <section id="view-media" class="hidden">
 <div class="heading"><div><div class="eyebrow">03 / Shared image library</div><h1>Galeria</h1><div class="sub">Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.</div></div><div><label class="btn" for="media-upload-input">＋ Pujar imatges</label><input id="media-upload-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="uploadMediaFromPage(this)"></div></div>
@@ -360,7 +369,7 @@ Object.assign(CA_ES,{
 });
 Object.assign(CA_ES,{
  'Tauler':'Tablero','Tauler de l’equip':'Tablero del equipo','Idees, notes i tasques internes. Només visible per les editores.':'Ideas, notas y tareas internas. Solo visible para las editoras.','＋ Nova targeta':'＋ Nueva tarjeta','Arrossega les targetes entre columnes per canviar-ne l’estat. Clica una targeta per editar-ne les notes o la data.':'Arrastra las tarjetas entre columnas para cambiar su estado. Haz clic en una tarjeta para editar sus notas o la fecha.',
- 'Idees':'Ideas','Per fer':'Por hacer','En curs':'En curso','Fet':'Hecho','Sense targetes':'Sin tarjetas','Responsable':'Responsable','Sense assignar':'Sin asignar','Data límit':'Fecha límite','Categoria':'Categoría','Notes':'Notas','Títol de la tasca o idea':'Título de la tarea o idea','Guardar targeta':'Guardar tarjeta','Nova targeta':'Nueva tarjeta','Editar targeta':'Editar tarjeta','Targeta guardada':'Tarjeta guardada','Targeta eliminada':'Tarjeta eliminada','Eliminar targeta?':'¿Eliminar tarjeta?','Encara no hi ha targetes en aquesta columna.':'Todavía no hay tarjetas en esta columna.'
+ 'Idees':'Ideas','Per fer':'Por hacer','En curs':'En curso','Fet':'Hecho','Sense targetes':'Sin tarjetas','Responsable':'Responsable','Sense assignar':'Sin asignar','Data límit':'Fecha límite','Categoria':'Categoría','Notes':'Notas','Títol de la targeta':'Título de la tarjeta','Guardar targeta':'Guardar tarjeta','Nova targeta':'Nueva tarjeta','Editar targeta':'Editar tarjeta','Targeta guardada':'Tarjeta guardada','Targeta eliminada':'Tarjeta eliminada','Eliminar targeta?':'¿Eliminar tarjeta?','Afegir llista':'Añadir lista','Afegir una llista':'Añadir una lista','Afegir una targeta':'Añadir una tarjeta','Nom de la llista':'Nombre de la lista','Nova llista':'Nueva lista','Canviar nom de la llista':'Cambiar nombre de la lista','Guardar llista':'Guardar lista','Llista guardada':'Lista guardada','Llista eliminada':'Lista eliminada','Eliminar llista':'Eliminar lista','Canviar el nom de la llista':'Cambiar el nombre de la lista','Títol de la tasca o idea':'Título de la tarea o idea','Llista':'Lista','El tauler ha de tenir almenys una llista.':'El tablero debe tener al menos una lista.','Eliminar aquesta llista? Les targetes passaran a la primera llista restant.':'¿Eliminar esta lista? Las tarjetas pasarán a la primera lista restante.'
 });
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
 let currentLanguage=localStorage.getItem(LANGUAGE_KEY)||'ca';
@@ -453,17 +462,30 @@ function initLanguage(){
 }
 
 let state=load(), currentFilter='all', editing=null, dragId=null;
-let plannerMode='month', plannerDate=new Date(), postsPanel='list', boardEditingId=null;
-const BOARD_COLUMNS=[{id:'idea',label:'Idees'},{id:'todo',label:'Per fer'},{id:'doing',label:'En curs'},{id:'done',label:'Fet'}];
+let plannerMode='month', plannerDate=new Date(), postsPanel='list', boardEditingId=null, boardEditingColumnId=null;
+const BOARD_DEFAULT_COLUMNS=[{id:'idea',title:'Idees'},{id:'todo',title:'Per fer'},{id:'doing',title:'En curs'},{id:'done',title:'Fet'}];
 function load(){
  try{let fresh=JSON.parse(localStorage.getItem(KEY));if(fresh)return normalize(fresh);let old=JSON.parse(localStorage.getItem('lamerca_content_studio_v1'));if(old){let migrated=normalize(old);localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}}catch(e){}
  return normalize({notes:[],posts:[],feed:[]});
 }
 function normalize(s){
- s.notes=s.notes||[];s.posts=s.posts||[];s.boardCards=Array.isArray(s.boardCards)?s.boardCards.map(c=>({...c,projectId:c.projectId||'saguir',status:['idea','todo','doing','done'].includes(c.status)?c.status:'idea',title:c.title||'',description:c.description||'',category:c.category||'',dueDate:c.dueDate||'',owner:c.owner||''})):[];s.clientShareTokens=s.clientShareTokens||{};s.clientShareMeta=s.clientShareMeta||{};
+ s.notes=s.notes||[];s.posts=s.posts||[];s.clientShareTokens=s.clientShareTokens||{};s.clientShareMeta=s.clientShareMeta||{};
  s.projects=Array.isArray(s.projects)&&s.projects.length?s.projects:[{id:'saguir',name:'Saguir'}];
  if(!s.projects.some(p=>p.id==='saguir'))s.projects.unshift({id:'saguir',name:'Saguir'});
  s.activeProjectId=s.activeProjectId||'saguir';if(!s.projects.some(p=>p.id===s.activeProjectId))s.activeProjectId=s.projects[0].id;
+ s.boardColumns=Array.isArray(s.boardColumns)?s.boardColumns:[];
+ for(const project of s.projects){
+  if(!s.boardColumns.some(column=>column.projectId===project.id)){
+   BOARD_DEFAULT_COLUMNS.forEach((column,index)=>s.boardColumns.push({...column,projectId:project.id,position:index}));
+  }
+ }
+ s.boardColumns=s.boardColumns.map((column,index)=>({...column,id:String(column.id||uid()),projectId:column.projectId||'saguir',title:String(column.title||column.label||'Llista'),position:Number.isFinite(column.position)?column.position:index}));
+ s.boardCards=Array.isArray(s.boardCards)?s.boardCards.map((card,index)=>{
+  const projectId=card.projectId||'saguir',columns=s.boardColumns.filter(column=>column.projectId===projectId);
+  const legacyColumn=columns.find(column=>column.id===card.status)||columns[0];
+  const columnId=columns.some(column=>column.id===card.columnId)?card.columnId:(legacyColumn?.id||'');
+  return {...card,projectId,columnId,status:columnId,position:Number.isFinite(card.position)?card.position:index,title:card.title||'',description:card.description||'',category:card.category||'',dueDate:card.dueDate||'',owner:card.owner||''};
+ }):[];
  s.posts=s.posts.map(p=>({...p,projectId:p.projectId||'saguir',type:p.type||'Post',category:(p.type||'Post')==='Reel'?(p.category||'Saguir Style'):'',images:p.images||(p.image?[p.image]:[]),publishDate:p.publishDate||'',publishTime:p.publishTime||'',archived:!!p.archived}));
  s.notes=s.notes.map(n=>({...n,projectId:n.projectId||'saguir',tag:n.tag||'Altres'}));s.feed=s.posts.filter(p=>!p.archived).map(p=>p.id);return s;
 }
@@ -811,6 +833,7 @@ function renderCalendar(){
 }
 
 const activeBoardCards=()=>state.boardCards.filter(card=>(card.projectId||'saguir')===state.activeProjectId);
+const activeBoardColumns=()=>state.boardColumns.filter(column=>column.projectId===state.activeProjectId).sort((a,b)=>(a.position||0)-(b.position||0));
 function boardDateLabel(value){
  if(!value)return '';
  const date=new Date(value+'T12:00:00');
@@ -819,43 +842,128 @@ function boardDateLabel(value){
 function boardText(ca,es){return currentLanguage==='es'?es:ca}
 function renderTaskBoard(){
  const root=document.getElementById('kanban-board');if(!root)return;
- const cards=activeBoardCards();
- root.innerHTML=BOARD_COLUMNS.map(column=>{
-  const items=cards.filter(card=>card.status===column.id).sort((a,b)=>(a.dueDate||'9999-12-31').localeCompare(b.dueDate||'9999-12-31')||(b.updatedAt||'').localeCompare(a.updatedAt||''));
+ const cards=activeBoardCards(),columns=activeBoardColumns();
+ const columnMarkup=columns.map(column=>{
+  const items=cards.filter(card=>card.columnId===column.id).sort((a,b)=>(a.position||0)-(b.position||0));
   const markup=items.map(card=>{
    const due=boardDateLabel(card.dueDate);
-   const overdue=card.dueDate&&card.dueDate<plannerDateKey(new Date())&&card.status!=='done';
+   const overdue=card.dueDate&&card.dueDate<plannerDateKey(new Date())&&card.columnId!==columns[columns.length-1]?.id;
    return '<article class="kanban-card" draggable="true" data-board-card="'+esc(card.id)+'" onclick="openBoardCard(\''+esc(card.id)+'\')">'+
-    '<div class="kanban-card-top"><span class="kanban-card-tag">'+esc(card.category||'')+'</span><span class="meta">✥</span></div>'+
+    '<div class="kanban-card-top"><span class="kanban-card-tag">'+esc(card.category||'')+'</span><span class="meta">⠿</span></div>'+
     '<h3>'+esc(card.title)+'</h3>'+
     (card.description?'<p>'+esc(card.description)+'</p>':'')+
     '<div class="kanban-card-meta"><span class="kanban-card-date '+(overdue?'overdue':'')+'">'+(due?'◷ '+esc(due):'')+'</span>'+(card.owner?'<span class="kanban-card-owner">'+esc(card.owner)+'</span>':'')+'</div>'+
    '</article>';
   }).join('');
-  return '<div class="kanban-column" data-board-status="'+column.id+'"><div class="kanban-column-head"><strong>'+boardText(column.label,({idea:'Ideas',todo:'Por hacer',doing:'En curso',done:'Hecho'})[column.id])+'</strong><span class="kanban-count">'+items.length+'</span></div><div class="kanban-card-list">'+(markup||'<div class="kanban-empty">'+boardText('Encara no hi ha targetes en aquesta columna.','Todavía no hay tarjetas en esta columna.')+'</div>')+'</div></div>';
+  return '<section class="kanban-column" data-board-column="'+esc(column.id)+'">'+
+   '<div class="kanban-column-head" draggable="true" data-board-column-drag="'+esc(column.id)+'">'+
+    '<button type="button" class="kanban-column-title" title="'+boardText('Canviar el nom de la llista','Cambiar el nombre de la lista')+'" onclick="openBoardColumn(\''+esc(column.id)+'\')">'+esc(column.title)+'</button>'+
+    '<span class="kanban-count">'+items.length+'</span>'+
+    '<button type="button" class="kanban-column-delete" title="'+boardText('Eliminar llista','Eliminar lista')+'" aria-label="'+boardText('Eliminar llista','Eliminar lista')+'" onclick="deleteBoardColumn(\''+esc(column.id)+'\')">×</button>'+
+   '</div>'+
+   '<div class="kanban-card-list" data-board-card-list="'+esc(column.id)+'">'+markup+'</div>'+
+   '<button type="button" class="kanban-add-card" onclick="openBoardCard(null,\''+esc(column.id)+'\')">＋ '+boardText('Afegir una targeta','Añadir una tarjeta')+'</button>'+
+  '</section>';
  }).join('');
+ root.innerHTML=columnMarkup+'<button type="button" class="kanban-add-list" onclick="openBoardColumn()">＋ '+boardText('Afegir una llista','Añadir una lista')+'</button>';
  root.querySelectorAll('.kanban-card').forEach(card=>{
-  card.addEventListener('dragstart',event=>{event.dataTransfer.setData('text/plain',card.dataset.boardCard);event.dataTransfer.effectAllowed='move';card.classList.add('dragging')});
-  card.addEventListener('dragend',()=>card.classList.remove('dragging'));
+  card.addEventListener('dragstart',event=>{
+   event.stopPropagation();event.dataTransfer.setData('application/x-board-card',card.dataset.boardCard);event.dataTransfer.effectAllowed='move';card.classList.add('dragging');
+  });
+  card.addEventListener('dragend',()=>{card.classList.remove('dragging');root.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'))});
+  card.addEventListener('dragover',event=>{if(event.dataTransfer.types.includes('application/x-board-card')){event.preventDefault();event.stopPropagation();card.classList.add('drop-target')}});
+  card.addEventListener('dragleave',()=>card.classList.remove('drop-target'));
+  card.addEventListener('drop',event=>{
+   const id=event.dataTransfer.getData('application/x-board-card');
+   if(!id)return;event.preventDefault();event.stopPropagation();card.classList.remove('drop-target');
+   moveBoardCard(id,card.closest('[data-board-column]')?.dataset.boardColumn,card.dataset.boardCard);
+  });
  });
  root.querySelectorAll('.kanban-column').forEach(column=>{
-  column.addEventListener('dragover',event=>{event.preventDefault();column.classList.add('drop-target')});
+  const header=column.querySelector('[data-board-column-drag]');
+  header?.addEventListener('dragstart',event=>{
+   event.stopPropagation();event.dataTransfer.setData('application/x-board-column',column.dataset.boardColumn);event.dataTransfer.effectAllowed='move';header.classList.add('dragging');
+  });
+  header?.addEventListener('dragend',()=>{header.classList.remove('dragging');root.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'))});
+  column.addEventListener('dragover',event=>{
+   if(event.dataTransfer.types.includes('application/x-board-column')||event.dataTransfer.types.includes('application/x-board-card')){
+    event.preventDefault();column.classList.add('drop-target');
+   }
+  });
   column.addEventListener('dragleave',event=>{if(!column.contains(event.relatedTarget))column.classList.remove('drop-target')});
   column.addEventListener('drop',event=>{
-   event.preventDefault();column.classList.remove('drop-target');
-   const id=event.dataTransfer.getData('text/plain'),status=column.dataset.boardStatus;
-   if(id&&status)setBoardCardStatus(id,status);
+   column.classList.remove('drop-target');
+   const draggedColumn=event.dataTransfer.getData('application/x-board-column');
+   if(draggedColumn){event.preventDefault();event.stopPropagation();moveBoardColumn(draggedColumn,column.dataset.boardColumn);return}
+   const draggedCard=event.dataTransfer.getData('application/x-board-card');
+   if(draggedCard){event.preventDefault();event.stopPropagation();moveBoardCard(draggedCard,column.dataset.boardColumn,null)}
   });
  });
 }
-function openBoardCard(id){
- const card=state.boardCards.find(item=>item.id===id)||{title:'',description:'',category:'',dueDate:'',owner:'',status:'idea'};
+function openBoardColumn(id){
+ const column=state.boardColumns.find(item=>item.id===id)||{title:''};
+ boardEditingColumnId=id||null;
+ let body='<form id="board-column-form" onsubmit="return false"><div class="field"><label>'+boardText('Nom de la llista','Nombre de la lista')+'</label><input name="title" value="'+esc(column.title)+'" maxlength="60" required autofocus placeholder="'+boardText('Ex. En revisió, Idees de campanya...','Ej. En revisión, Ideas de campaña...')+'"></div>';
+ body+='<div class="modalactions"><button type="button" class="btn light" onclick="closeModal()">'+boardText('Cancel·lar','Cancelar')+'</button><button type="button" class="btn" onclick="saveBoardColumnClick(this)">'+boardText('Guardar llista','Guardar lista')+'</button></div></form>';
+ openModal(boardText(id?'Canviar nom de la llista':'Nova llista',id?'Cambiar nombre de la lista':'Nueva lista'),body);
+}
+async function saveBoardColumnClick(button){
+ const form=button.closest('form');if(!form)return;
+ const title=(form.querySelector('[name="title"]')?.value||'').trim();
+ if(!title){form.querySelector('[name="title"]')?.focus();return}
+ const previous=state.boardColumns.map(column=>({...column}));
+ const old=state.boardColumns.find(column=>column.id===boardEditingColumnId);
+ if(old)old.title=title;
+ else{
+  const columns=activeBoardColumns();
+  state.boardColumns.push({id:uid(),projectId:state.activeProjectId,title,position:columns.length});
+ }
+ button.disabled=true;button.textContent=boardText('Guardant…','Guardando…');
+ try{await persistState();boardEditingColumnId=null;closeModal();renderTaskBoard();toast(boardText('Llista guardada','Lista guardada'))}
+ catch(error){state.boardColumns=previous;button.disabled=false;button.textContent=boardText('Guardar llista','Guardar lista');toast(boardText('No s’ha pogut desar la llista.','No se ha podido guardar la lista.'))}
+}
+async function deleteBoardColumn(id){
+ const column=state.boardColumns.find(item=>item.id===id),columns=activeBoardColumns();
+ if(!column)return;
+ if(columns.length<=1){toast(boardText('El tauler ha de tenir almenys una llista.','El tablero debe tener al menos una lista.'));return}
+ if(!confirm(boardText('Eliminar aquesta llista? Les targetes passaran a la primera llista restant.','¿Eliminar esta lista? Las tarjetas pasarán a la primera lista restante.')))return;
+ const previousColumns=state.boardColumns.map(item=>({...item})),previousCards=state.boardCards.map(item=>({...item}));
+ const fallback=columns.find(item=>item.id!==id);
+ state.boardColumns=state.boardColumns.filter(item=>item.id!==id);
+ state.boardCards.filter(card=>card.projectId===state.activeProjectId&&card.columnId===id).forEach(card=>{card.columnId=fallback.id;card.status=fallback.id;card.position=activeBoardCards().filter(item=>item.columnId===fallback.id&&item.id!==card.id).length});
+ activeBoardColumns().forEach((item,index)=>item.position=index);
+ try{await persistState();renderTaskBoard();if(boardEditingColumnId===id)closeModal();toast(boardText('Llista eliminada','Lista eliminada'))}
+ catch(error){state.boardColumns=previousColumns;state.boardCards=previousCards;renderTaskBoard();toast(boardText('No s’ha pogut eliminar la llista.','No se ha podido eliminar la lista.'))}
+}
+async function moveBoardColumn(id,targetId){
+ if(id===targetId)return;
+ const columns=activeBoardColumns(),from=columns.findIndex(item=>item.id===id),to=columns.findIndex(item=>item.id===targetId);
+ if(from<0||to<0)return;
+ const previous=columns.map(item=>({...item}));
+ const [moved]=columns.splice(from,1);columns.splice(to,0,moved);columns.forEach((item,index)=>item.position=index);
+ try{await persistState();renderTaskBoard()}
+ catch(error){previous.forEach(item=>{const current=state.boardColumns.find(x=>x.id===item.id);if(current)current.position=item.position});renderTaskBoard();toast(boardText('No s’ha pogut reordenar les llistes.','No se han podido reordenar las listas.'))}
+}
+async function moveBoardCard(id,columnId,targetId){
+ const card=state.boardCards.find(item=>item.id===id);
+ if(!card||!columnId)return;
+ const previous=state.boardCards.map(item=>({...item}));
+ const siblings=state.boardCards.filter(item=>item.projectId===state.activeProjectId&&item.columnId===columnId&&item.id!==id).sort((a,b)=>(a.position||0)-(b.position||0));
+ const insertAt=targetId?siblings.findIndex(item=>item.id===targetId):siblings.length;
+ siblings.splice(insertAt<0?siblings.length:insertAt,0,card);
+ card.columnId=columnId;card.status=columnId;card.updatedAt=new Date().toISOString();
+ siblings.forEach((item,index)=>item.position=index);
+ try{await persistState();renderTaskBoard()}
+ catch(error){state.boardCards=previous;renderTaskBoard();toast(boardText('No s’ha pogut moure la targeta.','No se ha podido mover la tarjeta.'))}
+}
+function openBoardCard(id,columnId){
+ const card=state.boardCards.find(item=>item.id===id)||{title:'',description:'',category:'',dueDate:'',owner:'',columnId:columnId||activeBoardColumns()[0]?.id||''};
  boardEditingId=id||null;
- const options=BOARD_COLUMNS.map(column=>'<option value="'+column.id+'" '+(card.status===column.id?'selected':'')+'>'+boardText(column.label,({idea:'Ideas',todo:'Por hacer',doing:'En curso',done:'Hecho'})[column.id])+'</option>').join('');
+ const options=activeBoardColumns().map(column=>'<option value="'+column.id+'" '+(card.columnId===column.id?'selected':'')+'>'+esc(column.title)+'</option>').join('');
  const owners=['','Nina','Sara'].map(owner=>'<option value="'+owner+'" '+(card.owner===owner?'selected':'')+'>'+(owner||boardText('Sense assignar','Sin asignar'))+'</option>').join('');
  let body='<form id="board-card-form" onsubmit="return false"><div class="formgrid">';
- body+='<div class="field full"><label>'+boardText('Títol de la tasca o idea','Título de la tarea o idea')+'</label><input name="title" value="'+esc(card.title)+'" maxlength="120" required autofocus></div>';
- body+='<div class="field"><label>'+boardText('Columna','Columna')+'</label><select name="status">'+options+'</select></div>';
+ body+='<div class="field full"><label>'+boardText('Títol de la targeta','Título de la tarjeta')+'</label><input name="title" value="'+esc(card.title)+'" maxlength="120" required autofocus></div>';
+ body+='<div class="field"><label>'+boardText('Llista','Lista')+'</label><select name="columnId">'+options+'</select></div>';
  body+='<div class="field"><label>'+boardText('Data límit','Fecha límite')+'</label><input type="date" name="dueDate" value="'+esc(card.dueDate)+'"></div>';
  body+='<div class="field"><label>'+boardText('Responsable','Responsable')+'</label><select name="owner">'+owners+'</select></div>';
  body+='<div class="field"><label>'+boardText('Categoria','Categoría')+'</label><input name="category" value="'+esc(card.category)+'" placeholder="'+boardText('Ex. Contingut, fotos...','Ej. Contenido, fotos...')+'"></div>';
@@ -870,30 +978,20 @@ async function saveBoardCardClick(button){
  if(!title){form.querySelector('[name="title"]')?.focus();return}
  const previous=state.boardCards.map(card=>({...card}));
  const old=state.boardCards.find(card=>card.id===boardEditingId);
+ const columnId=form.querySelector('[name="columnId"]')?.value||activeBoardColumns()[0]?.id||'';
  const next={
-  id:old?.id||uid(),projectId:old?.projectId||state.activeProjectId,title,
+  id:old?.id||uid(),projectId:old?.projectId||state.activeProjectId,title,columnId,status:columnId,
   description:form.querySelector('[name="description"]')?.value||'',
   category:form.querySelector('[name="category"]')?.value.trim()||'',
   dueDate:form.querySelector('[name="dueDate"]')?.value||'',
   owner:form.querySelector('[name="owner"]')?.value||'',
-  status:form.querySelector('[name="status"]')?.value||'idea',
+  position:old?.columnId===columnId?old.position:activeBoardCards().filter(item=>item.columnId===columnId&&item.id!==old?.id).length,
   createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()
  };
  if(old)Object.assign(old,next);else state.boardCards.unshift(next);
  button.disabled=true;button.textContent=boardText('Guardant…','Guardando…');
- try{
-  await persistState();renderTaskBoard();boardEditingId=null;closeModal();toast(boardText('Targeta guardada','Tarjeta guardada'));
- }catch(error){
-  state.boardCards=previous;renderTaskBoard();button.disabled=false;button.textContent=boardText('Guardar targeta','Guardar tarjeta');
-  toast(error?.message||boardText('No s’ha pogut desar la targeta.','No se ha podido guardar la tarjeta.'));
- }
-}
-async function setBoardCardStatus(id,status){
- const card=state.boardCards.find(item=>item.id===id);
- if(!card||card.status===status||!BOARD_COLUMNS.some(column=>column.id===status))return;
- const previous=card.status;card.status=status;card.updatedAt=new Date().toISOString();
- try{await persistState();renderTaskBoard()}
- catch(error){card.status=previous;renderTaskBoard();toast(boardText('No s’ha pogut actualitzar la targeta.','No se ha podido actualizar la tarjeta.'))}
+ try{await persistState();renderTaskBoard();boardEditingId=null;closeModal();toast(boardText('Targeta guardada','Tarjeta guardada'))}
+ catch(error){state.boardCards=previous;renderTaskBoard();button.disabled=false;button.textContent=boardText('Guardar targeta','Guardar tarjeta');toast(error?.message||boardText('No s’ha pogut desar la targeta.','No se ha podido guardar la tarjeta.'))}
 }
 async function deleteBoardCard(id){
  const card=state.boardCards.find(item=>item.id===id);
@@ -929,7 +1027,7 @@ function renderFeed(){
  });
 }
 function openModal(title,body){document.getElementById('modaltitle').textContent=title;document.getElementById('modalbody').innerHTML=body;document.getElementById('modalback').classList.add('show')}
-function closeModal(){document.getElementById('modalback').classList.remove('show');editing=null;boardEditingId=null;window.pendingGallery=undefined}
+function closeModal(){document.getElementById('modalback').classList.remove('show');editing=null;boardEditingId=null;boardEditingColumnId=null;window.pendingGallery=undefined}
 function openNote(id){let n=state.notes.find(x=>x.id===id)||{title:'',text:'',tag:'Looks',author:'Nina',image:'',projectId:state.activeProjectId};editing={kind:'note',id:id||null};openModal(id?'Editar nota':'Nova nota',`<form onsubmit="saveNote(event)"><div class="formgrid"><div class="field"><label>Títol de la idea</label><input name="title" value="${esc(n.title)}" placeholder="Ex. 3 looks per aquestes festes"></div><div class="field"><label>Categoria</label><input name="tag" value="${esc(n.tag||'')}" placeholder="Ex. Campanya, Idees, Producte"></div><div class="field full"><label>Notes i desenvolupament</label><textarea name="text" placeholder="Escriviu aquí totes les idees, referències, guió, observacions...">${esc(n.text)}</textarea></div><div class="field"><label>Autora</label><input name="author" value="${esc(n.author||'Nina')}"></div><div class="field"><label>Imatge de referència</label><input type="file" name="image" accept="image/*" onchange="previewFile(this,'noteimage')"></div><div class="field full">${n.image?`<img id="noteimage" class="preview" src="${n.image}">`:`<img id="noteimage" class="preview hidden">`}</div></div><div class="modalactions"><button type="button" class="btn light" onclick="closeModal()">Cancel·lar</button><button class="btn">Guardar nota</button></div></form>`)}
 function saveNote(e){e.preventDefault();let f=e.target,old=state.notes.find(x=>x.id===editing.id),obj={id:editing.id||uid(),projectId:old?.projectId||state.activeProjectId,title:f.title.value,text:f.text.value,tag:f.tag.value,author:f.author.value,image:old?.image||''};let file=f.image.files[0];let done=()=>{if(old)Object.assign(old,obj);else state.notes.unshift(obj);save();closeModal();toast('Nota guardada')};if(file){let r=new FileReader();r.onload=()=>{obj.image=r.result;done()};r.readAsDataURL(file)}else done()}
 function previewFile(input,id){let file=input.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{let img=document.getElementById(id);img.src=r.result;img.classList.remove('hidden')};r.readAsDataURL(file)}
