@@ -785,6 +785,25 @@ function switchClientTab(tab){
  document.querySelectorAll('.public-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.clientTab===tab));
 }
 function clientText(ca,es){return currentLanguage==='es'?es:ca}
+function clientProposalIntro(raw){
+ const value=String(raw||'').trim().replace(/[’‘]/g,"'").replace(/\\s+/g,' ');
+ const defaults=[
+  {
+   ca:"Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.",
+   es:"Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos los datos en la lista."
+  },
+  {
+   ca:"Hem preparat aquesta selecció de continguts perquè la pugueu revisar.",
+   es:"Hemos preparado esta selección de contenidos para que podáis revisarla."
+  },
+  {
+   ca:"Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.",
+   es:"Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos los datos en la lista."
+  }
+ ];
+ const match=defaults.find(item=>item.ca.replace(/[’‘]/g,"'").replace(/\\s+/g,' ')===value);
+ return match?clientText(match.ca,match.es):(raw||clientText("Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.","Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos los datos en la lista."));
+}
 function clientStatusLabel(status){
  const labels={
   'Idea':['Idea','Idea'],
@@ -893,10 +912,7 @@ function renderPublicProposal(){
  let title=clientProposal.title||clientText('Proposta de contingut','Propuesta de contenido');
  if(title==='Proposta de contingut')title=clientText('Proposta de contingut','Propuesta de contenido');
  else if(title.startsWith('Proposta de contingut · '))title=clientText('Proposta de contingut · ','Propuesta de contenido · ')+title.slice('Proposta de contingut · '.length);
- const defaultIntroCa="Hem preparat aquesta selecció d’idees i continguts per al perfil d’Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.";
- const defaultIntroEs="Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos los datos en la lista.";
- let intro=clientProposal.intro||clientText(defaultIntroCa,defaultIntroEs);
- if(intro===defaultIntroCa)intro=clientText(defaultIntroCa,defaultIntroEs);
+ const intro=clientProposalIntro(clientProposal.intro);
  shell.innerHTML='<header class="public-header"><div class="public-brand-block"><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-brand-caption">'+clientText('CONTINGUT I ESTRATÈGIA','CONTENIDO Y ESTRATEGIA')+'</div></div><div class="public-header-actions"><div class="public-updated"><span class="public-updated-label">'+clientText('Darrera actualització','Última actualización')+'</span><strong>'+esc(updated||'—')+'</strong></div><label class="public-language-picker"><span>'+clientText('Idioma','Idioma')+'</span><select class="language-select" id="client-language-select" aria-label="'+clientText('Idioma','Idioma')+'"><option value="ca" '+(currentLanguage==='ca'?'selected':'')+'>CAT</option><option value="es" '+(currentLanguage==='es'?'selected':'')+'>ES</option></select></label></div></header><section class="public-hero"><div class="public-hero-kicker">'+clientText('PROPOSTA DE CONTINGUT','PROPUESTA DE CONTENIDO')+' · '+esc(clientProposal.projectName||'')+'</div><h1 class="public-title">'+esc(title)+'</h1><p class="public-intro">'+esc(intro)+'</p></section><nav class="public-tabs"><button class="active" data-client-tab="feed">'+clientText('Feed visual','Feed visual')+'</button><button data-client-tab="list">'+clientText('Llista de publicacions','Lista de publicaciones')+'</button><button data-client-tab="gallery">'+clientText('Galeria','Galería')+'</button></nav><section id="public-feed"><div class="public-feed-toolbar"><h2 class="public-feed-heading">'+clientText('Vista del perfil','Vista del perfil')+'</h2><span class="public-feed-count">'+posts.length+' '+clientText('publicacions','publicaciones')+'</span></div><div class="public-feed-grid">'+(cards||'<p class="public-notfound">'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</div></section><section id="public-list" class="public-list hidden">'+(rows||'<p>'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</section><section id="public-gallery-view" class="hidden">'+gallery+'</section><div id="client-post-modal" class="public-post-modal hidden"><div class="public-post-dialog"><button class="public-post-close" type="button" data-close-client-post aria-label="'+clientText('Tancar','Cerrar')+'">×</button><div id="client-post-detail"></div></div></div><footer class="public-footer">SARA &amp; NINA STUDIO · '+clientText('ESPAI DE REVISIÓ DE CONTINGUTS','ESPACIO DE REVISIÓN DE CONTENIDOS')+'</footer>';
  bindClientPortalEvents(shell);
 }
