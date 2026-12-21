@@ -176,7 +176,7 @@ const SUPABASE_URL="https://juchtytiqkrgqqwzuyld.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_-cMQtKo25FGi5Pp-coe38A_vBWuwHAH";
 const EDITOR_EMAILS=["holaninabaldo@gmail.com","hello.sarasoldevila@gmail.com"];
 let supabaseClient=null,currentUser=null,remoteReady=false,remoteChannel=null,remoteFeedbackChannel=null;
-let supabaseSdkPromise=null;
+let supabaseSdkPromise=null,cloudWorkspaceLoaded=false,localCacheRestorePromise=Promise.resolve();
 function ensureSupabaseSdk(){
  if(window.supabase?.createClient)return Promise.resolve(window.supabase);
  if(supabaseSdkPromise)return withTimeout(supabaseSdkPromise,12000,'El servei de connexió està trigant massa a carregar.');
@@ -434,7 +434,10 @@ async function restoreState(){
  try{
   const db=await openStudioDB();
   const saved=await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readonly'),req=tx.objectStore(DB_STORE).get(DB_KEY);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});
-  db.close();if(saved){state=normalize(saved);render()}else await saveLocalState();
+  db.close();
+  // Use the local cache only as a fast fallback. Never replace newer cloud data with it.
+  if(saved&&!cloudWorkspaceLoaded){state=normalize(saved);render()}
+  else if(!saved&&!cloudWorkspaceLoaded)await saveLocalState();
  }catch(err){console.error('Error carregant l’espai de treball:',err);toast('No s’ha pogut obrir l’emmagatzematge del navegador.')}
 }
 function setCloudStatus(message){const el=document.getElementById('cloudstatus');if(el)el.textContent=message}
@@ -449,7 +452,7 @@ function showAuth(message=''){
  document.getElementById('app-shell').style.display='none';document.getElementById('authscreen').style.display='flex';
  document.getElementById('autherror').textContent=message;
 }
-async function signOut(){if(supabaseClient)await supabaseClient.auth.signOut();remoteReady=false;currentUser=null;if(remoteChannel)supabaseClient.removeChannel(remoteChannel);if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);if(mediaRealtimeChannel)supabaseClient.removeChannel(mediaRealtimeChannel);showAuth('Has tancat la sessió.')}
+async function signOut(){if(supabaseClient)await supabaseClient.auth.signOut();remoteReady=false;cloudWorkspaceLoaded=false;currentUser=null;if(remoteChannel)supabaseClient.removeChannel(remoteChannel);if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);if(mediaRealtimeChannel)supabaseClient.removeChannel(mediaRealtimeChannel);showAuth('Has tancat la sessió.')}
 async function loadCloudWorkspace(){
  setCloudStatus('Sincronitzant…');
  const {data,error}=await withTimeout(
@@ -459,10 +462,13 @@ async function loadCloudWorkspace(){
  );
  if(error)throw error;
  if(data?.data){
+  cloudWorkspaceLoaded=true;
   state=normalize(data.data);
   renderProjectControls();render();
   saveLocalState().catch(cacheError=>console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError));
  }else{
+  await localCacheRestorePromise;
+  cloudWorkspaceLoaded=true;
   state=normalize(state);remoteReady=true;await persistState();
  }
  renderProjectControls();
@@ -484,7 +490,10 @@ async function loadCloudWorkspace(){
 async function onAuthenticated(user){
  const email=(user.email||'').toLowerCase();
  if(!EDITOR_EMAILS.includes(email)){await supabaseClient.auth.signOut();showAuth('Aquest correu no té permisos d’edició.');return}
- currentUser=user;document.getElementById('authscreen').style.display='none';document.getElementById('app-shell').style.display='block';document.getElementById('signed-email').textContent=email;
+ currentUser=user;cloudWorkspaceLoaded=false;remoteReady=false;
+ document.getElementById('authscreen').style.display='none';document.getElementById('app-shell').style.display='block';document.getElementById('signed-email').textContent=email;
+ // Render device cache immediately while the authoritative cloud request is in flight.
+ localCacheRestorePromise=restoreState();
  try{await loadCloudWorkspace()}catch(err){console.error(err);remoteReady=false;setCloudStatus('Error de sincronització');toast('No s’ha pogut connectar amb el núvol: '+(err.message||'comprova Supabase'))}
 }
 async function initCloud(){
