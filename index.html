@@ -28,8 +28,17 @@
 @media(max-width:700px){.postlist-head,.postrow{grid-template-columns:80px 75px 60px 75px minmax(150px,1fr) 65px minmax(180px,1.5fr) 90px 60px;gap:8px;padding-left:10px;padding-right:10px}}
 
 .authscreen{position:fixed;inset:0;z-index:100;background:#f7f6f2;display:none;align-items:center;justify-content:center;padding:22px}.authcard{width:min(420px,100%);background:#fff;border:1px solid #e9e7e0;border-radius:14px;padding:30px;box-shadow:0 12px 40px #302b2010}.authcard h1{font:30px Georgia,serif;font-weight:400;margin:0 0 8px}.authcard p{color:#777;font-size:13px;margin:0 0 22px}.authcard label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#777;margin:13px 0 6px}.authcard input{width:100%;border:1px solid #e9e7e0;border-radius:7px;padding:12px}.authcard .btn{width:100%;margin-top:14px}.autherror{color:#9a554d;font-size:12px;margin-top:12px;min-height:18px}.cloudstatus{font-size:11px;color:#777}.signout{border:1px solid #d8d5cc;background:transparent;border-radius:7px;padding:7px 10px;font-size:11px;color:#555}
+
+/* Client approval portal */
+.share-linkbox{border-top:1px solid var(--line);padding-top:16px}.share-linkbox>label{display:block;font-size:9px;letter-spacing:.14em;color:#888;margin-bottom:8px}.share-linkrow{display:flex;gap:8px}.share-linkrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:7px;padding:10px;font-size:11px;background:#faf9f6}
+.client-response-badge{display:inline-block;margin-top:5px;border-radius:20px;padding:3px 7px;font-size:9px;background:#f0eee8;color:#605b50;white-space:nowrap}.client-response-badge.modify{background:#f4e4e0;color:#91564c}.client-response-badge.note{background:#e8e5ed;color:#635b74}.client-response-badge.ok{background:#e4ece2;color:#48634a}
+.public-shell{max-width:1180px;margin:0 auto;padding:32px 28px 80px;color:#292923}.public-header{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #e8e5dd;padding-bottom:18px}.public-brand{font:20px Georgia,serif;letter-spacing:.14em}.public-kicker{font-size:9px;letter-spacing:.2em;color:#8a877e;text-transform:uppercase;margin-top:6px}.public-updated{font-size:11px;color:#888}.public-title{font:40px/1.12 Georgia,serif;font-weight:400;margin:38px 0 10px}.public-intro{max-width:680px;color:#777;font-size:13px;white-space:pre-wrap;margin:0 0 28px}.public-tabs{display:flex;gap:8px;margin:26px 0 18px}.public-tabs button{border:1px solid #dedbd2;background:white;border-radius:24px;padding:9px 16px;font-size:11px;color:#666}.public-tabs button.active{background:#282823;border-color:#282823;color:white}.public-feed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.public-card,.public-row{background:#fff;border:1px solid #e8e5dd;border-radius:10px;overflow:hidden}.public-card-image{aspect-ratio:1;background:#eeece6;overflow:hidden}.public-card-image img{width:100%;height:100%;object-fit:cover;display:block}.public-card-info{padding:14px}.public-meta{font-size:9px;letter-spacing:.13em;color:#8a877e;text-transform:uppercase}.public-card-title{font:21px Georgia,serif;font-weight:400;margin:7px 0 8px}.public-caption{font-size:12px;color:#666;white-space:pre-wrap;margin:8px 0}.public-hashtags{font-size:11px;color:#888;white-space:pre-wrap}.public-response{border-top:1px solid #eae7df;margin-top:14px;padding-top:12px}.public-response label{display:block;font-size:9px;letter-spacing:.13em;color:#777;text-transform:uppercase;margin-bottom:7px}.public-response textarea{width:100%;min-height:75px;border:1px solid #e5e2d9;border-radius:7px;padding:9px;font:inherit;font-size:12px;resize:vertical}.public-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.public-actions button{border:1px solid #dcd8ce;border-radius:6px;background:#fff;padding:7px 9px;font-size:10px;color:#555}.public-actions button.primary{background:#292923;border-color:#292923;color:white}.public-actions button.request{background:#f3e5e1;border-color:#ead3cc;color:#895348}.public-current{font-size:10px;color:#777;margin-top:8px}.public-list{display:grid;gap:14px}.public-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0}.public-row-media{background:#eeece6;min-height:150px}.public-row-media img{width:100%;height:100%;min-height:150px;object-fit:cover;display:block}.public-row-content{padding:17px}.public-row-content .public-response{max-width:650px}.public-notfound{max-width:620px;margin:14vh auto;background:white;border:1px solid #e8e5dd;padding:34px;border-radius:12px;text-align:center}.public-notfound h1{font:30px Georgia,serif;font-weight:400}.public-notfound p{color:#777;font-size:13px}.public-footer{margin-top:48px;padding-top:17px;border-top:1px solid #e8e5dd;color:#aaa;font-size:9px;letter-spacing:.15em}
+@media(max-width:760px){.public-shell{padding:22px 14px 50px}.public-title{font-size:33px}.public-feed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.public-row{grid-template-columns:110px minmax(0,1fr)}.public-row-content{padding:12px}.public-header{align-items:flex-start;flex-direction:column}.share-linkrow{flex-wrap:wrap}.share-linkrow input{flex-basis:100%}}
+@media(max-width:480px){.public-feed-grid{grid-template-columns:1fr}.public-card-image{aspect-ratio:1.15}.public-row{grid-template-columns:1fr}.public-row-media{height:210px}.public-row-media img{height:210px}.public-response textarea{min-height:85px}}
+
 </style></head>
 <body>
+<div id="client-shell" class="public-shell" style="display:none"></div>
 <div class="authscreen" id="authscreen"><div class="authcard"><div class="brand" style="margin-bottom:24px">SARA &amp; NINA <small>STUDIO</small></div><h1>Espai de treball privat</h1><p>Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.</p><form id="authform"><label>Correu electrònic</label><input id="auth-email" type="email" autocomplete="username" required><label>Contrasenya</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="btn" type="submit">Iniciar sessió</button></form><button class="btn light" id="signup-btn" type="button" style="width:100%;margin-top:9px">Crear compte amb aquest correu</button><div class="autherror" id="autherror"></div><div class="hint">Accés restringit als dos comptes autoritzats.</div></div></div>
 <div class="shell" id="app-shell">
 <header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
@@ -39,7 +48,7 @@
 <main class="main">
 <section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div><div class="postlist-wrap"><div class="postlist-head"><span>DATA</span><span>DIA</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></section>
 <section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>El nostre feed</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
-<section id="view-share" class="hidden"><div class="heading"><div><div class="eyebrow">03 / Client presentation</div><h1>Compartir proposta</h1><div class="sub">Prepareu una presentació visual de només lectura per a la clienta.</div></div></div><div class="sharebox"><h2>Una proposta, en un sol document.</h2><p class="sub">Genera un fitxer HTML independent amb el feed, les imatges i els textos seleccionats. La clienta el podrà obrir al navegador sense tenir accés al vostre espai de treball.</p><div class="field" style="margin-top:18px"><label>Nom de la proposta</label><input id="sharetitle" value="Proposta de contingut · Sara &amp; Nina Studio"></div><div class="field" style="margin-top:14px"><label>Missatge de presentació</label><textarea id="shareintro">Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Aquí podeu veure la proposta visual i els detalls de cada publicació.</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="exportPresentation()">↗ Generar presentació HTML</button><button class="btn light" onclick="previewPresentation()">Previsualitzar</button></div><p class="hint">Nota: sense backend, les dades queden guardades en aquest navegador. L’HTML exportat és una còpia estàtica per enviar a la clienta; no és un enllaç sincronitzat ni permet comentaris.</p><div class="sharesteps"><div class="step"><b>01 · Crear</b><span>Creeu i editeu les publicacions a Posts.</span></div><div class="step"><b>02 · Ordenar</b><span>Seleccioneu i organitzeu el feed.</span></div><div class="step"><b>03 · Presentar</b><span>Exporteu una vista neta per a la clienta.</span></div></div><div id="clientpreview" class="hidden" style="margin-top:22px"></div></div></section>
+<section id="view-share" class="hidden"><div class="heading"><div><div class="eyebrow">03 / Client approval</div><h1>Compartir proposta</h1><div class="sub">Crea un enllaç privat de revisió per a la clienta.</div></div></div><div class="sharebox"><h2>Proposta visual amb validació</h2><p class="sub">La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.</p><div class="field" style="margin-top:18px"><label>Nom de la proposta</label><input id="sharetitle" value="Proposta de contingut · Sara &amp; Nina Studio"></div><div class="field" style="margin-top:14px"><label>Missatge de presentació</label><textarea id="shareintro">Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="publishClientProposal()">↗ Crear / actualitzar enllaç</button></div><div id="sharelinkbox" class="share-linkbox hidden" style="margin-top:18px"><label for="shareurl">ENLLAÇ PER ENVIAR A LA CLIENTA</label><div class="share-linkrow"><input id="shareurl" readonly><button class="btn light" onclick="copyShareLink()">Copiar</button><button class="btn light" onclick="openShareLink()">Obrir</button></div><p class="hint">El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s'esborren en actualitzar la proposta.</p></div><div class="sharesteps"><div class="step"><b>01 · Preparar</b><span>Reviseu les publicacions i l’ordre del feed.</span></div><div class="step"><b>02 · Compartir</b><span>Genereu l’enllaç privat de revisió.</span></div><div class="step"><b>03 · Validar</b><span>La clienta respon a cada publicació.</span></div></div></div></section>
 </main></div></div>
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modaltitle">Nova nota</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -47,7 +56,8 @@
 const SUPABASE_URL="https://juchtytiqkrgqqwzuyld.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_-cMQtKo25FGi5Pp-coe38A_vBWuwHAH";
 const EDITOR_EMAILS=["holaninabaldo@gmail.com","hello.sarasoldevila@gmail.com"];
-let supabaseClient=null,currentUser=null,remoteReady=false,remoteChannel=null;
+let supabaseClient=null,currentUser=null,remoteReady=false,remoteChannel=null,remoteFeedbackChannel=null;
+let clientFeedback=[],clientProposal=null,clientShareToken=null;
 const KEY='lamerca_content_studio_v2';
 let state=load(), currentFilter='all', editing=null, dragId=null;
 function load(){
@@ -55,7 +65,7 @@ function load(){
  return normalize({notes:[],posts:[],feed:[]});
 }
 function normalize(s){
- s.notes=s.notes||[];s.posts=s.posts||[];
+ s.notes=s.notes||[];s.posts=s.posts||[];s.clientShareTokens=s.clientShareTokens||{};s.clientShareMeta=s.clientShareMeta||{};
  s.projects=Array.isArray(s.projects)&&s.projects.length?s.projects:[{id:'saguir',name:'Saguir'}];
  if(!s.projects.some(p=>p.id==='saguir'))s.projects.unshift({id:'saguir',name:'Saguir'});
  s.activeProjectId=s.activeProjectId||'saguir';if(!s.projects.some(p=>p.id===s.activeProjectId))s.activeProjectId=s.projects[0].id;
@@ -65,8 +75,45 @@ function normalize(s){
 function activeProject(){return state.projects.find(p=>p.id===state.activeProjectId)||state.projects[0]}
 function activePosts(){return state.posts.filter(p=>(p.projectId||'saguir')===state.activeProjectId)}
 function activeNotes(){return state.notes.filter(n=>(n.projectId||'saguir')===state.activeProjectId)}
+
+function feedbackLabel(decision){return decision==='ok'?'OK de la clienta':decision==='modify'?'Modificacions demanades':decision==='note'?'Nota de la clienta':'Sense resposta'}
+function clientFeedbackBadge(postId){const f=clientFeedback.find(x=>x.postId===postId);return f?'<span class="client-response-badge '+esc(f.decision)+'">'+esc(feedbackLabel(f.decision))+'</span>':''}
+async function loadClientFeedback(){
+ if(!supabaseClient||!currentUser||!remoteReady)return;
+ try{
+  const {data,error}=await supabaseClient.from('studio_client_snapshot').select('data').eq('id',state.activeProjectId).maybeSingle();
+  if(error)throw error;
+  clientFeedback=data?.data?.feedback||[];
+  renderPosts();renderFeed();
+ }catch(err){console.warn('No s’ha pogut carregar el feedback de la clienta:',err)}
+}
+async function syncPublishedClientProposals(){
+ if(!remoteReady||!supabaseClient||!currentUser)return;
+ for(const [projectId,token] of Object.entries(state.clientShareTokens||{})){
+  if(!token)continue;
+  const {data:existing,error:readError}=await supabaseClient.from('studio_client_snapshot').select('data').eq('id',projectId).maybeSingle();
+  if(readError)throw readError;
+  const meta=state.clientShareMeta?.[projectId]||{},project=state.projects.find(x=>x.id===projectId);
+  let posts=state.posts.filter(p=>(p.projectId||'saguir')===projectId&&!p.archived).map(p=>({
+   id:p.id,title:p.title||'',type:p.type||'Post',category:p.category||'',status:p.status||'Idea',
+   caption:p.caption||'',hashtags:p.hashtags||'',publishDate:p.publishDate||'',publishTime:p.publishTime||'',
+   image:p.image||'',images:p.images|| (p.image?[p.image]:[])
+  }));
+  posts=await uploadEmbeddedImages(posts);
+  const proposal={shareToken:token,title:meta.title||('Proposta de contingut · '+(project?.name||'')),
+   intro:meta.intro||'Hem preparat aquesta selecció de continguts perquè la pugueu revisar.',
+   projectName:project?.name||'',updatedAt:new Date().toISOString(),posts,feedback:existing?.data?.feedback||[]};
+  const {error}=await supabaseClient.from('studio_client_snapshot').upsert({id:projectId,data:proposal},{onConflict:'id'});
+  if(error)throw error;
+ }
+}
+function randomShareToken(){
+ if(window.crypto?.randomUUID)return window.crypto.randomUUID()+window.crypto.randomUUID();
+ const bytes=new Uint8Array(48);window.crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+
 function renderProjectControls(){const select=document.getElementById('project-select');if(!select)return;select.innerHTML=state.projects.map(p=>`<option value="${esc(p.id)}" ${p.id===state.activeProjectId?'selected':''}>${esc(p.name)}</option>`).join('')}
-async function switchProject(id){if(!state.projects.some(p=>p.id===id)||id===state.activeProjectId)return;state.activeProjectId=id;renderProjectControls();render();await persistState();toast('Marca canviada: '+activeProject().name)}
+async function switchProject(id){if(!state.projects.some(p=>p.id===id)||id===state.activeProjectId)return;state.activeProjectId=id;renderProjectControls();render();await persistState();await loadClientFeedback();toast('Marca canviada: '+activeProject().name)}
 async function createProject(){const name=(prompt('Nom de la nova marca o compte:')||'').trim();if(!name)return;if(state.projects.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Ja existeix una marca amb aquest nom.');return}const project={id:uid(),name};state.projects.push(project);state.activeProjectId=project.id;await persistState();renderProjectControls();render();showView('posts');toast('Marca creada: '+name)}
 const DB_NAME='sara_nina_studio_db', DB_STORE='workspace', DB_KEY='main';
 function openStudioDB(){
@@ -113,7 +160,8 @@ async function persistState(){
  state=normalize(cloudData);await saveLocalState();
  const {error}=await supabaseClient.from('studio_workspace').upsert({id:'main',data:cloudData},{onConflict:'id'});
  if(error)throw error;
- setCloudStatus('Desat al núvol');
+ try{await syncPublishedClientProposals();setCloudStatus('Desat al núvol')}
+ catch(syncError){console.error('No s’ha pogut actualitzar la proposta compartida:',syncError);setCloudStatus('Proposta pendent d’actualitzar')}
 }
 async function restoreState(){
  try{
@@ -127,7 +175,7 @@ function showAuth(message=''){
  document.getElementById('app-shell').style.display='none';document.getElementById('authscreen').style.display='flex';
  document.getElementById('autherror').textContent=message;
 }
-async function signOut(){if(supabaseClient)await supabaseClient.auth.signOut();remoteReady=false;currentUser=null;if(remoteChannel)supabaseClient.removeChannel(remoteChannel);showAuth('Has tancat la sessió.')}
+async function signOut(){if(supabaseClient)await supabaseClient.auth.signOut();remoteReady=false;currentUser=null;if(remoteChannel)supabaseClient.removeChannel(remoteChannel);if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);showAuth('Has tancat la sessió.')}
 async function loadCloudWorkspace(){
  setCloudStatus('Sincronitzant…');
  const {data,error}=await supabaseClient.from('studio_workspace').select('data').eq('id','main').maybeSingle();
@@ -136,10 +184,13 @@ async function loadCloudWorkspace(){
  else {state=normalize(state);remoteReady=true;await persistState()}
  renderProjectControls();
  remoteReady=true;setCloudStatus('Sincronitzat');
+ await loadClientFeedback();
  if(remoteChannel)supabaseClient.removeChannel(remoteChannel);
  remoteChannel=supabaseClient.channel('studio-workspace-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'studio_workspace',filter:'id=eq.main'},async payload=>{
-  if(!payload.new?.data)return;state=normalize(payload.new.data);await saveLocalState();render();setCloudStatus('Actualitzat per l’altra editora');
+  if(!payload.new?.data)return;state=normalize(payload.new.data);await saveLocalState();render();await loadClientFeedback();setCloudStatus('Actualitzat per l’altra editora');
  }).subscribe();
+ if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);
+ remoteFeedbackChannel=supabaseClient.channel('studio-client-feedback-live').on('postgres_changes',{event:'*',schema:'public',table:'studio_client_snapshot'},async()=>{await loadClientFeedback()}).subscribe();
 }
 async function onAuthenticated(user){
  const email=(user.email||'').toLowerCase();
@@ -148,6 +199,8 @@ async function onAuthenticated(user){
  try{await loadCloudWorkspace()}catch(err){console.error(err);remoteReady=false;setCloudStatus('Error de sincronització');toast('No s’ha pogut connectar amb el núvol: '+(err.message||'comprova Supabase'))}
 }
 async function initCloud(){
+ const clientToken=new URLSearchParams(window.location.search).get('client');
+ if(clientToken){await initClientView(clientToken);return}
  await restoreState();
  if(!window.supabase?.createClient){showAuth('No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.');return}
  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
@@ -174,7 +227,7 @@ function save(){
 function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
-function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')document.getElementById('clientpreview').classList.add('hidden')}
+function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')renderShareLink()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 function render(){renderProjectControls();renderPosts();renderFeed()}
 function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' notes';let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
@@ -197,7 +250,7 @@ function renderPosts(){
    <span><span class="post-title">${esc(p.title||'Sense títol')}</span><br><span class="meta">${esc(p.category||'Saguir Style')}</span></span>
    ${cover?`<img class="thumb" src="${cover}">`:`<span class="no-thumb">—</span>`}
    <span class="post-caption">${esc(p.caption||p.notes||'Sense text')}</span>
-   <span><span class="status-pill">${esc(p.status||'Idea')}${p.archived?' · Arxivada':''}</span></span>
+   <span><span class="status-pill">${esc(p.status||'Idea')}${p.archived?' · Arxivada':''}</span>${clientFeedbackBadge(p.id)}</span>
    <button type="button" class="textbtn delete-row" title="Eliminar publicació" onclick="event.stopPropagation();deletePost('${p.id}')">Eliminar</button>
   </div>`;
  }).join('');
@@ -206,7 +259,7 @@ function renderPosts(){
 function renderFeed(){
  const el=document.getElementById('feed'),posts=activePosts().filter(p=>!p.archived);
  document.getElementById('feedcount').textContent=posts.length+' publicacions · '+activeProject().name;
- el.innerHTML=posts.length?posts.map(p=>`<div class="feeditem" draggable="true" data-id="${p.id}" onclick="openPost('${p.id}')">${coverOf(p)?`<img src="${coverOf(p)}">`:`<div class="empty">Sense imatge</div>`}<span class="formatmark" title="${esc(p.type)}">${formatIcon(p.type)} ${p.type==='Carrusel'?'Carrusel':p.type==='Reel'?'Reel':'Post'}</span><div class="overlay">${esc(p.title||'Sense títol')} · ${esc(p.status||'Idea')}</div></div>`).join(''):'<div class="emptyfeed">Encara no hi ha publicacions.</div>';
+ el.innerHTML=posts.length?posts.map(p=>`<div class="feeditem" draggable="true" data-id="${p.id}" onclick="openPost('${p.id}')">${coverOf(p)?`<img src="${coverOf(p)}">`:`<div class="empty">Sense imatge</div>`}<span class="formatmark" title="${esc(p.type)}">${formatIcon(p.type)} ${p.type==='Carrusel'?'Carrusel':p.type==='Reel'?'Reel':'Post'}</span><div class="overlay">${esc(p.title||'Sense títol')} · ${esc(p.status||'Idea')} ${clientFeedbackBadge(p.id)}</div></div>`).join(''):'<div class="emptyfeed">Encara no hi ha publicacions.</div>';
  let dragged=null;
  el.querySelectorAll('.feeditem').forEach(card=>{
   card.addEventListener('dragstart',e=>{dragged=card.dataset.id;dragId=dragged;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragged)});
@@ -346,27 +399,85 @@ async function deletePost(id){
  }
 }
 function newPostFromFeed(){showView('posts');openPost()}
-function presentationHTML(){let posts=activePosts().filter(p=>!p.archived);let title=document.getElementById('sharetitle').value||('Proposta de contingut · '+activeProject().name);let intro=document.getElementById('shareintro').value||'';let cards=posts.map(p=>`<article><div class="img">${(p.images&&p.images.length?p.images:[p.image]).filter(Boolean).map(src=>`<img src="${src}">`).join('')||'<div class="noimg">Imatge pendent</div>'}</div><div class="type">${esc(p.type)} · ${esc(p.category||'Altres')} · ${esc(p.status)}</div><h2>${esc(p.title)}</h2>${p.caption?`<p>${esc(p.caption).replace(/\n/g,'<br>')}</p>`:''}${p.hashtags?`<small>${esc(p.hashtags)}</small>`:''}</article>`).join('');return `<!doctype html><html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#292923;font:14px/1.6 Arial,sans-serif}.wrap{max-width:1050px;margin:auto;padding:45px 24px}.brand{font:22px Georgia,serif;letter-spacing:.15em}.eyebrow{font-size:10px;letter-spacing:.2em;color:#888;text-transform:uppercase;margin-top:8px}.intro{max-width:620px;color:#666;margin:25px 0 40px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}article{background:#fff;padding:0 0 18px}article .img{aspect-ratio:1;background:#e9e7df}article img{width:100%;height:100%;object-fit:cover} .noimg{height:100%;display:grid;place-items:center;color:#999}.type{font-size:9px;letter-spacing:.13em;color:#888;text-transform:uppercase;margin:14px 15px 6px}h2{font:22px Georgia,serif;font-weight:400;margin:0 15px 8px}p,small{display:block;margin:0 15px 8px;color:#666;font-size:12px}footer{margin-top:50px;padding-top:18px;border-top:1px solid #ddd;color:#999;font-size:10px;letter-spacing:.1em}@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:28px 15px}}@media(max-width:430px){.grid{grid-template-columns:1fr}}
-.postlist-wrap{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto}
-.postlist-head,.postrow{display:grid;grid-template-columns:100px 100px 75px 85px minmax(180px,1.3fr) 76px minmax(220px,2fr) 105px 65px;gap:12px;align-items:center;min-width:900px}
-.postlist-head{padding:12px 16px;background:#f7f6f2;color:#888;font-size:9px;letter-spacing:.13em}
-.postrow{padding:11px 16px;border-top:1px solid var(--line);cursor:pointer;font-size:11px;min-height:78px}
-.postrow:hover{background:#faf9f6}
-.postrow .post-title{font-size:12px;font-weight:600;color:var(--ink)}
-.postrow .post-caption{color:#777;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.postrow .thumb{width:58px;height:58px;object-fit:cover;border-radius:4px;background:#eeece6}
-.postrow .no-thumb{width:58px;height:58px;display:grid;place-items:center;background:#eeece6;color:#aaa;border-radius:4px}
-.postrow .muted{color:#888}
-.postrow.archived{opacity:.5}
-.postrow .status-pill{display:inline-block;background:#f0eee8;border-radius:20px;padding:5px 8px;font-size:9px;white-space:nowrap}
-.postrow.dragging{opacity:.35}.delete-row{color:#9a554d;font-size:10px;padding:5px;border:0;background:transparent;cursor:pointer}
-.feeditem.dragging{opacity:.35;outline:2px dashed #817761;outline-offset:-3px}
-.feeditem.dragover{outline:2px solid #817761;outline-offset:-2px}
-.feed-help{font-size:11px;color:#777;margin:0 0 12px}
-@media(max-width:700px){.postlist-head,.postrow{grid-template-columns:80px 75px 60px 75px minmax(150px,1fr) 65px minmax(180px,1.5fr) 90px 60px;gap:8px;padding-left:10px;padding-right:10px}}
-</style><div class="wrap"><div class="brand">SARA &amp; NINA STUDIO</div><div class="eyebrow">Content proposal</div><h1 style="font:38px Georgia,serif;font-weight:400;margin:35px 0 0">${esc(title)}</h1><div class="intro">${esc(intro).replace(/\n/g,'<br>')}</div><div class="grid">${cards||'<p>Encara no hi ha publicacions seleccionades.</p>'}</div><footer>SARA &amp; NINA STUDIO · PROPOSTA CREATIVA</footer></div></html>`}
-function exportPresentation(){let blob=new Blob([presentationHTML()],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='proposta-'+activeProject().name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();URL.revokeObjectURL(url);toast('Presentació HTML generada')}
-function previewPresentation(){let w=window.open();if(!w){toast('Permet les finestres emergents per previsualitzar');return}w.document.open();w.document.write(presentationHTML());w.document.close()}
+
+function renderShareLink(){
+ const token=state.clientShareTokens?.[state.activeProjectId],meta=state.clientShareMeta?.[state.activeProjectId]||{};
+ const title=document.getElementById('sharetitle'),intro=document.getElementById('shareintro');
+ if(title&&document.activeElement!==title)title.value=meta.title||('Proposta de contingut · '+activeProject().name);
+ if(intro&&document.activeElement!==intro)intro.value=meta.intro||"Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.";
+ const box=document.getElementById('sharelinkbox'),url=document.getElementById('shareurl');
+ if(box&&url&&token){url.value=clientLink(token);box.classList.remove('hidden')}else if(box)box.classList.add('hidden');
+}
+function clientLink(token){return window.location.origin+window.location.pathname+'?client='+encodeURIComponent(token)}
+async function publishClientProposal(){
+ if(!remoteReady||!currentUser){toast('Cal estar connectada per crear l’enllaç.');return}
+ const project=activeProject(),title=(document.getElementById('sharetitle').value||'').trim(),intro=(document.getElementById('shareintro').value||'').trim();
+ if(!activePosts().some(p=>!p.archived)){toast('Afegeix almenys una publicació abans de compartir.');return}
+ state.clientShareTokens=state.clientShareTokens||{};state.clientShareMeta=state.clientShareMeta||{};
+ state.clientShareTokens[project.id]=state.clientShareTokens[project.id]||randomShareToken();
+ state.clientShareMeta[project.id]={title:title||('Proposta de contingut · '+project.name),intro};
+ try{
+  await persistState();
+  const {data,error}=await supabaseClient.from('studio_client_snapshot').select('data').eq('id',project.id).maybeSingle();
+  if(error)throw error;if(!data?.data?.shareToken)throw new Error('No s’ha pogut publicar la proposta.');
+  renderShareLink();toast('Enllaç de revisió actualitzat.');
+ }catch(err){console.error(err);toast(err.message||'No s’ha pogut crear l’enllaç.')}
+}
+async function copyShareLink(){
+ const value=document.getElementById('shareurl')?.value;if(!value)return;
+ try{await navigator.clipboard.writeText(value);toast('Enllaç copiat')}
+ catch(e){const input=document.getElementById('shareurl');input.select();document.execCommand('copy');toast('Enllaç copiat')}
+}
+function openShareLink(){const value=document.getElementById('shareurl')?.value;if(value)window.open(value,'_blank','noopener')}
+async function initClientView(token){
+ const shell=document.getElementById('client-shell');
+ document.getElementById('authscreen').style.display='none';document.getElementById('app-shell').style.display='none';shell.style.display='block';
+ shell.innerHTML='<div class="public-notfound"><h1>Carregant proposta…</h1></div>';
+ if(!window.supabase?.createClient){shell.innerHTML='<div class="public-notfound"><h1>No s’ha pogut carregar</h1><p>Comproveu la connexió i torneu a obrir l’enllaç.</p></div>';return}
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);clientShareToken=token;
+ try{
+  const {data,error}=await supabaseClient.rpc('get_client_proposal',{p_token:token});
+  if(error)throw error;
+  if(!data){shell.innerHTML='<div class="public-notfound"><h1>Aquesta proposta no està disponible</h1><p>L’enllaç pot haver caducat o no ser correcte. Demaneu a Sara &amp; Nina Studio que us comparteixi una nova proposta.</p></div>';return}
+  clientProposal=data;renderPublicProposal();
+ }catch(err){console.error(err);shell.innerHTML='<div class="public-notfound"><h1>No s’ha pogut obrir la proposta</h1><p>Torneu-ho a provar més tard o contacteu amb Sara &amp; Nina Studio.</p></div>'}
+}
+function switchClientTab(tab){
+ document.getElementById('public-feed').classList.toggle('hidden',tab!=='feed');document.getElementById('public-list').classList.toggle('hidden',tab!=='list');
+ document.querySelectorAll('.public-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+}
+function clientFeedbackMarkup(post){
+ const f=(clientProposal.feedback||[]).find(x=>x.postId===post.id),id=esc(post.id);
+ const status=f?'<div class="public-current">Estat: <strong>'+esc(feedbackLabel(f.decision))+'</strong>'+(f.comment?' · '+esc(f.comment):'')+'</div>':'<div class="public-current">Encara no heu respost a aquesta publicació.</div>';
+ return '<div class="public-response"><label for="client-comment-'+id+'">Comentari o nota</label><textarea id="client-comment-'+id+'" placeholder="Escriviu què voldríeu canviar o afegir…">'+esc(f?.comment||'')+'</textarea><div class="public-actions"><button class="primary" onclick="submitClientFeedback(\''+id+'\',\'ok\',this)">OK</button><button class="request" onclick="submitClientFeedback(\''+id+'\',\'modify\',this)">Demanar modificacions</button><button onclick="submitClientFeedback(\''+id+'\',\'note\',this)">Afegir nota</button></div>'+status+'</div>';
+}
+function renderPublicProposal(){
+ const shell=document.getElementById('client-shell'),posts=clientProposal.posts||[];
+ const updated=clientProposal.updatedAt?new Date(clientProposal.updatedAt).toLocaleDateString('ca-ES'):'';
+ const cards=posts.map(p=>{
+  const cover=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean)[0];
+  return '<article class="public-card"><div class="public-card-image">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'">':'')+'</div><div class="public-card-info"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+clientFeedbackMarkup(p)+'</div></article>';
+ }).join('');
+ const rows=posts.map(p=>{
+  const cover=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean)[0];
+  const images=(p.images||[]).filter(Boolean).map(src=>'<img src="'+esc(src)+'" alt="">').join('');
+  return '<article class="public-row"><div class="public-row-media">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'">':'')+'</div><div class="public-row-content"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+(images?'<div class="public-hashtags">Imatges del carrusel</div>':'')+clientFeedbackMarkup(p)+'</div></article>';
+ }).join('');
+ shell.innerHTML='<header class="public-header"><div><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-kicker">Proposta de contingut · '+esc(clientProposal.projectName||'')+'</div></div><div class="public-updated">'+(updated?'Actualitzada el '+esc(updated):'')+'</div></header><h1 class="public-title">'+esc(clientProposal.title||'Proposta de contingut')+'</h1><p class="public-intro">'+esc(clientProposal.intro||'')+'</p><div class="public-tabs"><button class="active" data-tab="feed" onclick="switchClientTab(\'feed\')">Feed visual</button><button data-tab="list" onclick="switchClientTab(\'list\')">Llista de publicacions</button></div><section id="public-feed" class="public-feed-grid">'+(cards||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><section id="public-list" class="public-list hidden">'+(rows||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><footer class="public-footer">SARA &amp; NINA STUDIO · ESPAI DE REVISIÓ DE CONTINGUTS</footer>';
+}
+async function submitClientFeedback(postId,decision,button){
+ const box=button.closest('.public-response'),input=box?.querySelector('textarea'),comment=(input?.value||'').trim();
+ if((decision==='modify'||decision==='note')&&!comment){input?.focus();toast('Escriviu una nota perquè puguem entendre la vostra resposta.');return}
+ button.disabled=true;
+ try{
+  const {data,error}=await supabaseClient.rpc('submit_client_feedback',{p_token:clientShareToken,p_post_id:postId,p_decision:decision,p_comment:comment});
+  if(error)throw error;
+  const existing=(clientProposal.feedback||[]).findIndex(f=>f.postId===postId);
+  if(existing>=0)clientProposal.feedback[existing]=data;else clientProposal.feedback.push(data);
+  renderPublicProposal();toast('Resposta enviada correctament.');
+ }catch(err){console.error(err);toast(err.message||'No s’ha pogut enviar la resposta.');button.disabled=false}
+}
+
 render();
 initCloud();
 </script></body></html>
