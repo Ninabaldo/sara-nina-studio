@@ -195,6 +195,33 @@ const CA_ES={
 'No s’ha pogut connectar amb el núvol: ':'No se ha podido conectar con la nube: ','Error de sincronització':'Error de sincronización','Sincronitzant…':'Sincronizando…','Sincronitzat':'Sincronizado','Desat al núvol':'Guardado en la nube','Actualitzat per l’altra editora':'Actualizado por la otra editora','Proposta pendent d’actualitzar':'Propuesta pendiente de actualizar','No s’han pogut desar els canvis. Comprova l’espai disponible del navegador.':'No se han podido guardar los cambios. Comprueba el espacio disponible del navegador.',
 'No s’ha pogut obrir l’emmagatzematge del navegador':'No se ha podido abrir el almacenamiento del navegador','No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.':'No se ha podido cargar el servicio de conexión. Comprueba la conexión a internet e inténtalo de nuevo.','No s’ha pogut carregar la biblioteca de Media':'No se ha podido cargar la biblioteca de Media','Nom de la nova marca o compte:':'Nombre de la nueva marca o cuenta:','Ja existeix una marca amb aquest nom.':'Ya existe una marca con ese nombre.','Marca canviada:':'Marca cambiada:','Marca creada:':'Marca creada:'
 };
+Object.assign(CA_ES,{
+ 'Publicació guardada correctament':'Publicación guardada correctamente',
+ 'Publicació eliminada':'Publicación eliminada',
+ 'No s’ha pogut eliminar. Torna-ho a provar.':'No se ha podido eliminar. Vuelve a intentarlo.',
+ 'Convertir en post ↗':'Convertir en publicación ↗',
+ 'Convertir en post':'Convertir en publicación',
+ 'Arxivada':'Archivada',
+ 'Ex. 3 looks per aquestes festes':'Ej. 3 looks para estas fiestas',
+ 'Ex. Campanya, Idees, Producte':'Ej. Campaña, Ideas, Producto',
+ 'Ex. Campanya, Novetats, Editorial':'Ej. Campaña, Novedades, Editorial',
+ 'Escriviu aquí totes les idees, referències, guió, observacions...':'Escribe aquí todas las ideas, referencias, guion y observaciones...',
+ 'No s’han pogut pujar les imatges':'No se han podido subir las imágenes',
+ 'Format no admès: ':'Formato no admitido: ',
+ ' supera el límit de 25 MB.':' supera el límite de 25 MB.',
+ 'Pujant ':'Subiendo ',
+ ' de ':' de ',
+ 'No s’ha pogut eliminar la imatge.':'No se ha podido eliminar la imagen.',
+ 'No s’ha pogut carregar la biblioteca de Media':'No se ha podido cargar la biblioteca de Media',
+ 'Aquesta imatge està utilitzada en una publicació o nota.':'Esta imagen se está utilizando en una publicación o nota.',
+ 'Crear / actualitzar enllaç':'Crear / actualizar enlace',
+ 'S’ha cancel·lat el desament':'Se ha cancelado el guardado',
+ 'Error desant les dades':'Error al guardar los datos',
+ 'No s’ha pogut obrir l’emmagatzematge del navegador':'No se ha podido abrir el almacenamiento del navegador',
+ 'Nova idea / publicació':'Nueva idea / publicación',
+ 'Enllaç copiat':'Enlace copiado',
+ 'Pots seleccionar diverses imatges.':'Puedes seleccionar varias imágenes.'
+});
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
 let currentLanguage=localStorage.getItem(LANGUAGE_KEY)||'ca';
 function translateTextNode(node){
@@ -448,7 +475,7 @@ el.querySelectorAll('.note').forEach(card=>{card.addEventListener('dragstart',()
 
 function mediaPublicUrl(path){return supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl}
 function prettyFileSize(bytes){const n=Number(bytes)||0;if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(0)+' KB';return (n/(1024*1024)).toFixed(1)+' MB'}
-function prettyMediaDate(value){if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString('ca-ES')}
+function prettyMediaDate(value){if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString(currentLanguage==='es'?'es-ES':'ca-ES')}
 async function registerMediaObject(path,fileName,mimeType,fileSize,projectId=state.activeProjectId){
  const {data,error}=await supabaseClient.from('studio_media_library').insert({
   project_id:projectId,storage_path:path,file_name:fileName,mime_type:mimeType||'image/jpeg',file_size:fileSize||0,uploaded_by:currentUser?.email||''
@@ -781,7 +808,7 @@ function clientFeedbackMarkup(post){
 }
 function renderPublicProposal(){
  const shell=document.getElementById('client-shell'),posts=clientProposal.posts||[];
- const updated=clientProposal.updatedAt?new Date(clientProposal.updatedAt).toLocaleDateString('ca-ES'):'';
+ const updated=clientProposal.updatedAt?new Date(clientProposal.updatedAt).toLocaleDateString(currentLanguage==='es'?'es-ES':'ca-ES'):'';
  const cards=posts.map(p=>{
   const cover=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean)[0];
   return '<article class="public-card"><div class="public-card-image">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'">':'')+'</div><div class="public-card-info"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+clientFeedbackMarkup(p)+'</div></article>';
