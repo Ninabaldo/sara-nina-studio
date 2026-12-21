@@ -1347,5 +1347,5 @@ async function submitClientFeedback(postId,decision,button){
 }
 render();
 initLanguage();
-const mediaDropzone=document.querySelector('.media-upload-note');if(mediaDropzone){mediaDropzone.addEventListener('dragover',e=>{e.preventDefault();mediaDropzone.classList.add('drag-active')});mediaDropzone.addEventListener('dragleave',()=>mediaDropzone.classList.remove('drag-active'));mediaDropzone.addEventListener('drop',async e=>{e.preventDefault();mediaDropzone.classList.remove('drag-active');try{await uploadMediaFiles(e.dataTransfer.files)}catch(err){toast(err.message||'No s’han pogut pujar les imatges.')}})}initCloud();initCloud();
+const mediaDropzone=document.querySelector('.media-upload-note');if(mediaDropzone){mediaDropzone.addEventListener('dragover',e=>{e.preventDefault();mediaDropzone.classList.add('drag-active')});mediaDropzone.addEventListener('dragleave',()=>mediaDropzone.classList.remove('drag-active'));mediaDropzone.addEventListener('drop',async e=>{e.preventDefault();mediaDropzone.classList.remove('drag-active');try{await uploadMediaFiles(e.dataTransfer.files)}catch(err){toast(err.message||'No s’han pogut pujar les imatges.')}})}initCloud();
 </script></body></html>
