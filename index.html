@@ -160,7 +160,7 @@
 <div class="shell" id="app-shell">
 <header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
 <div class="layout"><aside><p class="workspace">WORKSPACE · MARQUES</p><nav class="nav">
-<button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Media</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
+<button type="button" data-view="posts" class="active" onclick="showView('posts')"><span class="ico">▤</span> Posts</button><button type="button" data-view="feed" onclick="showView('feed')"><span class="ico">▥</span> Feed</button><button type="button" data-view="media" onclick="showView('media')"><span class="ico">▧</span> Media</button><button type="button" data-view="share" onclick="showView('share')"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
 <main class="main">
 <section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div><div class="postlist-wrap"><div class="postlist-head"><span>DATA</span><span>DIA</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></section>
@@ -396,11 +396,12 @@ async function uploadEmbeddedImages(value,cache=new Map(),projectId=state.active
  return value;
 }
 async function persistState(){
- await saveLocalState();
+ // Never let an IndexedDB cache stall cloud persistence.
+ saveLocalState().catch(cacheError=>console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError));
  if(!remoteReady||!supabaseClient||!currentUser)return;
  const cloudData=await uploadEmbeddedImages(state);
- // Replace local embedded image data with hosted URLs after successful upload.
- state=normalize(cloudData);await saveLocalState();
+ state=normalize(cloudData);
+ saveLocalState().catch(cacheError=>console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError));
  const {error}=await supabaseClient.from('studio_workspace').upsert({id:'main',data:cloudData},{onConflict:'id'});
  if(error)throw error;
  try{await syncPublishedClientProposals();setCloudStatus('Desat al núvol')}
@@ -423,25 +424,51 @@ async function loadCloudWorkspace(){
  setCloudStatus('Sincronitzant…');
  const {data,error}=await supabaseClient.from('studio_workspace').select('data').eq('id','main').maybeSingle();
  if(error)throw error;
- if(data?.data){state=normalize(data.data);await saveLocalState();renderProjectControls();render()}
- else {state=normalize(state);remoteReady=true;await persistState()}
+ if(data?.data){
+  state=normalize(data.data);
+  renderProjectControls();render();
+  // IndexedDB is only a cache; it must never block the cloud-backed UI.
+  saveLocalState().catch(cacheError=>console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError));
+ }else{
+  state=normalize(state);
+  renderProjectControls();render();
+  remoteReady=true;
+  persistState().catch(saveError=>console.error('No s’ha pogut inicialitzar l’espai de treball:',saveError));
+ }
  renderProjectControls();
- remoteReady=true;setCloudStatus('Sincronitzat');
- await loadClientFeedback();
+ remoteReady=true;
+ setCloudStatus('Sincronitzat · '+state.posts.length+' publicacions');
+ // Feedback is secondary and must not hold up the workspace or navigation.
+ loadClientFeedback().catch(feedbackError=>console.warn('No s’ha pogut carregar el feedback:',feedbackError));
  if(remoteChannel)supabaseClient.removeChannel(remoteChannel);
  remoteChannel=supabaseClient.channel('studio-workspace-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'studio_workspace',filter:'id=eq.main'},async payload=>{
-  if(!payload.new?.data)return;state=normalize(payload.new.data);await saveLocalState();render();await loadClientFeedback();setCloudStatus('Actualitzat per l’altra editora');
+  if(!payload.new?.data)return;
+  state=normalize(payload.new.data);render();
+  saveLocalState().catch(cacheError=>console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError));
+  loadClientFeedback().catch(feedbackError=>console.warn(feedbackError));
+  setCloudStatus('Actualitzat per l’altra editora');
  }).subscribe();
  if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);
  remoteFeedbackChannel=supabaseClient.channel('studio-client-feedback-live').on('postgres_changes',{event:'*',schema:'public',table:'studio_client_snapshot'},async()=>{await loadClientFeedback()}).subscribe();
  if(mediaRealtimeChannel)supabaseClient.removeChannel(mediaRealtimeChannel);
  mediaRealtimeChannel=supabaseClient.channel('studio-media-library-live').on('postgres_changes',{event:'*',schema:'public',table:'studio_media_library'},async()=>{if(!document.getElementById('view-media').classList.contains('hidden'))await loadMediaLibrary();if(document.getElementById('media-picker-back').classList.contains('show'))await refreshMediaPicker()}).subscribe();
+ if(!document.getElementById('view-media').classList.contains('hidden'))loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la biblioteca de Media')});
 }
+let authLoadUserId=null,authLoadPromise=null;
 async function onAuthenticated(user){
  const email=(user.email||'').toLowerCase();
  if(!EDITOR_EMAILS.includes(email)){await supabaseClient.auth.signOut();showAuth('Aquest correu no té permisos d’edició.');return}
+ if(authLoadUserId===user.id){
+  if(authLoadPromise)return authLoadPromise;
+  if(remoteReady)return;
+ }
+ authLoadUserId=user.id;
  currentUser=user;document.getElementById('authscreen').style.display='none';document.getElementById('app-shell').style.display='block';document.getElementById('signed-email').textContent=email;
- try{await loadCloudWorkspace()}catch(err){console.error(err);remoteReady=false;setCloudStatus('Error de sincronització');toast('No s’ha pogut connectar amb el núvol: '+(err.message||'comprova Supabase'))}
+ authLoadPromise=(async()=>{
+  try{await loadCloudWorkspace()}
+  catch(err){console.error(err);remoteReady=false;setCloudStatus('Error de sincronització');toast('No s’ha pogut connectar amb el núvol: '+(err.message||'comprova Supabase'))}
+ })();
+ try{await authLoadPromise}finally{authLoadPromise=null}
 }
 async function initCloud(){
  const clientToken=new URLSearchParams(window.location.search).get('client');
@@ -451,7 +478,7 @@ async function initCloud(){
  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  const {data:{session}}=await supabaseClient.auth.getSession();
  if(session)await onAuthenticated(session.user);else showAuth();
- supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session)onAuthenticated(session.user);else{remoteReady=false;currentUser=null;showAuth()}});
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session)onAuthenticated(session.user);else{remoteReady=false;authLoadUserId=null;authLoadPromise=null;currentUser=null;showAuth()}});
  document.getElementById('authform').addEventListener('submit',async e=>{
   e.preventDefault();const email=document.getElementById('auth-email').value.trim().toLowerCase(),password=document.getElementById('auth-password').value;
   if(!EDITOR_EMAILS.includes(email)){document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';return}
@@ -472,8 +499,25 @@ function save(){
 function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
-function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')renderShareLink();if(v==='media')loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la biblioteca de Media')})}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function showView(v){
+ const target=document.getElementById('view-'+v);
+ if(!target)return;
+ document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
+ target.classList.remove('hidden');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ if(v==='posts')renderPosts();
+ if(v==='feed')renderFeed();
+ if(v==='share')renderShareLink();
+ if(v==='media'){
+  if(!remoteReady){
+   const el=document.getElementById('media-gallery');
+   if(el)el.innerHTML='<div class="media-empty">La biblioteca estarà disponible quan acabi la sincronització.</div>';
+   return;
+  }
+  loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la biblioteca de Media')});
+ }
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 function render(){renderProjectControls();renderPosts();renderFeed()}
 function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' notes';let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
 el.querySelectorAll('.note').forEach(card=>{card.addEventListener('dragstart',()=>dragId=card.dataset.id);card.addEventListener('dragover',e=>e.preventDefault());card.addEventListener('drop',e=>{e.preventDefault();let target=card.dataset.id;let a=state.notes.findIndex(x=>x.id===dragId),b=state.notes.findIndex(x=>x.id===target);if(a>-1&&b>-1){let [it]=state.notes.splice(a,1);state.notes.splice(b,0,it);save()}})})}
