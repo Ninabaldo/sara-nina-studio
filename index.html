@@ -36,6 +36,12 @@
 @media(max-width:760px){.public-shell{padding:22px 14px 50px}.public-title{font-size:33px}.public-feed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.public-row{grid-template-columns:110px minmax(0,1fr)}.public-row-content{padding:12px}.public-header{align-items:flex-start;flex-direction:column}.share-linkrow{flex-wrap:wrap}.share-linkrow input{flex-basis:100%}}
 @media(max-width:480px){.public-feed-grid{grid-template-columns:1fr}.public-card-image{aspect-ratio:1.15}.public-row{grid-template-columns:1fr}.public-row-media{height:210px}.public-row-media img{height:210px}.public-response textarea{min-height:85px}}
 
+
+/* Shared Media library */
+.media-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 16px}.media-toolbar strong{font:18px Georgia,serif;font-weight:400}.media-toolbar input{width:min(280px,100%);border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fff}.media-upload-note{border:1px dashed #c9c6bc;background:#fff;border-radius:10px;padding:17px 20px;display:flex;align-items:center;gap:14px}.media-upload-note p{font-size:11px;color:#888;margin:4px 0 0}.media-upload-note strong{font-size:12px;font-weight:600}.media-upload-icon{width:34px;height:34px;border-radius:50%;background:#efede7;display:grid;place-items:center;font-size:20px;flex-shrink:0}.media-upload-status{min-height:22px;margin:8px 0;color:#777;font-size:11px}.media-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.media-card{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;min-width:0}.media-card-image{aspect-ratio:1;background:#eeece6;display:block;width:100%;object-fit:cover}.media-card-info{padding:10px}.media-card-name{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.media-card-meta{font-size:9px;color:#8a877e;margin-top:4px}.media-card-actions{display:flex;gap:6px;margin-top:9px}.media-card-actions button{flex:1;min-width:0;border:1px solid #dedbd2;background:#fff;border-radius:5px;padding:6px 5px;color:#555;font-size:10px}.media-card-actions button.danger{color:#94564d}.media-empty{grid-column:1/-1;background:#fff;border:1px dashed #d4d0c6;border-radius:10px;padding:40px 20px;text-align:center;color:#888;font-size:12px}.post-media-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.media-picker-back{display:none;position:fixed;inset:0;background:#1f1e1bd9;z-index:18;align-items:center;justify-content:center;padding:18px}.media-picker-back.show{display:flex}.media-picker-modal{width:min(900px,100%);max-height:90vh;overflow:auto;background:#fbfaf7;border-radius:13px;padding:22px}.media-picker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.media-picker-card{padding:0;text-align:left;border:2px solid transparent;border-radius:8px;background:#fff;overflow:hidden}.media-picker-card.selected{border-color:#887a63;box-shadow:0 0 0 2px #887a6330}.media-picker-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#eeece6}.media-picker-card span{display:block;font-size:10px;padding:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.media-picker-empty{grid-column:1/-1;padding:30px;text-align:center;color:#888;border:1px dashed #d4d0c6;border-radius:8px}.media-upload-note.drag-active{background:#f2efe8;border-color:#8f8168}
+@media(max-width:850px){.media-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.media-gallery,.media-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-upload-note{align-items:flex-start;flex-wrap:wrap}.media-upload-note label{margin-left:48px}.media-toolbar{align-items:flex-start;flex-direction:column}.media-toolbar input{width:100%}}
+
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
@@ -43,14 +49,15 @@
 <div class="shell" id="app-shell">
 <header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
 <div class="layout"><aside><p class="workspace">WORKSPACE · MARQUES</p><nav class="nav">
-<button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
+<button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Media</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
 <main class="main">
 <section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div><div class="postlist-wrap"><div class="postlist-head"><span>DATA</span><span>DIA</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></section>
 <section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>El nostre feed</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
-<section id="view-share" class="hidden"><div class="heading"><div><div class="eyebrow">03 / Client approval</div><h1>Compartir proposta</h1><div class="sub">Crea un enllaç privat de revisió per a la clienta.</div></div></div><div class="sharebox"><h2>Proposta visual amb validació</h2><p class="sub">La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.</p><div class="field" style="margin-top:18px"><label>Nom de la proposta</label><input id="sharetitle" value="Proposta de contingut · Sara &amp; Nina Studio"></div><div class="field" style="margin-top:14px"><label>Missatge de presentació</label><textarea id="shareintro">Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="publishClientProposal()">↗ Crear / actualitzar enllaç</button></div><div id="sharelinkbox" class="share-linkbox hidden" style="margin-top:18px"><label for="shareurl">ENLLAÇ PER ENVIAR A LA CLIENTA</label><div class="share-linkrow"><input id="shareurl" readonly><button class="btn light" onclick="copyShareLink()">Copiar</button><button class="btn light" onclick="openShareLink()">Obrir</button></div><p class="hint">El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s'esborren en actualitzar la proposta.</p></div><div class="sharesteps"><div class="step"><b>01 · Preparar</b><span>Reviseu les publicacions i l’ordre del feed.</span></div><div class="step"><b>02 · Compartir</b><span>Genereu l’enllaç privat de revisió.</span></div><div class="step"><b>03 · Validar</b><span>La clienta respon a cada publicació.</span></div></div></div></section>
+<section id="view-media" class="hidden"><div class="heading"><div><div class="eyebrow">03 / Shared asset library</div><h1>Media</h1><div class="sub">Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.</div></div><div><label class="btn" for="media-upload-input">＋ Pujar imatges</label><input id="media-upload-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="uploadMediaFromPage(this)"></div></div><div class="media-toolbar"><div><strong id="media-count">0 imatges</strong><span class="sub" id="media-brand-label"></span></div><input id="media-search" type="search" placeholder="Cercar per nom…" oninput="renderMediaGrid()"></div><div class="media-upload-note"><span class="media-upload-icon">＋</span><div><strong>Arrossega imatges aquí o selecciona-les des del teu ordinador</strong><p>JPG, PNG, WEBP, GIF o AVIF · Màxim 25 MB per imatge. Els fitxers es comparteixen amb l’altra editora.</p></div><label class="btn light small" for="media-upload-input">Seleccionar fitxers</label></div><div id="media-upload-status" class="media-upload-status" aria-live="polite"></div><div id="media-gallery" class="media-gallery"></div></section>
+<section id="view-share" class="hidden"><div class="heading"><div><div class="eyebrow">04 / Client approval</div><h1>Compartir proposta</h1><div class="sub">Crea un enllaç privat de revisió per a la clienta.</div></div></div><div class="sharebox"><h2>Proposta visual amb validació</h2><p class="sub">La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.</p><div class="field" style="margin-top:18px"><label>Nom de la proposta</label><input id="sharetitle" value="Proposta de contingut · Sara &amp; Nina Studio"></div><div class="field" style="margin-top:14px"><label>Missatge de presentació</label><textarea id="shareintro">Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="publishClientProposal()">↗ Crear / actualitzar enllaç</button></div><div id="sharelinkbox" class="share-linkbox hidden" style="margin-top:18px"><label for="shareurl">ENLLAÇ PER ENVIAR A LA CLIENTA</label><div class="share-linkrow"><input id="shareurl" readonly><button class="btn light" onclick="copyShareLink()">Copiar</button><button class="btn light" onclick="openShareLink()">Obrir</button></div><p class="hint">El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s'esborren en actualitzar la proposta.</p></div><div class="sharesteps"><div class="step"><b>01 · Preparar</b><span>Reviseu les publicacions i l’ordre del feed.</span></div><div class="step"><b>02 · Compartir</b><span>Genereu l’enllaç privat de revisió.</span></div><div class="step"><b>03 · Validar</b><span>La clienta respon a cada publicació.</span></div></div></div></section>
 </main></div></div>
-<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modaltitle">Nova nota</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modaltitle">Nova nota</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalbody"></div></div></div><div class="media-picker-back" id="media-picker-back" onclick="if(event.target===this)closeMediaPicker()"><div class="media-picker-modal"><div class="modalhead"><div><h2>Seleccionar des de Media</h2><p class="sub" id="media-picker-subtitle">Tria una o diverses imatges de la biblioteca.</p></div><button class="close" onclick="closeMediaPicker()">×</button></div><div id="media-picker-grid" class="media-picker-grid"></div><div class="modalactions"><button class="btn light" type="button" onclick="closeMediaPicker()">Cancel·lar</button><button class="btn" type="button" onclick="applyMediaSelection()">Afegir selecció</button></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://juchtytiqkrgqqwzuyld.supabase.co";
@@ -58,6 +65,9 @@ const SUPABASE_ANON_KEY="sb_publishable_-cMQtKo25FGi5Pp-coe38A_vBWuwHAH";
 const EDITOR_EMAILS=["holaninabaldo@gmail.com","hello.sarasoldevila@gmail.com"];
 let supabaseClient=null,currentUser=null,remoteReady=false,remoteChannel=null,remoteFeedbackChannel=null;
 let clientFeedback=[],clientProposal=null,clientShareToken=null;
+const MEDIA_BUCKET='studio-media';
+let mediaItems=[],mediaRealtimeChannel=null,mediaPickerSelection=new Set();
+let mediaUploadPending=Promise.resolve();
 const KEY='lamerca_content_studio_v2';
 let state=load(), currentFilter='all', editing=null, dragId=null;
 function load(){
@@ -99,7 +109,7 @@ async function syncPublishedClientProposals(){
    caption:p.caption||'',hashtags:p.hashtags||'',publishDate:p.publishDate||'',publishTime:p.publishTime||'',
    image:p.image||'',images:p.images|| (p.image?[p.image]:[])
   }));
-  posts=await uploadEmbeddedImages(posts);
+  posts=await uploadEmbeddedImages(posts,new Map(),projectId);
   const proposal={shareToken:token,title:meta.title||('Proposta de contingut · '+(project?.name||'')),
    intro:meta.intro||'Hem preparat aquesta selecció de continguts perquè la pugueu revisar.',
    projectName:project?.name||'',updatedAt:new Date().toISOString(),posts,feedback:existing?.data?.feedback||[]};
@@ -113,7 +123,7 @@ function randomShareToken(){
 }
 
 function renderProjectControls(){const select=document.getElementById('project-select');if(!select)return;select.innerHTML=state.projects.map(p=>`<option value="${esc(p.id)}" ${p.id===state.activeProjectId?'selected':''}>${esc(p.name)}</option>`).join('')}
-async function switchProject(id){if(!state.projects.some(p=>p.id===id)||id===state.activeProjectId)return;state.activeProjectId=id;renderProjectControls();render();await persistState();await loadClientFeedback();if(!document.getElementById('view-share').classList.contains('hidden'))renderShareLink();toast('Marca canviada: '+activeProject().name)}
+async function switchProject(id){if(!state.projects.some(p=>p.id===id)||id===state.activeProjectId)return;state.activeProjectId=id;renderProjectControls();render();await persistState();await loadClientFeedback();if(!document.getElementById('view-share').classList.contains('hidden'))renderShareLink();if(!document.getElementById('view-media').classList.contains('hidden'))await loadMediaLibrary();toast('Marca canviada: '+activeProject().name)}
 async function createProject(){const name=(prompt('Nom de la nova marca o compte:')||'').trim();if(!name)return;if(state.projects.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Ja existeix una marca amb aquest nom.');return}const project={id:uid(),name};state.projects.push(project);state.activeProjectId=project.id;await persistState();renderProjectControls();render();showView('posts');toast('Marca creada: '+name)}
 const DB_NAME='sara_nina_studio_db', DB_STORE='workspace', DB_KEY='main';
 function openStudioDB(){
@@ -134,21 +144,24 @@ async function saveLocalState(){
  db.close();
  try{localStorage.removeItem(KEY);localStorage.removeItem('lamerca_content_studio_v1')}catch(e){}
 }
-async function uploadEmbeddedImages(value,cache=new Map()){
+async function uploadEmbeddedImages(value,cache=new Map(),projectId=state.activeProjectId){
  if(typeof value==='string'){
   if(!value.startsWith('data:image/'))return value;
   if(cache.has(value))return cache.get(value);
   const blob=await (await fetch(value)).blob();
   const ext=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg').replace(/[^a-z0-9]/gi,'');
-  const path=`${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-  const {error}=await supabaseClient.storage.from('studio-media').upload(path,blob,{contentType:blob.type,upsert:false});
+  const fileName='imatge-importada-'+Date.now()+'.'+ext;
+  const path=`${projectId}/${Date.now()}-${uid()}-${fileName}`;
+  const {error}=await supabaseClient.storage.from(MEDIA_BUCKET).upload(path,blob,{contentType:blob.type,cacheControl:'3600',upsert:false});
   if(error)throw error;
-  const {data}=supabaseClient.storage.from('studio-media').getPublicUrl(path);
+  try{await registerMediaObject(path,fileName,blob.type,blob.size,projectId)}catch(err){await supabaseClient.storage.from(MEDIA_BUCKET).remove([path]);throw err}
+  const {data}=supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(path);
   cache.set(value,data.publicUrl);return data.publicUrl;
  }
- if(Array.isArray(value))return Promise.all(value.map(v=>uploadEmbeddedImages(v,cache)));
+ if(Array.isArray(value))return Promise.all(value.map(v=>uploadEmbeddedImages(v,cache,projectId)));
  if(value&&typeof value==='object'){
-  const out={};for(const [k,v] of Object.entries(value))out[k]=await uploadEmbeddedImages(v,cache);return out;
+  const scopeProjectId=typeof value.projectId==='string'?value.projectId:projectId;
+  const out={};for(const [k,v] of Object.entries(value))out[k]=await uploadEmbeddedImages(v,cache,scopeProjectId);return out;
  }
  return value;
 }
@@ -229,7 +242,7 @@ function save(){
 function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
-function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')renderShareLink()}
+function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')renderShareLink();if(v==='media')loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la biblioteca de Media')})}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 function render(){renderProjectControls();renderPosts();renderFeed()}
 function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' notes';let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
@@ -306,7 +319,7 @@ async function downloadMedia(id){
  try{
   const {data,error}=await supabaseClient.storage.from(MEDIA_BUCKET).download(item.storage_path);
   if(error)throw error;
-  const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=item.file_name||'imatge';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=item.file_name||'imatge';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }catch(err){console.error(err);toast('No s’ha pogut descarregar aquesta imatge.')}
 }
 async function deleteMedia(id){
@@ -422,7 +435,7 @@ function openPost(id){
  <div class="field"><label>Categoria temàtica</label><input name="category" value="${esc(p.category||'')}" placeholder="Ex. Campanya, Novetats, Editorial"></div>
  <div class="field"><label>Data de publicació</label><input type="date" name="publishDate" value="${esc(p.publishDate||'')}"></div><div class="field"><label>Hora de publicació</label><input type="time" name="publishTime" value="${esc(p.publishTime||'')}"></div>
  <div class="field"><label>Estat</label><select name="status">${['Idea','En preparació','En revisió','Aprovat','Publicat'].map(x=>`<option ${p.status===x?'selected':''}>${x}</option>`).join('')}</select></div>
- <div class="field full"><label>${p.type==='Carrusel'?'Imatges del carrusel (selecciona’n diverses)':'Imatge principal (pots afegir-ne més si cal)'}</label><input type="file" name="images" accept="image/*" multiple onchange="previewGallery(this)"><div class="hint">La primera imatge és la portada. Pots reordenar-les amb les fletxes després de pujar-les.</div></div>
+ <div class="field full"><label>${p.type==='Carrusel'?'Imatges del carrusel':'Imatge principal'} · Biblioteca o ordinador</label><div class="post-media-actions"><button type="button" class="btn light small" onclick="openMediaPicker()">Seleccionar des de Media</button><label class="btn light small" for="post-local-images">Pujar des de l’ordinador</label><input id="post-local-images" type="file" name="images" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="previewGallery(this)"></div><div class="hint">La primera imatge és la portada. Pots barrejar imatges de Media i del teu ordinador, i reordenar-les amb les fletxes.</div></div>
  <div class="field full"><div id="postgallery" class="gallery">${gallery}</div></div>
  <div class="field full"><label>Copy de la publicació</label><textarea name="caption" placeholder="Text que acompanyarà la publicació...">${esc(p.caption)}</textarea></div>
  <div class="field full"><label>Notes internes / guió / instruccions</label><textarea name="notes" placeholder="Idees, pla de rodatge, material pendent, observacions...">${esc(p.notes)}</textarea></div>
@@ -432,13 +445,10 @@ function openPost(id){
  </div>
  <div class="modalactions"><button type="button" class="btn light" onclick="${id?`if(confirm('Eliminar publicació?'))deletePost('${p.id}')`:'closeModal()'}">${id?'Eliminar':'Cancel·lar'}</button><button type="button" class="btn" onclick="savePostClick(this)">Guardar publicació</button></div></form>`);
 }
-function previewGallery(input){
- let files=[...input.files];if(!files.length)return;
- let old=state.posts.find(x=>x.id===editing.id),base=old?.images|| (old?.image?[old.image]:[]);
- Promise.all(files.map(file=>new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)}))).then(imgs=>{
-  window.pendingGallery=base.concat(imgs);
-  drawGallery();
- });
+async function previewGallery(input){
+ const files=[...(input.files||[])];if(!files.length)return;const base=[...(window.pendingGallery||[])];
+ try{mediaUploadPending=uploadMediaFiles(files,{silent:true});const uploaded=await mediaUploadPending;window.pendingGallery=base.concat(uploaded.map(item=>item.url));input.value='';drawGallery();toast(uploaded.length+' imatge(s) afegida(es) a la publicació i a Media')}
+ catch(err){console.error(err);toast(err.message||'No s’han pogut pujar les imatges')}
 }
 function drawGallery(){
  let el=document.getElementById('postgallery');if(!el)return;
@@ -456,6 +466,7 @@ async function savePostClick(button){
  try{
   const old=state.posts.find(x=>x.id===editing?.id);
   let imgs=[...(window.pendingGallery||old?.images|| (old?.image?[old.image]:[]))];
+  await mediaUploadPending;
   const files=[...(field('images')?.files||[])];
   if(files.length){
    const read=file=>new Promise((resolve,reject)=>{
