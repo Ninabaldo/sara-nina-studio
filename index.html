@@ -6,7 +6,7 @@
 <style>
 :root{--ink:#252521;--muted:#85847d;--paper:#f7f6f2;--panel:#fff;--line:#e9e7e0;--accent:#b6a58d;--sage:#dfe6dc;--rose:#eee1df;--lav:#e8e5ed;--yellow:#f0e9d8}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;min-height:100vh}.top{height:76px;padding:0 34px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#fbfaf7;position:sticky;top:0;z-index:5}.brand{font-family:Georgia,serif;font-size:23px;letter-spacing:.13em}.brand small{display:block;font:9px/1.5 Inter,sans-serif;letter-spacing:.23em;color:var(--muted)}.topright{display:flex;gap:10px;align-items:center}.project-switcher{display:flex;gap:6px;align-items:center}.project-switcher select{max-width:180px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:8px 10px;color:var(--ink);font-size:11px}.avatar{width:30px;height:30px;border-radius:50%;background:#ded6c9;display:grid;place-items:center;font-size:11px}.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 76px)}aside{border-right:1px solid var(--line);padding:30px 18px;background:#f4f3ee}.workspace{font-size:10px;letter-spacing:.16em;color:var(--muted);margin:0 12px 18px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:9px;color:#68675f;display:flex;gap:12px;align-items:center}.nav button.active{background:#e8e5dc;color:var(--ink);font-weight:600}.nav .ico{width:17px;text-align:center}.sidefoot{position:sticky;top:90vh;margin:50px 10px 0;color:var(--muted);font-size:11px}.main{padding:34px 42px 60px;min-width:0}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}.heading h1{font:34px/1.1 Georgia,serif;font-weight:400;margin:7px 0}.sub{color:var(--muted);font-size:13px}.btn{border:1px solid var(--ink);background:var(--ink);color:white;padding:10px 16px;border-radius:7px;font-size:12px}.btn.light{background:transparent;color:var(--ink);border-color:#d8d5cc}.btn.small{padding:7px 10px;font-size:11px}.btn:hover{opacity:.82}.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}.filters{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:7px 12px;color:#77756e;font-size:11px}.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.note{border-radius:11px;padding:17px;min-height:190px;position:relative;box-shadow:0 2px 9px #302b2010;cursor:grab;overflow:hidden}.note:nth-child(4n+1){background:var(--yellow)}.note:nth-child(4n+2){background:var(--sage)}.note:nth-child(4n+3){background:var(--rose)}.note:nth-child(4n){background:var(--lav)}.note h3{font:20px/1.2 Georgia,serif;margin:8px 0 10px;font-weight:400}.note p{white-space:pre-wrap;color:#57564f;font-size:12px;margin:0}.note .tag{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#777267}.note img{width:100%;height:130px;object-fit:cover;border-radius:6px;margin-top:12px}.note-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.textbtn{border:0;background:transparent;color:#706e66;font-size:11px;padding:3px}.addtile{border:1px dashed #c9c6bc;background:#ffffff80;border-radius:11px;min-height:190px;display:grid;place-items:center;color:#8b887f;font-size:13px;cursor:pointer}.postgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.postcard{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer}.postcard img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#ebe9e2;display:block}.placeholder{aspect-ratio:1/1;background:#eeece6;display:grid;place-items:center;color:#aaa}.postinfo{padding:13px}.postinfo h3{font:18px Georgia,serif;font-weight:400;margin:0 0 7px}.meta{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:760px}.feeditem{position:relative;aspect-ratio:1/1;background:#e8e6df;cursor:grab;overflow:hidden}.feeditem img{width:100%;height:100%;object-fit:cover}.feeditem .empty{height:100%;display:grid;place-items:center;color:#aaa;font-size:12px}.feeditem .overlay{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#0009);color:white;padding:22px 10px 8px;font-size:11px;opacity:0;transition:.2s}.feeditem:hover .overlay{opacity:1}.formatmark{position:absolute;top:9px;right:9px;background:#ffffffed;color:#292923;border-radius:4px;padding:5px 7px;font-size:10px;font-weight:700;letter-spacing:.04em}.statusmark{display:inline-block;border-radius:20px;padding:4px 8px;background:#f0eee8;color:#666;font-size:10px;margin-top:7px}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.galleryitem{position:relative}.galleryitem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}.galleryitem button{width:100%;margin-top:4px}.galleryitem .coverflag{position:absolute;top:5px;left:5px;background:#fff;padding:3px 5px;border-radius:4px;font-size:9px}.archived{opacity:.55}.emptyfeed{border:1px dashed #ccc8bd;padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}.modalback{position:fixed;inset:0;background:#1f1e1bcc;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}.modalback.show{display:flex}.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fbfaf7;border-radius:13px;padding:25px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modalhead h2{font:27px Georgia,serif;font-weight:400;margin:0}.close{border:0;background:transparent;font-size:23px;color:#777}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#77756e}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:7px;background:white;padding:11px;color:var(--ink);outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#9c927e}.preview{width:100%;max-height:230px;object-fit:contain;background:#eeece6;border-radius:7px}.modalactions{display:flex;justify-content:space-between;margin-top:20px;gap:10px}.hidden{display:none!important}.sharebox{max-width:760px;background:white;border:1px solid var(--line);border-radius:10px;padding:22px}.sharebox h2{font:24px Georgia,serif;font-weight:400;margin:0 0 8px}.sharesteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.step{background:#f5f3ed;border-radius:8px;padding:14px}.step b{display:block;font:17px Georgia,serif;margin-bottom:6px}.step span{font-size:11px;color:#777}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#282823;color:white;padding:11px 17px;border-radius:8px;z-index:20;font-size:12px;display:none}.mutedline{border:0;border-top:1px solid var(--line);margin:20px 0}.clientpreview{background:white;border:1px solid var(--line);padding:30px;border-radius:10px;max-width:850px}.clientpreview h2{font:30px Georgia,serif;font-weight:400}.clientpreview .clientfeed{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:20px}.clientfeed img{width:100%;aspect-ratio:1;object-fit:cover}.clientnote{background:#f5f3ed;padding:13px;margin-top:12px;border-radius:7px;font-size:12px}.hint{font-size:11px;color:var(--muted);margin-top:12px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:10px 14px;border-right:0;border-bottom:1px solid var(--line)}.workspace,.sidefoot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.main{padding:25px 18px}.top{padding:0 18px}.board,.postgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.heading h1{font-size:29px}.sharesteps{grid-template-columns:1fr}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);position:relative;z-index:6;min-width:0}.workspace,.sidefoot{display:none}.nav{display:flex;overflow-x:auto;overflow-y:hidden;width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;position:relative;z-index:7;touch-action:pan-x}.nav button{flex:0 0 auto;white-space:nowrap;padding:10px 12px;min-height:42px;position:relative;z-index:8;pointer-events:auto;touch-action:manipulation}.main{padding:25px 18px}.top{padding:0 18px}.board,.postgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.heading h1{font-size:29px}.sharesteps{grid-template-columns:1fr}}
 @media(max-width:520px){.board,.postgrid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.heading{align-items:flex-start;flex-direction:column}.feed{gap:2px}}
 
 .postlist-wrap{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto}
@@ -160,7 +160,7 @@
 <div class="shell" id="app-shell">
 <header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
 <div class="layout"><aside><p class="workspace">WORKSPACE · MARQUES</p><nav class="nav">
-<button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Media</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
+<button type="button" data-view="posts" class="active" onclick="showView('posts')"><span class="ico">▤</span> Posts</button><button type="button" data-view="feed" onclick="showView('feed')"><span class="ico">▥</span> Feed</button><button type="button" data-view="media" onclick="showView('media')"><span class="ico">▧</span> Media</button><button type="button" data-view="share" onclick="showView('share')"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
 <main class="main">
 <section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div><div class="postlist-wrap"><div class="postlist-head"><span>DATA</span><span>DIA</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></section>
@@ -321,7 +321,11 @@ function clientFeedbackBadge(postId){const f=clientFeedback.find(x=>x.postId===p
 async function loadClientFeedback(){
  if(!supabaseClient||!currentUser||!remoteReady)return;
  try{
-  const {data,error}=await supabaseClient.from('studio_client_snapshot').select('data').eq('id',state.activeProjectId).maybeSingle();
+  const {data,error}=await withTimeout(
+   supabaseClient.from('studio_client_snapshot').select('data').eq('id',state.activeProjectId).maybeSingle(),
+   7000,
+   'La càrrega del feedback ha trigat massa.'
+  );
   if(error)throw error;
   clientFeedback=data?.data?.feedback||[];
   renderPosts();renderFeed();
@@ -395,13 +399,18 @@ async function uploadEmbeddedImages(value,cache=new Map(),projectId=state.active
  }
  return value;
 }
-async function persistState(){
- await saveLocalState();
+async async function persistState(){
+ // IndexedDB is a local cache, not a prerequisite for cloud synchronization.
+ try{await saveLocalState()}catch(cacheError){console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError)}
  if(!remoteReady||!supabaseClient||!currentUser)return;
  const cloudData=await uploadEmbeddedImages(state);
- // Replace local embedded image data with hosted URLs after successful upload.
- state=normalize(cloudData);await saveLocalState();
- const {error}=await supabaseClient.from('studio_workspace').upsert({id:'main',data:cloudData},{onConflict:'id'});
+ state=normalize(cloudData);
+ saveLocalState().catch(cacheError=>console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError));
+ const {error}=await withTimeout(
+  supabaseClient.from('studio_workspace').upsert({id:'main',data:cloudData},{onConflict:'id'}),
+  15000,
+  'La connexió amb el núvol ha trigat massa. Torna-ho a provar.'
+ );
  if(error)throw error;
  try{await syncPublishedClientProposals();setCloudStatus('Desat al núvol')}
  catch(syncError){console.error('No s’ha pogut actualitzar la proposta compartida:',syncError);setCloudStatus('Proposta pendent d’actualitzar')}
@@ -414,6 +423,13 @@ async function restoreState(){
  }catch(err){console.error('Error carregant l’espai de treball:',err);toast('No s’ha pogut obrir l’emmagatzematge del navegador.')}
 }
 function setCloudStatus(message){const el=document.getElementById('cloudstatus');if(el)el.textContent=message}
+function withTimeout(promise,ms,message){
+ let timer;
+ return Promise.race([
+  Promise.resolve(promise),
+  new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms)})
+ ]).finally(()=>clearTimeout(timer));
+}
 function showAuth(message=''){
  document.getElementById('app-shell').style.display='none';document.getElementById('authscreen').style.display='flex';
  document.getElementById('autherror').textContent=message;
@@ -421,21 +437,34 @@ function showAuth(message=''){
 async function signOut(){if(supabaseClient)await supabaseClient.auth.signOut();remoteReady=false;currentUser=null;if(remoteChannel)supabaseClient.removeChannel(remoteChannel);if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);if(mediaRealtimeChannel)supabaseClient.removeChannel(mediaRealtimeChannel);showAuth('Has tancat la sessió.')}
 async function loadCloudWorkspace(){
  setCloudStatus('Sincronitzant…');
- const {data,error}=await supabaseClient.from('studio_workspace').select('data').eq('id','main').maybeSingle();
+ const {data,error}=await withTimeout(
+  supabaseClient.from('studio_workspace').select('data').eq('id','main').maybeSingle(),
+  15000,
+  'La connexió amb el núvol ha trigat massa. Torna-ho a provar.'
+ );
  if(error)throw error;
- if(data?.data){state=normalize(data.data);await saveLocalState();renderProjectControls();render()}
- else {state=normalize(state);remoteReady=true;await persistState()}
+ if(data?.data){
+  state=normalize(data.data);
+  renderProjectControls();render();
+  saveLocalState().catch(cacheError=>console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError));
+ }else{
+  state=normalize(state);remoteReady=true;await persistState();
+ }
  renderProjectControls();
  remoteReady=true;setCloudStatus('Sincronitzat');
+ if(!document.getElementById('view-share').classList.contains('hidden'))renderShareLink();
  await loadClientFeedback();
  if(remoteChannel)supabaseClient.removeChannel(remoteChannel);
  remoteChannel=supabaseClient.channel('studio-workspace-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'studio_workspace',filter:'id=eq.main'},async payload=>{
-  if(!payload.new?.data)return;state=normalize(payload.new.data);await saveLocalState();render();await loadClientFeedback();setCloudStatus('Actualitzat per l’altra editora');
+  if(!payload.new?.data)return;
+  state=normalize(payload.new.data);render();saveLocalState().catch(cacheError=>console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError));
+  await loadClientFeedback();setCloudStatus('Actualitzat per l’altra editora');
  }).subscribe();
  if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);
  remoteFeedbackChannel=supabaseClient.channel('studio-client-feedback-live').on('postgres_changes',{event:'*',schema:'public',table:'studio_client_snapshot'},async()=>{await loadClientFeedback()}).subscribe();
  if(mediaRealtimeChannel)supabaseClient.removeChannel(mediaRealtimeChannel);
  mediaRealtimeChannel=supabaseClient.channel('studio-media-library-live').on('postgres_changes',{event:'*',schema:'public',table:'studio_media_library'},async()=>{if(!document.getElementById('view-media').classList.contains('hidden'))await loadMediaLibrary();if(document.getElementById('media-picker-back').classList.contains('show'))await refreshMediaPicker()}).subscribe();
+ if(!document.getElementById('view-media').classList.contains('hidden'))loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la biblioteca de Media')});
 }
 async function onAuthenticated(user){
  const email=(user.email||'').toLowerCase();
@@ -446,11 +475,22 @@ async function onAuthenticated(user){
 async function initCloud(){
  const clientToken=new URLSearchParams(window.location.search).get('client');
  if(clientToken){await initClientView(clientToken);return}
- await restoreState();
- if(!window.supabase?.createClient){showAuth('No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.');return}
+ if(!window.supabase?.createClient){
+  restoreState().catch(err=>console.warn(err));
+  showAuth('No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.');
+  return;
+ }
  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const {data:{session}}=await supabaseClient.auth.getSession();
- if(session)await onAuthenticated(session.user);else showAuth();
+ try{
+  const {data,error}=await withTimeout(supabaseClient.auth.getSession(),12000,'No s’ha pogut comprovar la sessió. Torna-ho a provar.');
+  if(error)throw error;
+  if(data?.session)await onAuthenticated(data.session.user);
+  else{restoreState().catch(err=>console.warn(err));showAuth()}
+ }catch(err){
+  console.error('Error inicialitzant la sessió:',err);
+  restoreState().catch(cacheError=>console.warn(cacheError));
+  showAuth(err.message||'No s’ha pogut comprovar la sessió.');
+ }
  supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session)onAuthenticated(session.user);else{remoteReady=false;currentUser=null;showAuth()}});
  document.getElementById('authform').addEventListener('submit',async e=>{
   e.preventDefault();const email=document.getElementById('auth-email').value.trim().toLowerCase(),password=document.getElementById('auth-password').value;
@@ -472,8 +512,19 @@ function save(){
 function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
-function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')renderShareLink();if(v==='media')loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la biblioteca de Media')})}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function showView(v){
+ const target=document.getElementById('view-'+v);
+ if(!target)return;
+ document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
+ target.classList.remove('hidden');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ if(v==='share')renderShareLink();
+ if(v==='media'){
+  const gallery=document.getElementById('media-gallery');
+  if(!remoteReady){if(gallery)gallery.innerHTML='<div class="media-empty">Connectant amb la biblioteca…</div>';return}
+  loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la biblioteca de Media')});
+ }
+}
 function render(){renderProjectControls();renderPosts();renderFeed()}
 function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' notes';let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
 el.querySelectorAll('.note').forEach(card=>{card.addEventListener('dragstart',()=>dragId=card.dataset.id);card.addEventListener('dragover',e=>e.preventDefault());card.addEventListener('drop',e=>{e.preventDefault();let target=card.dataset.id;let a=state.notes.findIndex(x=>x.id===dragId),b=state.notes.findIndex(x=>x.id===target);if(a>-1&&b>-1){let [it]=state.notes.splice(a,1);state.notes.splice(b,0,it);save()}})})}
