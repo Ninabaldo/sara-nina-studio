@@ -267,6 +267,30 @@
 .planner-empty{grid-column:1/-1;background:#fff;padding:28px;text-align:center;color:#888;font-size:12px}
 @media(max-width:850px){.planner-day{min-height:108px;padding:5px}.planner-event img,.planner-event-placeholder{width:29px;height:29px;flex-basis:29px}.planner-event-title{font-size:9px}.planner-day-week{min-height:260px}}
 @media(max-width:620px){.planner-toolbar{align-items:flex-start;flex-direction:column}.planner-period{width:100%;justify-content:space-between}.planner-controls{width:100%;justify-content:flex-end}.planner-calendar{gap:1px}.planner-weekday{padding:7px 1px;font-size:8px}.planner-day{min-height:86px;padding:3px}.planner-day-number{font-size:9px;margin-bottom:4px}.planner-events{gap:3px}.planner-event{justify-content:center;padding:2px}.planner-event img,.planner-event-placeholder{width:31px;height:31px;flex-basis:31px}.planner-event-copy{display:none}.planner-more{font-size:8px;text-align:center}.planner-day-week{min-height:205px;padding:4px}.planner-day-week .planner-event{padding:3px;align-items:center}.planner-day-week .planner-event img,.planner-day-week .planner-event-placeholder{width:34px;height:34px;flex-basis:34px}.planner-day-week .planner-event-copy{display:grid}.planner-day-week .planner-event-title{font-size:9px}.planner-day-week .planner-event-meta{font-size:8px}.planner-period h2{font-size:22px}}
+
+/* Private editor task board */
+.kanban-board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:13px;align-items:start;overflow-x:auto;padding:2px 2px 14px}
+.kanban-column{background:#efeee8;border:1px solid #e6e3da;border-radius:10px;min-height:330px;padding:11px;transition:background .15s,border-color .15s}
+.kanban-column.drop-target{background:#e8e5dc;border-color:#b6a58d}
+.kanban-column-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 2px 11px}
+.kanban-column-head strong{font:18px Georgia,serif;font-weight:400}
+.kanban-count{background:#fff;border-radius:20px;padding:3px 8px;color:#777;font-size:10px}
+.kanban-card-list{display:grid;gap:9px;min-height:260px}
+.kanban-card{background:#fff;border:1px solid #e7e4dc;border-radius:8px;padding:12px;cursor:grab;box-shadow:0 2px 7px #302b200b;transition:opacity .15s,transform .15s}
+.kanban-card:hover{border-color:#c8bda9;transform:translateY(-1px)}
+.kanban-card.dragging{opacity:.35}
+.kanban-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.kanban-card-tag{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#827967}
+.kanban-card h3{font:17px/1.2 Georgia,serif;font-weight:400;margin:4px 0 7px}
+.kanban-card p{font-size:11px;line-height:1.45;color:#6e6b62;white-space:pre-wrap;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.kanban-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:9px;border-top:1px solid #f0eee8;color:#858177;font-size:10px}
+.kanban-card-date{display:inline-flex;align-items:center;gap:4px}
+.kanban-card-date.overdue{color:#98594e}
+.kanban-card-owner{background:#f4f2ec;border-radius:20px;padding:3px 7px}
+.kanban-empty{border:1px dashed #d1cdc2;border-radius:7px;padding:18px 10px;text-align:center;color:#989489;font-size:10px}
+.kanban-help{font-size:11px;color:#888;margin:-12px 0 18px}
+@media(max-width:850px){.kanban-board{grid-template-columns:repeat(4,minmax(205px,1fr))}}
+
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
@@ -274,7 +298,7 @@
 <div class="shell" id="app-shell">
 <header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
 <div class="layout"><aside><p class="workspace">WORKSPACE · MARQUES</p><nav class="nav">
-<button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Galeria</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
+<button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="board"><span class="ico">▦</span> Tauler</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Galeria</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
 <main class="main">
 <section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div>
@@ -282,6 +306,7 @@
 <div id="posts-list-view"><div class="postlist-wrap"><div class="postlist-head"><span>DATA DE PUBLICACIÓ</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></div>
 <div id="posts-calendar-view" class="hidden"><div class="planner-toolbar"><div class="planner-period"><h2 id="planner-period-label">Calendari</h2><button type="button" class="btn light small" onclick="goPlannerToday()">Avui</button></div><div class="planner-controls"><div class="planner-mode-switch"><button type="button" id="planner-month-button" class="active" onclick="setPlannerMode('month')">Mes</button><button type="button" id="planner-week-button" onclick="setPlannerMode('week')">Setmana</button></div><button type="button" class="planner-nav" aria-label="Anterior" onclick="shiftPlanner(-1)">‹</button><button type="button" class="planner-nav" aria-label="Següent" onclick="shiftPlanner(1)">›</button></div></div><div id="planner-calendar" class="planner-calendar"></div><div id="planner-unscheduled" class="planner-unscheduled"></div></div>
 </section>
+<section id="view-board" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Private workspace</div><h1>Tauler de l’equip</h1><div class="sub">Idees, notes i tasques internes. Només visible per les editores.</div></div><button class="btn" type="button" onclick="openBoardCard()">＋ Nova targeta</button></div><p class="kanban-help">Arrossega les targetes entre columnes per canviar-ne l’estat. Clica una targeta per editar-ne les notes o la data.</p><div id="kanban-board" class="kanban-board"></div></section>
 <section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>El nostre feed</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
 <section id="view-media" class="hidden">
 <div class="heading"><div><div class="eyebrow">03 / Shared image library</div><h1>Galeria</h1><div class="sub">Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.</div></div><div><label class="btn" for="media-upload-input">＋ Pujar imatges</label><input id="media-upload-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="uploadMediaFromPage(this)"></div></div>
@@ -332,6 +357,10 @@ Object.assign(CA_ES,{
  'Actualitzada el':'Actualizada el',
  'Proposta de contingut':'Propuesta de contenido',
  'Espai de revisió de continguts':'Espacio de revisión de contenidos'
+});
+Object.assign(CA_ES,{
+ 'Tauler':'Tablero','Tauler de l’equip':'Tablero del equipo','Idees, notes i tasques internes. Només visible per les editores.':'Ideas, notas y tareas internas. Solo visible para las editoras.','＋ Nova targeta':'＋ Nueva tarjeta','Arrossega les targetes entre columnes per canviar-ne l’estat. Clica una targeta per editar-ne les notes o la data.':'Arrastra las tarjetas entre columnas para cambiar su estado. Haz clic en una tarjeta para editar sus notas o la fecha.',
+ 'Idees':'Ideas','Per fer':'Por hacer','En curs':'En curso','Fet':'Hecho','Sense targetes':'Sin tarjetas','Responsable':'Responsable','Sense assignar':'Sin asignar','Data límit':'Fecha límite','Categoria':'Categoría','Notes':'Notas','Títol de la tasca o idea':'Título de la tarea o idea','Guardar targeta':'Guardar tarjeta','Nova targeta':'Nueva tarjeta','Editar targeta':'Editar tarjeta','Targeta guardada':'Tarjeta guardada','Targeta eliminada':'Tarjeta eliminada','Eliminar targeta?':'¿Eliminar tarjeta?','Encara no hi ha targetes en aquesta columna.':'Todavía no hay tarjetas en esta columna.'
 });
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
 let currentLanguage=localStorage.getItem(LANGUAGE_KEY)||'ca';
@@ -424,13 +453,14 @@ function initLanguage(){
 }
 
 let state=load(), currentFilter='all', editing=null, dragId=null;
-let plannerMode='month', plannerDate=new Date(), postsPanel='list';
+let plannerMode='month', plannerDate=new Date(), postsPanel='list', boardEditingId=null;
+const BOARD_COLUMNS=[{id:'idea',label:'Idees'},{id:'todo',label:'Per fer'},{id:'doing',label:'En curs'},{id:'done',label:'Fet'}];
 function load(){
  try{let fresh=JSON.parse(localStorage.getItem(KEY));if(fresh)return normalize(fresh);let old=JSON.parse(localStorage.getItem('lamerca_content_studio_v1'));if(old){let migrated=normalize(old);localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}}catch(e){}
  return normalize({notes:[],posts:[],feed:[]});
 }
 function normalize(s){
- s.notes=s.notes||[];s.posts=s.posts||[];s.clientShareTokens=s.clientShareTokens||{};s.clientShareMeta=s.clientShareMeta||{};
+ s.notes=s.notes||[];s.posts=s.posts||[];s.boardCards=Array.isArray(s.boardCards)?s.boardCards.map(c=>({...c,projectId:c.projectId||'saguir',status:['idea','todo','doing','done'].includes(c.status)?c.status:'idea',title:c.title||'',description:c.description||'',category:c.category||'',dueDate:c.dueDate||'',owner:c.owner||''})):[];s.clientShareTokens=s.clientShareTokens||{};s.clientShareMeta=s.clientShareMeta||{};
  s.projects=Array.isArray(s.projects)&&s.projects.length?s.projects:[{id:'saguir',name:'Saguir'}];
  if(!s.projects.some(p=>p.id==='saguir'))s.projects.unshift({id:'saguir',name:'Saguir'});
  s.activeProjectId=s.activeProjectId||'saguir';if(!s.projects.some(p=>p.id===s.activeProjectId))s.activeProjectId=s.projects[0].id;
@@ -613,9 +643,9 @@ function save(){
 function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
-function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')renderShareLink();if(v==='media')loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la galeria.')})}
+function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='board')renderTaskBoard();if(v==='share')renderShareLink();if(v==='media')loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la galeria.')})}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
-function render(){renderProjectControls();renderPosts();renderFeed();renderCalendar()}
+function render(){renderProjectControls();renderPosts();renderFeed();renderCalendar();renderTaskBoard()}
 function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' notes';let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
 el.querySelectorAll('.note').forEach(card=>{card.addEventListener('dragstart',()=>dragId=card.dataset.id);card.addEventListener('dragover',e=>e.preventDefault());card.addEventListener('drop',e=>{e.preventDefault();let target=card.dataset.id;let a=state.notes.findIndex(x=>x.id===dragId),b=state.notes.findIndex(x=>x.id===target);if(a>-1&&b>-1){let [it]=state.notes.splice(a,1);state.notes.splice(b,0,it);save()}})})}
 function mediaPublicUrl(path){return supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl}
@@ -779,6 +809,100 @@ function renderCalendar(){
  unscheduledEl.innerHTML='<h3>'+clientText('Sense data assignada','Sin fecha asignada')+'</h3><div class="planner-unscheduled-list">'+unscheduledMarkup+'</div>';
  unscheduledEl.querySelectorAll('[data-planner-post]').forEach(button=>button.addEventListener('click',()=>openPost(button.dataset.plannerPost)));
 }
+
+const activeBoardCards=()=>state.boardCards.filter(card=>(card.projectId||'saguir')===state.activeProjectId);
+function boardDateLabel(value){
+ if(!value)return '';
+ const date=new Date(value+'T12:00:00');
+ return Number.isNaN(date.getTime())?value:date.toLocaleDateString(currentLanguage==='es'?'es-ES':'ca-ES',{day:'numeric',month:'short'});
+}
+function boardText(ca,es){return currentLanguage==='es'?es:ca}
+function renderTaskBoard(){
+ const root=document.getElementById('kanban-board');if(!root)return;
+ const cards=activeBoardCards();
+ root.innerHTML=BOARD_COLUMNS.map(column=>{
+  const items=cards.filter(card=>card.status===column.id).sort((a,b)=>(a.dueDate||'9999-12-31').localeCompare(b.dueDate||'9999-12-31')||(b.updatedAt||'').localeCompare(a.updatedAt||''));
+  const markup=items.map(card=>{
+   const due=boardDateLabel(card.dueDate);
+   const overdue=card.dueDate&&card.dueDate<plannerDateKey(new Date())&&card.status!=='done';
+   return '<article class="kanban-card" draggable="true" data-board-card="'+esc(card.id)+'" onclick="openBoardCard(\''+esc(card.id)+'\')">'+
+    '<div class="kanban-card-top"><span class="kanban-card-tag">'+esc(card.category||'')+'</span><span class="meta">✥</span></div>'+
+    '<h3>'+esc(card.title)+'</h3>'+
+    (card.description?'<p>'+esc(card.description)+'</p>':'')+
+    '<div class="kanban-card-meta"><span class="kanban-card-date '+(overdue?'overdue':'')+'">'+(due?'◷ '+esc(due):'')+'</span>'+(card.owner?'<span class="kanban-card-owner">'+esc(card.owner)+'</span>':'')+'</div>'+
+   '</article>';
+  }).join('');
+  return '<section class="kanban-column" data-board-status="'+column.id+'"><div class="kanban-column-head"><strong>'+boardText(column.label,({idea:'Ideas',todo:'Por hacer',doing:'En curso',done:'Hecho'})[column.id])+'</strong><span class="kanban-count">'+items.length+'</span></div><div class="kanban-card-list">'+(markup||'<div class="kanban-empty">'+boardText('Encara no hi ha targetes en aquesta columna.','Todavía no hay tarjetas en esta columna.')+'</div>')+'</div></section>';
+ }).join('');
+ root.querySelectorAll('.kanban-card').forEach(card=>{
+  card.addEventListener('dragstart',event=>{event.dataTransfer.setData('text/plain',card.dataset.boardCard);event.dataTransfer.effectAllowed='move';card.classList.add('dragging')});
+  card.addEventListener('dragend',()=>card.classList.remove('dragging'));
+ });
+ root.querySelectorAll('.kanban-column').forEach(column=>{
+  column.addEventListener('dragover',event=>{event.preventDefault();column.classList.add('drop-target')});
+  column.addEventListener('dragleave',event=>{if(!column.contains(event.relatedTarget))column.classList.remove('drop-target')});
+  column.addEventListener('drop',event=>{
+   event.preventDefault();column.classList.remove('drop-target');
+   const id=event.dataTransfer.getData('text/plain'),status=column.dataset.boardStatus;
+   if(id&&status)setBoardCardStatus(id,status);
+  });
+ });
+}
+function openBoardCard(id){
+ const card=state.boardCards.find(item=>item.id===id)||{title:'',description:'',category:'',dueDate:'',owner:'',status:'idea'};
+ boardEditingId=id||null;
+ const options=BOARD_COLUMNS.map(column=>'<option value="'+column.id+'" '+(card.status===column.id?'selected':'')+'>'+boardText(column.label,({idea:'Ideas',todo:'Por hacer',doing:'En curso',done:'Hecho'})[column.id])+'</option>').join('');
+ const owners=['','Nina','Sara'].map(owner=>'<option value="'+owner+'" '+(card.owner===owner?'selected':'')+'>'+(owner||boardText('Sense assignar','Sin asignar'))+'</option>').join('');
+ let body='<form id="board-card-form" onsubmit="return false"><div class="formgrid">';
+ body+='<div class="field full"><label>'+boardText('Títol de la tasca o idea','Título de la tarea o idea')+'</label><input name="title" value="'+esc(card.title)+'" maxlength="120" required autofocus></div>';
+ body+='<div class="field"><label>'+boardText('Columna','Columna')+'</label><select name="status">'+options+'</select></div>';
+ body+='<div class="field"><label>'+boardText('Data límit','Fecha límite')+'</label><input type="date" name="dueDate" value="'+esc(card.dueDate)+'"></div>';
+ body+='<div class="field"><label>'+boardText('Responsable','Responsable')+'</label><select name="owner">'+owners+'</select></div>';
+ body+='<div class="field"><label>'+boardText('Categoria','Categoría')+'</label><input name="category" value="'+esc(card.category)+'" placeholder="'+boardText('Ex. Contingut, fotos...','Ej. Contenido, fotos...')+'"></div>';
+ body+='<div class="field full"><label>'+boardText('Notes','Notas')+'</label><textarea name="description" placeholder="'+boardText('Afegeix context, referències o passos pendents...','Añade contexto, referencias o pasos pendientes...')+'">'+esc(card.description)+'</textarea></div></div>';
+ body+='<div class="modalactions">'+(id?'<button type="button" class="btn light" onclick="deleteBoardCard(\''+esc(id)+'\')">'+boardText('Eliminar','Eliminar')+'</button>':'<button type="button" class="btn light" onclick="closeModal()">'+boardText('Cancel·lar','Cancelar')+'</button>');
+ body+='<button type="button" class="btn" onclick="saveBoardCardClick(this)">'+boardText('Guardar targeta','Guardar tarjeta')+'</button></div></form>';
+ openModal(boardText(id?'Editar targeta':'Nova targeta',id?'Editar tarjeta':'Nueva tarjeta'),body);
+}
+async function saveBoardCardClick(button){
+ const form=button.closest('form');if(!form)return;
+ const title=(form.querySelector('[name="title"]')?.value||'').trim();
+ if(!title){form.querySelector('[name="title"]')?.focus();return}
+ const previous=state.boardCards.map(card=>({...card}));
+ const old=state.boardCards.find(card=>card.id===boardEditingId);
+ const next={
+  id:old?.id||uid(),projectId:old?.projectId||state.activeProjectId,title,
+  description:form.querySelector('[name="description"]')?.value||'',
+  category:form.querySelector('[name="category"]')?.value.trim()||'',
+  dueDate:form.querySelector('[name="dueDate"]')?.value||'',
+  owner:form.querySelector('[name="owner"]')?.value||'',
+  status:form.querySelector('[name="status"]')?.value||'idea',
+  createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()
+ };
+ if(old)Object.assign(old,next);else state.boardCards.unshift(next);
+ button.disabled=true;button.textContent=boardText('Guardant…','Guardando…');
+ try{
+  await persistState();renderTaskBoard();boardEditingId=null;closeModal();toast(boardText('Targeta guardada','Tarjeta guardada'));
+ }catch(error){
+  state.boardCards=previous;renderTaskBoard();button.disabled=false;button.textContent=boardText('Guardar targeta','Guardar tarjeta');
+  toast(error?.message||boardText('No s’ha pogut desar la targeta.','No se ha podido guardar la tarjeta.'));
+ }
+}
+async function setBoardCardStatus(id,status){
+ const card=state.boardCards.find(item=>item.id===id);
+ if(!card||card.status===status||!BOARD_COLUMNS.some(column=>column.id===status))return;
+ const previous=card.status;card.status=status;card.updatedAt=new Date().toISOString();
+ try{await persistState();renderTaskBoard()}
+ catch(error){card.status=previous;renderTaskBoard();toast(boardText('No s’ha pogut actualitzar la targeta.','No se ha podido actualizar la tarjeta.'))}
+}
+async function deleteBoardCard(id){
+ const card=state.boardCards.find(item=>item.id===id);
+ if(!card||!confirm(boardText('Eliminar targeta?','¿Eliminar tarjeta?')))return;
+ const previous=state.boardCards;state.boardCards=state.boardCards.filter(item=>item.id!==id);
+ try{await persistState();boardEditingId=null;renderTaskBoard();closeModal();toast(boardText('Targeta eliminada','Tarjeta eliminada'))}
+ catch(error){state.boardCards=previous;renderTaskBoard();toast(boardText('No s’ha pogut eliminar la targeta.','No se ha podido eliminar la tarjeta.'))}
+}
+
 function renderFeed(){
  const el=document.getElementById('feed'),posts=activePosts().filter(p=>!p.archived);
  document.getElementById('feedcount').textContent=posts.length+' publicacions · '+activeProject().name;
@@ -805,7 +929,7 @@ function renderFeed(){
  });
 }
 function openModal(title,body){document.getElementById('modaltitle').textContent=title;document.getElementById('modalbody').innerHTML=body;document.getElementById('modalback').classList.add('show')}
-function closeModal(){document.getElementById('modalback').classList.remove('show');editing=null;window.pendingGallery=undefined}
+function closeModal(){document.getElementById('modalback').classList.remove('show');editing=null;boardEditingId=null;window.pendingGallery=undefined}
 function openNote(id){let n=state.notes.find(x=>x.id===id)||{title:'',text:'',tag:'Looks',author:'Nina',image:'',projectId:state.activeProjectId};editing={kind:'note',id:id||null};openModal(id?'Editar nota':'Nova nota',`<form onsubmit="saveNote(event)"><div class="formgrid"><div class="field"><label>Títol de la idea</label><input name="title" value="${esc(n.title)}" placeholder="Ex. 3 looks per aquestes festes"></div><div class="field"><label>Categoria</label><input name="tag" value="${esc(n.tag||'')}" placeholder="Ex. Campanya, Idees, Producte"></div><div class="field full"><label>Notes i desenvolupament</label><textarea name="text" placeholder="Escriviu aquí totes les idees, referències, guió, observacions...">${esc(n.text)}</textarea></div><div class="field"><label>Autora</label><input name="author" value="${esc(n.author||'Nina')}"></div><div class="field"><label>Imatge de referència</label><input type="file" name="image" accept="image/*" onchange="previewFile(this,'noteimage')"></div><div class="field full">${n.image?`<img id="noteimage" class="preview" src="${n.image}">`:`<img id="noteimage" class="preview hidden">`}</div></div><div class="modalactions"><button type="button" class="btn light" onclick="closeModal()">Cancel·lar</button><button class="btn">Guardar nota</button></div></form>`)}
 function saveNote(e){e.preventDefault();let f=e.target,old=state.notes.find(x=>x.id===editing.id),obj={id:editing.id||uid(),projectId:old?.projectId||state.activeProjectId,title:f.title.value,text:f.text.value,tag:f.tag.value,author:f.author.value,image:old?.image||''};let file=f.image.files[0];let done=()=>{if(old)Object.assign(old,obj);else state.notes.unshift(obj);save();closeModal();toast('Nota guardada')};if(file){let r=new FileReader();r.onload=()=>{obj.image=r.result;done()};r.readAsDataURL(file)}else done()}
 function previewFile(input,id){let file=input.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{let img=document.getElementById(id);img.src=r.result;img.classList.remove('hidden')};r.readAsDataURL(file)}
