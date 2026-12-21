@@ -2,6 +2,8 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://juchtytiqkrgqqwzuyld.supabase.co" crossorigin>
 <title>Sara &amp; Nina Studio</title>
 <style>
 :root{--ink:#252521;--muted:#85847d;--paper:#f7f6f2;--panel:#fff;--line:#e9e7e0;--accent:#b6a58d;--sage:#dfe6dc;--rose:#eee1df;--lav:#e8e5ed;--yellow:#f0e9d8}
@@ -156,8 +158,8 @@
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
-<div class="authscreen" id="authscreen"><div class="authcard"><div class="auth-language"><select class="language-select" id="auth-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select></div><div class="brand" style="margin-bottom:24px">SARA &amp; NINA <small>STUDIO</small></div><h1>Espai de treball privat</h1><p>Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.</p><form id="authform"><label>Correu electrònic</label><input id="auth-email" type="email" autocomplete="username" required><label>Contrasenya</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="btn" type="submit">Iniciar sessió</button></form><button class="btn light" id="signup-btn" type="button" style="width:100%;margin-top:9px">Crear compte amb aquest correu</button><div class="autherror" id="autherror"></div><div class="hint">Accés restringit als dos comptes autoritzats.</div></div></div>
-<div class="shell" id="app-shell">
+<div class="authscreen" id="authscreen" style="display:flex"><div class="authcard"><div class="auth-language"><select class="language-select" id="auth-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select></div><div class="brand" style="margin-bottom:24px">SARA &amp; NINA <small>STUDIO</small></div><h1>Espai de treball privat</h1><p>Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.</p><form id="authform"><label>Correu electrònic</label><input id="auth-email" type="email" autocomplete="username" required><label>Contrasenya</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="btn" type="submit">Iniciar sessió</button></form><button class="btn light" id="signup-btn" type="button" style="width:100%;margin-top:9px">Crear compte amb aquest correu</button><div class="autherror" id="autherror"></div><div class="hint">Accés restringit als dos comptes autoritzats.</div></div></div>
+<div class="shell" id="app-shell" style="display:none">
 <header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
 <div class="layout"><aside><p class="workspace">WORKSPACE · MARQUES</p><nav class="nav">
 <button type="button" data-view="posts" class="active" onclick="showView('posts')"><span class="ico">▤</span> Posts</button><button type="button" data-view="feed" onclick="showView('feed')"><span class="ico">▥</span> Feed</button><button type="button" data-view="media" onclick="showView('media')"><span class="ico">▧</span> Media</button><button type="button" data-view="share" onclick="showView('share')"><span class="ico">↗</span> Compartir</button>
@@ -169,12 +171,25 @@
 <section id="view-share" class="hidden"><div class="heading"><div><div class="eyebrow">04 / Client approval</div><h1>Compartir proposta</h1><div class="sub">Crea un enllaç privat de revisió per a la clienta.</div></div></div><div class="sharebox"><h2>Proposta visual amb validació</h2><p class="sub">La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.</p><div class="field" style="margin-top:18px"><label>Nom de la proposta</label><input id="sharetitle" value="Proposta de contingut · Sara &amp; Nina Studio"></div><div class="field" style="margin-top:14px"><label>Missatge de presentació</label><textarea id="shareintro">Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="publishClientProposal()">↗ Crear / actualitzar enllaç</button></div><div id="sharelinkbox" class="share-linkbox hidden" style="margin-top:18px"><label for="shareurl">ENLLAÇ PER ENVIAR A LA CLIENTA</label><div class="share-linkrow"><input id="shareurl" readonly><button class="btn light" onclick="copyShareLink()">Copiar</button><button class="btn light" onclick="openShareLink()">Obrir</button></div><p class="hint">El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s'esborren en actualitzar la proposta.</p></div><div class="sharesteps"><div class="step"><b>01 · Preparar</b><span>Reviseu les publicacions i l’ordre del feed.</span></div><div class="step"><b>02 · Compartir</b><span>Genereu l’enllaç privat de revisió.</span></div><div class="step"><b>03 · Validar</b><span>La clienta respon a cada publicació.</span></div></div></div></section>
 </main></div></div>
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modaltitle">Nova nota</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalbody"></div></div></div><div class="media-picker-back" id="media-picker-back" onclick="if(event.target===this)closeMediaPicker()"><div class="media-picker-modal"><div class="modalhead"><div><h2>Seleccionar des de Media</h2><p class="sub" id="media-picker-subtitle">Tria una o diverses imatges de la biblioteca.</p></div><button class="close" onclick="closeMediaPicker()">×</button></div><div id="media-picker-grid" class="media-picker-grid"></div><div class="modalactions"><button class="btn light" type="button" onclick="closeMediaPicker()">Cancel·lar</button><button class="btn" type="button" onclick="applyMediaSelection()">Afegir selecció</button></div></div></div><div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://juchtytiqkrgqqwzuyld.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_-cMQtKo25FGi5Pp-coe38A_vBWuwHAH";
 const EDITOR_EMAILS=["holaninabaldo@gmail.com","hello.sarasoldevila@gmail.com"];
 let supabaseClient=null,currentUser=null,remoteReady=false,remoteChannel=null,remoteFeedbackChannel=null;
+let supabaseSdkPromise=null;
+function ensureSupabaseSdk(){
+ if(window.supabase?.createClient)return Promise.resolve(window.supabase);
+ if(supabaseSdkPromise)return withTimeout(supabaseSdkPromise,12000,'El servei de connexió està trigant massa a carregar.');
+ supabaseSdkPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  script.async=true;
+  script.onload=()=>window.supabase?.createClient?resolve(window.supabase):reject(new Error('No s’ha pogut inicialitzar el servei de connexió.'));
+  script.onerror=()=>reject(new Error('No s’ha pogut descarregar el servei de connexió. Comprova la connexió i torna-ho a provar.'));
+  document.head.appendChild(script);
+ }).catch(err=>{supabaseSdkPromise=null;throw err});
+ return withTimeout(supabaseSdkPromise,12000,'El servei de connexió està trigant massa a carregar.');
+}
 let clientFeedback=[],clientProposal=null,clientShareToken=null;
 const MEDIA_BUCKET='studio-media';
 let mediaItems=[],mediaRealtimeChannel=null,mediaPickerSelection=new Set();
@@ -474,6 +489,17 @@ async function onAuthenticated(user){
 }
 async function initCloud(){
  const clientToken=new URLSearchParams(window.location.search).get('client');
+ try{await ensureSupabaseSdk()}catch(err){
+  console.error('Error carregant el servei de connexió:',err);
+  if(clientToken){
+   const shell=document.getElementById('client-shell');shell.style.display='block';
+   shell.innerHTML='<div class="public-notfound"><h1>No s’ha pogut carregar</h1><p>Comproveu la connexió i torneu a obrir l’enllaç.</p></div>';
+  }else{
+   restoreState().catch(cacheError=>console.warn(cacheError));
+   showAuth(err.message||'No s’ha pogut carregar el servei de connexió.');
+  }
+  return;
+ }
  if(clientToken){await initClientView(clientToken);return}
  if(!window.supabase?.createClient){
   restoreState().catch(err=>console.warn(err));
@@ -518,6 +544,7 @@ function showView(v){
  document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
  target.classList.remove('hidden');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ if(v==='feed')hydrateFeedImages();
  if(v==='share')renderShareLink();
  if(v==='media'){
   const gallery=document.getElementById('media-gallery');
@@ -558,7 +585,7 @@ function renderMediaGrid(){
  const filtered=mediaItems.filter(item=>!search||item.file_name.toLowerCase().includes(search));
  const count=document.getElementById('media-count');if(count)count.textContent=mediaItems.length+' '+(mediaItems.length===1?'imatge':'imatges');
  if(!filtered.length){el.innerHTML='<div class="media-empty">'+(search?'No hi ha cap imatge amb aquest nom.':'Encara no hi ha imatges a la biblioteca d’aquesta marca. Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.')+'</div>';return}
- el.innerHTML=filtered.map(item=>'<article class="media-card"><img class="media-card-image" src="'+esc(item.url)+'" alt="'+esc(item.file_name)+'" loading="lazy"><div class="media-card-info"><div class="media-card-name" title="'+esc(item.file_name)+'">'+esc(item.file_name)+'</div><div class="media-card-meta">'+prettyFileSize(item.file_size)+' · '+prettyMediaDate(item.created_at)+'</div><div class="media-card-actions"><button type="button" onclick="downloadMedia(\''+item.id+'\')">Descarregar</button><button type="button" class="danger" onclick="deleteMedia(\''+item.id+'\')">Eliminar</button></div></div></article>').join('');
+ el.innerHTML=filtered.map(item=>'<article class="media-card"><img class="media-card-image" src="'+esc(item.url)+'" alt="'+esc(item.file_name)+'" loading="lazy" decoding="async"><div class="media-card-info"><div class="media-card-name" title="'+esc(item.file_name)+'">'+esc(item.file_name)+'</div><div class="media-card-meta">'+prettyFileSize(item.file_size)+' · '+prettyMediaDate(item.created_at)+'</div><div class="media-card-actions"><button type="button" onclick="downloadMedia(\''+item.id+'\')">Descarregar</button><button type="button" class="danger" onclick="deleteMedia(\''+item.id+'\')">Eliminar</button></div></div></article>').join('');
 }
 async function uploadMediaFiles(files,{silent=false}={}){
  if(!supabaseClient||!currentUser||!remoteReady)throw new Error('Cal iniciar sessió per pujar imatges.');
@@ -659,7 +686,7 @@ function renderPosts(){
    <span class="muted">${d.date}</span><span class="muted">${d.day}</span><span class="muted">${esc(p.publishTime||'—')}</span>
    <span class="meta">${esc(p.type||'Post').toUpperCase()}</span>
    <span><span class="post-title">${esc(p.title||'Sense títol')}</span><br><span class="meta">${esc(p.category||'Saguir Style')}</span></span>
-   ${cover?`<img class="thumb" src="${cover}">`:`<span class="no-thumb">—</span>`}
+   ${cover?`<img class="thumb" src="${cover}" loading="lazy" decoding="async" fetchpriority="low">`:`<span class="no-thumb">—</span>`}
    <span class="post-caption">${esc(p.caption||p.notes||'Sense text')}</span>
    <span><span class="status-pill">${esc(p.status||'Idea')}${p.archived?' · Arxivada':''}</span>${clientFeedbackBadge(p.id)}</span>
    <button type="button" class="textbtn delete-row" title="Eliminar publicació" onclick="event.stopPropagation();deletePost('${p.id}')">Eliminar</button>
@@ -667,10 +694,16 @@ function renderPosts(){
  }).join('');
  el.innerHTML=rows||'<div class="emptyfeed" style="padding:30px">Encara no hi ha publicacions. Crea la primera amb «Nova publicació».</div>';
 }
+function hydrateFeedImages(){
+ document.querySelectorAll('#feed img[data-src]').forEach(img=>{
+  img.src=img.dataset.src;img.removeAttribute('data-src');
+ });
+}
 function renderFeed(){
  const el=document.getElementById('feed'),posts=activePosts().filter(p=>!p.archived);
  document.getElementById('feedcount').textContent=posts.length+' publicacions · '+activeProject().name;
- el.innerHTML=posts.length?posts.map(p=>`<div class="feeditem" draggable="true" data-id="${p.id}" onclick="openPost('${p.id}')">${coverOf(p)?`<img src="${coverOf(p)}">`:`<div class="empty">Sense imatge</div>`}<span class="formatmark" title="${esc(p.type)}">${formatIcon(p.type)} ${p.type==='Carrusel'?'Carrusel':p.type==='Reel'?'Reel':'Post'}</span><div class="overlay">${esc(p.title||'Sense títol')} · ${esc(p.status||'Idea')} ${clientFeedbackBadge(p.id)}</div></div>`).join(''):'<div class="emptyfeed">Encara no hi ha publicacions.</div>';
+ const feedVisible=!document.getElementById('view-feed').classList.contains('hidden');
+ el.innerHTML=posts.length?posts.map(p=>`<div class="feeditem" draggable="true" data-id="${p.id}" onclick="openPost('${p.id}')">${coverOf(p)?`<img ${feedVisible?'src="'+esc(coverOf(p))+'"':'data-src="'+esc(coverOf(p))+'"'} loading="lazy" decoding="async">`:`<div class="empty">Sense imatge</div>`}<span class="formatmark" title="${esc(p.type)}">${formatIcon(p.type)} ${p.type==='Carrusel'?'Carrusel':p.type==='Reel'?'Reel':'Post'}</span><div class="overlay">${esc(p.title||'Sense títol')} · ${esc(p.status||'Idea')} ${clientFeedbackBadge(p.id)}</div></div>`).join(''):'<div class="emptyfeed">Encara no hi ha publicacions.</div>';
  let dragged=null;
  el.querySelectorAll('.feeditem').forEach(card=>{
   card.addEventListener('dragstart',e=>{dragged=card.dataset.id;dragId=dragged;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragged)});
@@ -867,12 +900,12 @@ function renderPublicProposal(){
  const updated=clientProposal.updatedAt?new Date(clientProposal.updatedAt).toLocaleDateString(currentLanguage==='es'?'es-ES':'ca-ES'):'';
  const cards=posts.map(p=>{
   const cover=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean)[0];
-  return '<article class="public-card"><div class="public-card-image">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'">':'')+'</div><div class="public-card-info"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+clientFeedbackMarkup(p)+'</div></article>';
+  return '<article class="public-card"><div class="public-card-image">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'" loading="lazy" decoding="async">':'')+'</div><div class="public-card-info"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+clientFeedbackMarkup(p)+'</div></article>';
  }).join('');
  const rows=posts.map(p=>{
   const cover=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean)[0];
-  const images=(p.images||[]).filter(Boolean).map(src=>'<img src="'+esc(src)+'" alt="">').join('');
-  return '<article class="public-row"><div class="public-row-media">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'">':'')+'</div><div class="public-row-content"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+(images?'<div class="public-gallery">'+images+'</div>':'')+clientFeedbackMarkup(p)+'</div></article>';
+  const images=(p.images||[]).filter(Boolean).map(src=>'<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async">').join('');
+  return '<article class="public-row"><div class="public-row-media">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'" loading="lazy" decoding="async">':'')+'</div><div class="public-row-content"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+(images?'<div class="public-gallery">'+images+'</div>':'')+clientFeedbackMarkup(p)+'</div></article>';
  }).join('');
  shell.innerHTML='<header class="public-header"><div><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-kicker">Proposta de contingut · '+esc(clientProposal.projectName||'')+'</div></div><div class="public-header-right"><select class="language-select" id="client-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><div class="public-updated">'+(updated?'Actualitzada el '+esc(updated):'')+'</div></div></header><h1 class="public-title">'+esc(clientProposal.title||'Proposta de contingut')+'</h1><p class="public-intro">'+esc(clientProposal.intro||'')+'</p><div class="public-tabs"><button class="active" data-tab="feed" onclick="switchClientTab(\'feed\')">Feed visual</button><button data-tab="list" onclick="switchClientTab(\'list\')">Llista de publicacions</button></div><section id="public-feed" class="public-feed-grid">'+(cards||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><section id="public-list" class="public-list hidden">'+(rows||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><footer class="public-footer">SARA &amp; NINA STUDIO · ESPAI DE REVISIÓ DE CONTINGUTS</footer>';
 }
