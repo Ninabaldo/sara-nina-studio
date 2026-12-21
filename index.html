@@ -42,12 +42,123 @@
 @media(max-width:850px){.media-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.media-gallery,.media-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-upload-note{align-items:flex-start;flex-wrap:wrap}.media-upload-note label{margin-left:48px}.media-toolbar{align-items:flex-start;flex-direction:column}.media-toolbar input{width:100%}}
 
+
+/* Responsive layout: tablet and mobile */
+.language-select{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-size:10px;font-weight:600;letter-spacing:.04em;padding:7px 8px;min-width:58px}
+.authcard{position:relative}.auth-language{position:absolute;top:17px;right:17px}
+@media(max-width:850px){
+ .top{height:auto;min-height:68px;padding:12px 18px;gap:12px;flex-wrap:wrap}
+ .topright{flex-wrap:wrap;gap:8px}
+ .layout{grid-template-columns:1fr;min-height:calc(100vh - 68px)}
+ aside{position:sticky;top:0;z-index:6;padding:7px 12px;border-right:0;border-bottom:1px solid var(--line);overflow:hidden}
+ .workspace,.sidefoot{display:none}
+ .nav{display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto;white-space:nowrap;padding:9px 12px;font-size:12px}
+ .main{padding:26px 20px 50px;min-width:0;width:100%}
+ .board,.postgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .heading h1{font-size:29px}
+ .sharesteps{grid-template-columns:1fr}
+ .feed{max-width:100%}
+}
+@media(max-width:650px){
+ body{font-size:13px}
+ .top{position:relative;padding:12px 14px;align-items:flex-start}
+ .brand{font-size:20px}
+ .topright{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+ .project-switcher{flex:1 1 100%;min-width:0}
+ .project-switcher select{flex:1;min-width:0;max-width:none}
+ #signed-email{font-size:10px;overflow-wrap:anywhere}
+ .cloudstatus{font-size:10px}
+ .main{padding:20px 13px 40px}
+ .heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:18px}
+ .heading h1{font-size:28px}
+ .heading>.btn,.heading>div+button{width:100%;text-align:center}
+ .toolbar{align-items:flex-start;flex-direction:column}
+ .board,.postgrid{grid-template-columns:1fr}
+ .feed{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:100%}
+ .feeditem{min-width:0}
+ .feeditem .overlay{display:none}
+ .postlist-wrap{overflow:visible;border:0;background:transparent}
+ .postlist-head{display:none}
+ .postlist{display:grid;gap:9px}
+ .postrow{min-width:0;display:grid;grid-template-columns:64px minmax(0,1fr) 48px;grid-template-areas:"thumb title delete" "thumb status status" "date date time" "format caption caption";gap:5px 9px;padding:11px;background:#fff;border:1px solid var(--line);border-radius:9px;min-height:0;align-items:center;overflow:hidden}
+ .postrow>span:nth-child(1){grid-area:date;font-size:10px}
+ .postrow>span:nth-child(2){display:none}
+ .postrow>span:nth-child(3){grid-area:time;text-align:right;font-size:10px}
+ .postrow>span:nth-child(4){grid-area:format;font-size:9px}
+ .postrow>span:nth-child(5){grid-area:title;min-width:0;overflow:hidden}
+ .postrow>img.thumb,.postrow>.no-thumb{grid-area:thumb;width:64px;height:64px;min-width:64px;object-fit:cover;border-radius:6px}
+ .postrow>span:nth-child(7){grid-area:caption;min-width:0;font-size:10px;line-height:1.35;max-height:2.7em;overflow:hidden}
+ .postrow>span:nth-child(8){grid-area:status;min-width:0}
+ .postrow>.delete-row{grid-area:delete;justify-self:end;align-self:start;font-size:10px}
+ .postrow .post-title{font-size:12px;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+ .postrow .meta{font-size:9px}
+ .postrow .status-pill{white-space:normal;display:inline-block}
+ .client-feedback-comment{max-width:100%}
+ .media-toolbar{align-items:stretch;flex-direction:column}
+ .media-toolbar input{width:100%;max-width:none}
+ .media-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .media-card-info{padding:8px}
+ .media-card-actions{gap:5px}
+ .media-card-actions button{font-size:10px;padding:7px 3px}
+ .media-upload-note{align-items:flex-start;flex-wrap:wrap;padding:13px}
+ .media-upload-note>div{flex:1;min-width:0}
+ .media-upload-note label{margin-left:48px}
+ .modalback{padding:0;align-items:flex-end}
+ .modal{width:100%;max-height:94dvh;max-height:94vh;border-radius:14px 14px 0 0;padding:17px 14px calc(17px + env(safe-area-inset-bottom))}
+ .modalhead{position:sticky;top:-17px;background:#fbfaf7;z-index:2;padding:8px 0 12px;margin-bottom:14px}
+ .modalhead h2{font-size:23px}
+ .formgrid{grid-template-columns:1fr;gap:12px}
+ .field.full{grid-column:auto}
+ .field input,.field textarea,.field select{font-size:16px;padding:12px}
+ .field textarea{min-height:96px}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .modalactions{position:sticky;bottom:-17px;background:#fbfaf7;padding:12px 0 5px;flex-direction:column-reverse}
+ .modalactions .btn{width:100%;padding:12px}
+ .media-picker-back{padding:0;align-items:flex-end}
+ .media-picker-modal{width:100%;max-height:94dvh;max-height:94vh;border-radius:14px 14px 0 0;padding:16px 13px calc(16px + env(safe-area-inset-bottom))}
+ .media-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .sharebox{max-width:none;width:100%;padding:16px}
+ .share-linkrow{flex-wrap:wrap}
+ .share-linkrow input{flex:1 1 100%;min-width:0}
+ .share-linkrow .btn{flex:1}
+ .public-shell{padding:18px 12px 44px}
+ .public-header{align-items:flex-start;flex-wrap:wrap}
+ .public-header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%}
+ .public-title{font-size:30px;margin:26px 0 9px}
+ .public-feed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .public-card-info{padding:9px}
+ .public-card-title{font-size:17px}
+ .public-meta{font-size:8px}
+ .public-row{grid-template-columns:1fr}
+ .public-row-media{height:190px;min-height:0}
+ .public-row-media img{height:190px;min-height:0}
+ .public-row-content{padding:13px}
+ .public-response textarea{min-height:88px;font-size:16px}
+ .public-actions button{flex:1;padding:9px 7px;font-size:10px}
+ .public-tabs{flex-wrap:wrap}
+ .public-tabs button{flex:1}
+ .toast{max-width:calc(100vw - 28px);width:max-content;text-align:center}
+}
+@media(max-width:380px){
+ .topright{gap:6px}
+ .signout{margin-left:auto}
+ .media-gallery{gap:7px}
+ .media-card-actions{flex-direction:column}
+ .postrow{grid-template-columns:56px minmax(0,1fr) 42px;gap:5px 7px}
+ .postrow>img.thumb,.postrow>.no-thumb{width:56px;height:56px;min-width:56px}
+ .public-feed-grid{gap:5px}
+ .public-card-info{padding:7px}
+ .public-response textarea{min-height:80px}
+}
+
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
-<div class="authscreen" id="authscreen"><div class="authcard"><div class="brand" style="margin-bottom:24px">SARA &amp; NINA <small>STUDIO</small></div><h1>Espai de treball privat</h1><p>Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.</p><form id="authform"><label>Correu electrònic</label><input id="auth-email" type="email" autocomplete="username" required><label>Contrasenya</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="btn" type="submit">Iniciar sessió</button></form><button class="btn light" id="signup-btn" type="button" style="width:100%;margin-top:9px">Crear compte amb aquest correu</button><div class="autherror" id="autherror"></div><div class="hint">Accés restringit als dos comptes autoritzats.</div></div></div>
+<div class="authscreen" id="authscreen"><div class="authcard"><div class="auth-language"><select class="language-select" id="auth-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select></div><div class="brand" style="margin-bottom:24px">SARA &amp; NINA <small>STUDIO</small></div><h1>Espai de treball privat</h1><p>Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.</p><form id="authform"><label>Correu electrònic</label><input id="auth-email" type="email" autocomplete="username" required><label>Contrasenya</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="btn" type="submit">Iniciar sessió</button></form><button class="btn light" id="signup-btn" type="button" style="width:100%;margin-top:9px">Crear compte amb aquest correu</button><div class="autherror" id="autherror"></div><div class="hint">Accés restringit als dos comptes autoritzats.</div></div></div>
 <div class="shell" id="app-shell">
-<header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
+<header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
 <div class="layout"><aside><p class="workspace">WORKSPACE · MARQUES</p><nav class="nav">
 <button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Media</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
@@ -69,6 +180,93 @@ const MEDIA_BUCKET='studio-media';
 let mediaItems=[],mediaRealtimeChannel=null,mediaPickerSelection=new Set();
 let mediaUploadPending=Promise.resolve();
 const KEY='lamerca_content_studio_v2';
+
+const LANGUAGE_KEY='sara_nina_studio_language';
+const CA_ES={
+'Idioma':'Idioma','Espai de treball privat':'Espacio de trabajo privado','Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.':'Inicia sesión con tu correo autorizado para acceder al calendario compartido.','Correu electrònic':'Correo electrónico','Contrasenya':'Contraseña','Iniciar sessió':'Iniciar sesión','Crear compte amb aquest correu':'Crear cuenta con este correo','Accés restringit als dos comptes autoritzats.':'Acceso restringido a las dos cuentas autorizadas.',
+'＋ Marca':'＋ Marca','Connectant…':'Conectando…','Sortir':'Salir','WORKSPACE · MARQUES':'ESPACIO DE TRABAJO · MARCAS','Primera versió local':'Primera versión local','Compartir proposta':'Compartir propuesta','Crea un enllaç privat de revisió per a la clienta.':'Crea un enlace privado de revisión para la clienta.',
+'Publicacions':'Publicaciones','Desenvolupeu cada idea en una publicació completa.':'Desarrollad cada idea en una publicación completa.','＋ Nova publicació':'＋ Nueva publicación','DATA':'FECHA','DIA':'DÍA','HORA':'HORA','FORMAT':'FORMATO','PUBLICACIÓ':'PUBLICACIÓN','IMATGE':'IMAGEN','TEXT':'TEXTO','ESTAT':'ESTADO','ACCIONS':'ACCIONES','El nostre feed':'Nuestro feed','Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.':'Arrastra las publicaciones para ordenar la cuadrícula. Este orden también se refleja en Posts.','Veure publicacions':'Ver publicaciones','PREVISUALITZACIÓ · GRAELLA 3 COLUMNES':'VISTA PREVIA · CUADRÍCULA DE 3 COLUMNAS','Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.':'Arrastra una imagen y suéltala en la posición que quieras. El orden se guarda y también se aplica a la lista de Posts.','Encara no hi ha publicacions. Crea la primera amb «Nova publicació».':'Todavía no hay publicaciones. Crea la primera con «Nueva publicación».','Sense imatge':'Sin imagen','Sense títol':'Sin título','Sense text':'Sin texto','Eliminar':'Eliminar','Eliminar publicació':'Eliminar publicación',
+'Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.':'Biblioteca compartida de imágenes. Súbelas una vez y reutilízalas en cualquier publicación.','＋ Pujar imatges':'＋ Subir imágenes','Cercar per nom…':'Buscar por nombre…','Arrossega imatges aquí o selecciona-les des del teu ordinador':'Arrastra imágenes aquí o selecciónalas desde tu ordenador','JPG, PNG, WEBP, GIF o AVIF · Màxim 25 MB per imatge. Els fitxers es comparteixen amb l’altra editora.':'JPG, PNG, WEBP, GIF o AVIF · Máximo 25 MB por imagen. Los archivos se comparten con la otra editora.','Seleccionar fitxers':'Seleccionar archivos','Descarregar':'Descargar','Encara no hi ha imatges a la biblioteca d’aquesta marca. Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.':'Todavía no hay imágenes en la biblioteca de esta marca. Sube las primeras desde tu ordenador o añádelas desde una publicación.','No hi ha cap imatge amb aquest nom.':'No hay imágenes con ese nombre.','Carregant imatges…':'Cargando imágenes…',
+'Proposta visual amb validació':'Propuesta visual con validación','La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.':'La clienta podrá consultar el feed y la lista completa de publicaciones. En cada publicación podrá marcar OK, solicitar modificaciones o añadir una nota. Las respuestas aparecerán aquí en vuestro espacio.','Nom de la proposta':'Nombre de la propuesta','Missatge de presentació':'Mensaje de presentación','Hem preparat aquesta selecció d’idees i continguts per al perfil d’Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.':'Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos sus datos en la lista.','↗ Crear / actualitzar enllaç':'↗ Crear / actualizar enlace','ENLLAÇ PER ENVIAR A LA CLIENTA':'ENLACE PARA ENVIAR A LA CLIENTA','Copiar':'Copiar','Obrir':'Abrir','El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s’esborren en actualitzar la proposta.':'El mismo enlace se mantiene al actualizar el contenido. Las respuestas de la clienta no se borran al actualizar la propuesta.','01 · Preparar':'01 · Preparar','Reviseu les publicacions i l’ordre del feed.':'Revisad las publicaciones y el orden del feed.','02 · Compartir':'02 · Compartir','Genereu l’enllaç privat de revisió.':'Generad el enlace privado de revisión.','03 · Validar':'03 · Validar','La clienta respon a cada publicació.':'La clienta responde a cada publicación.',
+'Nova nota':'Nueva nota','Editar nota':'Editar nota','Títol de la idea':'Título de la idea','Categoria':'Categoría','Notes i desenvolupament':'Notas y desarrollo','Escriviu aquí totes les idees, referències, guió, observacions...':'Escribe aquí todas las ideas, referencias, guion, observaciones...','Autora':'Autora','Imatge de referència':'Imagen de referencia','Cancel·lar':'Cancelar','Guardar nota':'Guardar nota','Nota guardada':'Nota guardada','Eliminar aquesta nota?':'¿Eliminar esta nota?','Nota eliminada':'Nota eliminada','Idea convertida en publicació':'Idea convertida en publicación',
+'Editar publicació':'Editar publicación','Nova idea / publicació':'Nueva idea / publicación','Títol':'Título','Format':'Formato','Categoria temàtica':'Categoría temática','Data de publicació':'Fecha de publicación','Hora de publicació':'Hora de publicación','Estat':'Estado','Imatges del carrusel':'Imágenes del carrusel','Imatge principal':'Imagen principal','Biblioteca o ordinador':'Biblioteca u ordenador','Seleccionar des de Media':'Seleccionar desde Media','Pujar des de l’ordinador':'Subir desde el ordenador','La primera imatge és la portada. Pots barrejar imatges de Media i del teu ordinador, i reordenar-les amb les fletxes.':'La primera imagen es la portada. Puedes combinar imágenes de Media y de tu ordenador, y reordenarlas con las flechas.','Portada':'Portada','Imatge ':'Imagen ','Copy de la publicació':'Texto de la publicación','Text que acompanyarà la publicació...':'Texto que acompañará a la publicación...','Notes internes / guió / instruccions':'Notas internas / guion / instrucciones','Idees, pla de rodatge, material pendent, observacions...':'Ideas, plan de rodaje, material pendiente, observaciones...','Resposta de la clienta':'Respuesta de la clienta','Arxivar publicació (no apareixerà al Feed)':'Archivar publicación (no aparecerá en el Feed)','Guardar publicació':'Guardar publicación','Guardant…':'Guardando…','Escriu un títol abans de guardar.':'Escribe un título antes de guardar.','No s’ha pogut llegir el formulari. Tanca’l i torna’l a obrir.':'No se ha podido leer el formulario. Ciérralo y vuelve a abrirlo.','Eliminar publicació?':'¿Eliminar publicación?','Hashtags':'Hashtags','Idea':'Idea','En preparació':'En preparación','En revisió':'En revisión','Aprovat':'Aprobado','Publicat':'Publicado','Diumenge':'Domingo','Dilluns':'Lunes','Dimarts':'Martes','Dimecres':'Miércoles','Dijous':'Jueves','Divendres':'Viernes','Dissabte':'Sábado',
+'Seleccionar des de Media':'Seleccionar desde Media','Tria una o diverses imatges de la biblioteca.':'Elige una o varias imágenes de la biblioteca.','Afegir selecció':'Añadir selección','Seleccionada':'Seleccionada','La biblioteca està buida. Tanca aquesta finestra i puja imatges a Media o selecciona-les des del teu ordinador.':'La biblioteca está vacía. Cierra esta ventana y sube imágenes a Media o selecciónalas desde tu ordenador.','Només es poden pujar imatges.':'Solo se pueden subir imágenes.','Cal iniciar sessió per pujar imatges.':'Debes iniciar sesión para subir imágenes.','No es pot eliminar: aquesta imatge està utilitzada en una publicació o nota.':'No se puede eliminar: esta imagen se está utilizando en una publicación o nota.','Eliminar definitivament':'Eliminar definitivamente','Imatge eliminada de Media.':'Imagen eliminada de Media.','No s’ha pogut carregar la biblioteca.':'No se ha podido cargar la biblioteca.','No s’ha pogut descarregar aquesta imatge.':'No se ha podido descargar esta imagen.','imatge(s) afegida(es) a la publicació i a Media':'imagen(es) añadida(s) a la publicación y a Media','imatge(s) pujades correctament.':'imagen(es) subidas correctamente.','imatge(s) afegida(es) a Media.':'imagen(es) añadida(s) a Media.',
+'Proposta de contingut':'Propuesta de contenido','Proposta de contingut · ':'Propuesta de contenido · ','Proposta de contingut · Sara &amp; Nina Studio':'Propuesta de contenido · Sara &amp; Nina Studio','Feed visual':'Feed visual','Llista de publicacions':'Lista de publicaciones','Proposta de contingut · ':'Propuesta de contenido · ','Actualitzada el ':'Actualizada el ','Comentari o nota':'Comentario o nota','Escriviu què voldríeu canviar o afegir…':'Escribid qué os gustaría cambiar o añadir…','Demanar modificacions':'Solicitar modificaciones','Afegir nota':'Añadir nota','Estat: ':'Estado: ','Encara no heu respost a aquesta publicació.':'Todavía no habéis respondido a esta publicación.','Aquesta proposta no està disponible':'Esta propuesta no está disponible','L’enllaç pot haver caducat o no ser correcte. Demaneu a Sara &amp; Nina Studio que us comparteixi una nova proposta.':'El enlace puede haber caducado o no ser correcto. Pedid a Sara &amp; Nina Studio que os comparta una nueva propuesta.','Carregant proposta…':'Cargando propuesta…','No s’ha pogut carregar':'No se ha podido cargar','Comproveu la connexió i torneu a obrir l’enllaç.':'Comprueba la conexión y vuelve a abrir el enlace.','No s’ha pogut obrir la proposta':'No se ha podido abrir la propuesta','Torneu-ho a provar més tard o contacteu amb Sara &amp; Nina Studio.':'Volved a intentarlo más tarde o contactad con Sara &amp; Nina Studio.','Actualitzada el':'Actualizada el','Estat:':'Estado:','OK de la clienta':'OK de la clienta','Modificacions demanades':'Modificaciones solicitadas','Nota de la clienta':'Nota de la clienta','Sense resposta':'Sin respuesta','SARA &amp; NINA STUDIO · ESPAI DE REVISIÓ DE CONTINGUTS':'SARA &amp; NINA STUDIO · ESPACIO DE REVISIÓN DE CONTENIDOS','Resposta enviada correctament.':'Respuesta enviada correctamente.','Escriviu una nota perquè puguem entendre la vostra resposta.':'Escribid una nota para que podamos entender vuestra respuesta.','No s’ha pogut enviar la resposta.':'No se ha podido enviar la respuesta.','Afegeix almenys una publicació abans de compartir.':'Añade al menos una publicación antes de compartir.','Cal estar connectada per crear l’enllaç.':'Debes estar conectada para crear el enlace.','Enllaç de revisió actualitzat.':'Enlace de revisión actualizado.','Enllaç copiat':'Enlace copiado','No s’ha pogut crear l’enllaç.':'No se ha podido crear el enlace.','Has tancat la sessió.':'Has cerrado la sesión.','Aquest correu no té permisos d’edició.':'Este correo no tiene permisos de edición.','Aquest correu no està autoritzat.':'Este correo no está autorizado.','La contrasenya ha de tenir almenys 6 caràcters.':'La contraseña debe tener al menos 6 caracteres.','Compte creat. Revisa el correu i obre l’enllaç de confirmació. Tornaràs a aquesta aplicació.':'Cuenta creada. Revisa el correo y abre el enlace de confirmación. Volverás a esta aplicación.',
+'No s’ha pogut connectar amb el núvol: ':'No se ha podido conectar con la nube: ','Error de sincronització':'Error de sincronización','Sincronitzant…':'Sincronizando…','Sincronitzat':'Sincronizado','Desat al núvol':'Guardado en la nube','Actualitzat per l’altra editora':'Actualizado por la otra editora','Proposta pendent d’actualitzar':'Propuesta pendiente de actualizar','No s’han pogut desar els canvis. Comprova l’espai disponible del navegador.':'No se han podido guardar los cambios. Comprueba el espacio disponible del navegador.',
+'No s’ha pogut obrir l’emmagatzematge del navegador':'No se ha podido abrir el almacenamiento del navegador','No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.':'No se ha podido cargar el servicio de conexión. Comprueba la conexión a internet e inténtalo de nuevo.','No s’ha pogut carregar la biblioteca de Media':'No se ha podido cargar la biblioteca de Media','Nom de la nova marca o compte:':'Nombre de la nueva marca o cuenta:','Ja existeix una marca amb aquest nom.':'Ya existe una marca con ese nombre.','Marca canviada:':'Marca cambiada:','Marca creada:':'Marca creada:'
+};
+const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
+let currentLanguage=localStorage.getItem(LANGUAGE_KEY)||'ca';
+function translateTextNode(node){
+ const raw=node.nodeValue,trimmed=raw.trim();if(!trimmed)return;
+ const map=currentLanguage==='es'?CA_ES:ES_CA;
+ let next=map[trimmed];
+ if(!next){
+  const specials=currentLanguage==='es'?[
+   ['No s’ha pogut connectar amb el núvol: ','No se ha podido conectar con la nube: '],
+   ['Proposta de contingut · ','Propuesta de contenido · '],
+   ['Actualitzada el ','Actualizada el '],
+   ['Estat: ','Estado: '],
+   ['Marca canviada: ','Marca cambiada: '],
+   ['Marca creada: ','Marca creada: ']
+  ]:[
+   ['No se ha podido conectar con la nube: ','No s’ha pogut connectar amb el núvol: '],
+   ['Propuesta de contenido · ','Proposta de contingut · '],
+   ['Actualizada el ','Actualitzada el '],
+   ['Estado: ','Estat: '],
+   ['Marca cambiada: ','Marca canviada: '],
+   ['Marca creada: ','Marca creada: ']
+  ];
+  for(const [from,to] of specials){if(trimmed.startsWith(from)){next=to+trimmed.slice(from.length);break}}
+ }
+ if(next!==undefined){
+  const parent=node.parentElement;
+  if(parent?.tagName==='OPTION'&&!parent.hasAttribute('value')){
+   const caValue=currentLanguage==='es'?(ES_CA[trimmed]||trimmed):trimmed;
+   parent.setAttribute('value',caValue);
+  }
+  node.nodeValue=raw.replace(trimmed,next);
+ }
+}
+function translateTree(root){
+ if(!root)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;while((node=walker.nextNode()))translateTextNode(node);
+ const elements=root.nodeType===1?[root,...root.querySelectorAll('*')]:[...root.querySelectorAll('*')];
+ for(const el of elements){
+  for(const attr of ['placeholder','title','aria-label']){
+   const value=el.getAttribute?.(attr);if(!value)continue;
+   const mapped=currentLanguage==='es'?CA_ES[value]:ES_CA[value];
+   if(mapped!==undefined)el.setAttribute(attr,mapped);
+  }
+  if(el.classList?.contains('language-select'))el.value=currentLanguage;
+ }
+}
+let languageObserver=null;
+function setLanguage(language){
+ currentLanguage=language==='es'?'es':'ca';
+ localStorage.setItem(LANGUAGE_KEY,currentLanguage);
+ document.documentElement.lang=currentLanguage;
+ translateTree(document.body);
+ document.querySelectorAll('.language-select').forEach(el=>el.value=currentLanguage);
+}
+function initLanguage(){
+ document.documentElement.lang=currentLanguage;
+ translateTree(document.body);
+ document.querySelectorAll('.language-select').forEach(el=>el.value=currentLanguage);
+ if(!languageObserver){
+  languageObserver=new MutationObserver(records=>{
+   for(const record of records){
+    if(record.type==='characterData')translateTextNode(record.target);
+    for(const node of record.addedNodes||[])if(node.nodeType===1||node.nodeType===3){
+     if(node.nodeType===3)translateTextNode(node);else translateTree(node);
+    }
+   }
+  });
+  languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+ }
+}
+
 let state=load(), currentFilter='all', editing=null, dragId=null;
 function load(){
  try{let fresh=JSON.parse(localStorage.getItem(KEY));if(fresh)return normalize(fresh);let old=JSON.parse(localStorage.getItem('lamerca_content_studio_v1'));if(old){let migrated=normalize(old);localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}}catch(e){}
@@ -593,7 +791,7 @@ function renderPublicProposal(){
   const images=(p.images||[]).filter(Boolean).map(src=>'<img src="'+esc(src)+'" alt="">').join('');
   return '<article class="public-row"><div class="public-row-media">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'">':'')+'</div><div class="public-row-content"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+(images?'<div class="public-gallery">'+images+'</div>':'')+clientFeedbackMarkup(p)+'</div></article>';
  }).join('');
- shell.innerHTML='<header class="public-header"><div><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-kicker">Proposta de contingut · '+esc(clientProposal.projectName||'')+'</div></div><div class="public-updated">'+(updated?'Actualitzada el '+esc(updated):'')+'</div></header><h1 class="public-title">'+esc(clientProposal.title||'Proposta de contingut')+'</h1><p class="public-intro">'+esc(clientProposal.intro||'')+'</p><div class="public-tabs"><button class="active" data-tab="feed" onclick="switchClientTab(\'feed\')">Feed visual</button><button data-tab="list" onclick="switchClientTab(\'list\')">Llista de publicacions</button></div><section id="public-feed" class="public-feed-grid">'+(cards||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><section id="public-list" class="public-list hidden">'+(rows||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><footer class="public-footer">SARA &amp; NINA STUDIO · ESPAI DE REVISIÓ DE CONTINGUTS</footer>';
+ shell.innerHTML='<header class="public-header"><div><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-kicker">Proposta de contingut · '+esc(clientProposal.projectName||'')+'</div></div><div class="public-header-right"><select class="language-select" id="client-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><div class="public-updated">'+(updated?'Actualitzada el '+esc(updated):'')+'</div></div></header><h1 class="public-title">'+esc(clientProposal.title||'Proposta de contingut')+'</h1><p class="public-intro">'+esc(clientProposal.intro||'')+'</p><div class="public-tabs"><button class="active" data-tab="feed" onclick="switchClientTab(\'feed\')">Feed visual</button><button data-tab="list" onclick="switchClientTab(\'list\')">Llista de publicacions</button></div><section id="public-feed" class="public-feed-grid">'+(cards||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><section id="public-list" class="public-list hidden">'+(rows||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><footer class="public-footer">SARA &amp; NINA STUDIO · ESPAI DE REVISIÓ DE CONTINGUTS</footer>';
 }
 async function submitClientFeedback(postId,decision,button){
  const box=button.closest('.public-response'),input=box?.querySelector('textarea'),comment=(input?.value||'').trim();
@@ -609,6 +807,7 @@ async function submitClientFeedback(postId,decision,button){
 }
 
 render();
+initLanguage();
 const mediaDropzone=document.querySelector('.media-upload-note');
 if(mediaDropzone){
  mediaDropzone.addEventListener('dragover',e=>{e.preventDefault();mediaDropzone.classList.add('drag-active')});
