@@ -308,13 +308,37 @@ async function loadCloudWorkspace(){
  const {data,error}=await supabaseClient.from('studio_workspace').select('data').eq('id','main').maybeSingle();
  if(error)throw error;
  if(data?.data){
-  state=normalize(data.data);
-  // Render cloud data immediately. A failure in the browser's IndexedDB cache
-  // must never prevent the editor from showing the posts received from Supabase.
+  const localState=normalize(state);
+  const cloudState=normalize(data.data);
+  const cloudPostIds=new Set(cloudState.posts.map(p=>p.id));
+  const localOnlyPosts=localState.posts.filter(p=>!cloudPostIds.has(p.id));
+  const cloudNoteIds=new Set(cloudState.notes.map(n=>n.id));
+  const localOnlyNotes=localState.notes.filter(n=>!cloudNoteIds.has(n.id));
+  // Preserve drafts that exist in this browser but have not reached Supabase.
+  // Cloud versions remain authoritative for records with the same ID.
+  const mergeById=(cloudItems,localItems)=>[
+   ...cloudItems,
+   ...localItems.filter(item=>!cloudItems.some(cloudItem=>cloudItem.id===item.id))
+  ];
+  state=normalize({
+   ...cloudState,
+   projects:mergeById(cloudState.projects,localState.projects),
+   posts:mergeById(cloudState.posts,localState.posts),
+   notes:mergeById(cloudState.notes,localState.notes),
+   clientShareTokens:{...localState.clientShareTokens,...cloudState.clientShareTokens},
+   clientShareMeta:{...localState.clientShareMeta,...cloudState.clientShareMeta}
+  });
+  // Render first; only then update the browser cache. Do not write the merged
+  // state back to Supabase automatically until an editor action saves it.
   renderProjectControls();render();
   remoteReady=true;setCloudStatus('Sincronitzat');
   try{await saveLocalState()}
   catch(cacheError){console.warn('Les dades del núvol s’han carregat, però no s’ha pogut actualitzar la còpia local:',cacheError)}
+  if(localOnlyPosts.length||localOnlyNotes.length){
+   const recovered=localOnlyPosts.length+localOnlyNotes.length;
+   setCloudStatus(recovered+' elements locals pendents de sincronitzar');
+   toast('Hem recuperat '+localOnlyPosts.length+' publicacions i '+localOnlyNotes.length+' notes locals que no consten al núvol.');
+  }
  }else{
   state=normalize(state);remoteReady=true;
   await persistState();
