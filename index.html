@@ -81,6 +81,58 @@
 @media(max-width:760px){.public-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.public-gallery-post{padding:11px}}
 @media(max-width:480px){.public-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.public-gallery-post-head h3{font-size:17px}}
 
+
+/* Shared editor media library */
+.media-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 16px}
+.media-toolbar strong{font:18px Georgia,serif;font-weight:400}
+.media-toolbar input{width:min(280px,100%);border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fff}
+.media-upload-note{border:1px dashed #c9c6bc;background:#fff;border-radius:10px;padding:17px 20px;display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.media-upload-note p{font-size:11px;color:#888;margin:4px 0 0}
+.media-upload-note strong{font-size:12px;font-weight:600}
+.media-upload-icon{width:34px;height:34px;border-radius:50%;background:#efede7;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.media-upload-status{min-height:22px;margin:8px 0;color:#777;font-size:11px}
+.media-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.media-card{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;min-width:0}
+.media-card-image{aspect-ratio:1;background:#eeece6;display:block;width:100%;object-fit:cover}
+.media-card-info{padding:10px}
+.media-card-name{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-card-meta{font-size:9px;color:#8a877e;margin-top:4px}
+.media-card-actions{display:flex;gap:6px;margin-top:9px}
+.media-card-actions button{flex:1;min-width:0;border:1px solid #dedbd2;background:#fff;border-radius:5px;padding:6px 5px;color:#555;font-size:10px}
+.media-card-actions button.danger{color:#94564d}
+.media-card-actions button:disabled{opacity:.45;cursor:not-allowed}
+.media-empty{grid-column:1/-1;background:#fff;border:1px dashed #d4d0c6;border-radius:10px;padding:40px 20px;text-align:center;color:#888;font-size:12px}
+.post-media-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.media-picker-back{display:none;position:fixed;inset:0;background:#1f1e1bd9;z-index:18;align-items:center;justify-content:center;padding:18px}
+.media-picker-back.show{display:flex}
+.media-picker-modal{width:min(900px,100%);max-height:90vh;overflow:auto;background:#fbfaf7;border-radius:13px;padding:22px}
+.media-picker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.media-picker-card{padding:0;text-align:left;border:2px solid transparent;border-radius:8px;background:#fff;overflow:hidden}
+.media-picker-card.selected{border-color:#887a63;box-shadow:0 0 0 2px #887a6330}
+.media-picker-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#eeece6}
+.media-picker-card span{display:block;font-size:10px;padding:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-picker-empty{grid-column:1/-1;padding:30px;text-align:center;color:#888;border:1px dashed #d4d0c6;border-radius:8px}
+.media-upload-note.drag-active{background:#f2efe8;border-color:#8f8168}
+.public-feed-grid{display:grid;grid-template-columns:minmax(0,680px);justify-content:center;gap:22px;max-width:760px;margin:0 auto;align-items:start}
+.public-feed-post{border-radius:11px}
+.public-feed-post-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px}
+.public-feed-account{font-size:10px;font-weight:600;letter-spacing:.11em}
+.public-feed-account-sub{font-size:9px;color:#8a877e;margin-top:3px}
+.public-feed-format{border:1px solid #e8e5dd;border-radius:20px;padding:5px 9px;font-size:9px;color:#777;white-space:nowrap}
+.public-feed-images{display:grid;grid-template-columns:1fr;gap:3px;background:#eeece6}
+.public-feed-photo{display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:#eeece6}
+.public-feed-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.public-feed-images.multiple{grid-template-columns:repeat(2,minmax(0,1fr))}
+.public-feed-images.multiple .public-feed-photo:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.public-feed-images.multiple .public-feed-photo:not(:first-child){aspect-ratio:1/1}
+.public-feed-no-image{min-height:180px;display:grid;place-items:center;color:#999;font-size:12px}
+.public-feed-post .public-card-info{padding:14px 16px 16px}
+.public-feed-post .public-card-title{font-size:23px}
+.public-feed-post .public-caption{font-size:13px;line-height:1.55;white-space:pre-wrap}
+.public-feed-post .public-hashtags{font-size:12px;color:#817560;white-space:pre-wrap}
+@media(max-width:850px){.media-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.media-gallery,.media-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-upload-note{align-items:flex-start;flex-wrap:wrap}.media-upload-note label{margin-left:48px}.media-toolbar{align-items:flex-start;flex-direction:column}.media-toolbar input{width:100%}.media-picker-modal{padding:15px}.public-feed-grid{grid-template-columns:minmax(0,1fr);gap:14px}.public-feed-post .public-card-title{font-size:20px}}
+
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
@@ -88,14 +140,19 @@
 <div class="shell" id="app-shell">
 <header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
 <div class="layout"><aside><p class="workspace">WORKSPACE · MARQUES</p><nav class="nav">
-<button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
+<button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Galeria</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
 <main class="main">
 <section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div><div class="postlist-wrap"><div class="postlist-head"><span>DATA</span><span>DIA</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></section>
 <section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>El nostre feed</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
-<section id="view-share" class="hidden"><div class="heading"><div><div class="eyebrow">03 / Client approval</div><h1>Compartir proposta</h1><div class="sub">Crea un enllaç privat de revisió per a la clienta.</div></div></div><div class="sharebox"><h2>Proposta visual amb validació</h2><p class="sub">La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.</p><div class="field" style="margin-top:18px"><label>Nom de la proposta</label><input id="sharetitle" value="Proposta de contingut · Sara &amp; Nina Studio"></div><div class="field" style="margin-top:14px"><label>Missatge de presentació</label><textarea id="shareintro">Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="publishClientProposal()">↗ Crear / actualitzar enllaç</button></div><div id="sharelinkbox" class="share-linkbox hidden" style="margin-top:18px"><label for="shareurl">ENLLAÇ PER ENVIAR A LA CLIENTA</label><div class="share-linkrow"><input id="shareurl" readonly><button class="btn light" onclick="copyShareLink()">Copiar</button><button class="btn light" onclick="openShareLink()">Obrir</button></div><p class="hint">El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s'esborren en actualitzar la proposta.</p></div><div class="sharesteps"><div class="step"><b>01 · Preparar</b><span>Reviseu les publicacions i l’ordre del feed.</span></div><div class="step"><b>02 · Compartir</b><span>Genereu l’enllaç privat de revisió.</span></div><div class="step"><b>03 · Validar</b><span>La clienta respon a cada publicació.</span></div></div></div></section>
+<section id="view-media" class="hidden">
+<div class="heading"><div><div class="eyebrow">03 / Shared image library</div><h1>Galeria</h1><div class="sub">Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.</div></div><div><label class="btn" for="media-upload-input">＋ Pujar imatges</label><input id="media-upload-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="uploadMediaFromPage(this)"></div></div>
+<div class="media-toolbar"><div><strong id="media-count">0 imatges</strong><span class="sub" id="media-brand-label"></span></div><input id="media-search" type="search" placeholder="Cercar per nom…" oninput="renderMediaGrid()"></div>
+<div class="media-upload-note"><span class="media-upload-icon">＋</span><div><strong>Arrossega imatges aquí o selecciona-les des del teu ordinador</strong><p>JPG, PNG, WEBP, GIF o AVIF · Màxim 25 MB per imatge. Els fitxers es comparteixen amb l’altra editora.</p></div><label class="btn light small" for="media-upload-input">Seleccionar fitxers</label></div>
+<div id="media-upload-status" class="media-upload-status" aria-live="polite"></div><div id="media-gallery" class="media-gallery"></div></section>
+<section id="view-share"<section id="view-share" class="hidden"><div class="heading"><div><div class="eyebrow">03 / Client approval</div><h1>Compartir proposta</h1><div class="sub">Crea un enllaç privat de revisió per a la clienta.</div></div></div><div class="sharebox"><h2>Proposta visual amb validació</h2><p class="sub">La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.</p><div class="field" style="margin-top:18px"><label>Nom de la proposta</label><input id="sharetitle" value="Proposta de contingut · Sara &amp; Nina Studio"></div><div class="field" style="margin-top:14px"><label>Missatge de presentació</label><textarea id="shareintro">Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="publishClientProposal()">↗ Crear / actualitzar enllaç</button></div><div id="sharelinkbox" class="share-linkbox hidden" style="margin-top:18px"><label for="shareurl">ENLLAÇ PER ENVIAR A LA CLIENTA</label><div class="share-linkrow"><input id="shareurl" readonly><button class="btn light" onclick="copyShareLink()">Copiar</button><button class="btn light" onclick="openShareLink()">Obrir</button></div><p class="hint">El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s'esborren en actualitzar la proposta.</p></div><div class="sharesteps"><div class="step"><b>01 · Preparar</b><span>Reviseu les publicacions i l’ordre del feed.</span></div><div class="step"><b>02 · Compartir</b><span>Genereu l’enllaç privat de revisió.</span></div><div class="step"><b>03 · Validar</b><span>La clienta respon a cada publicació.</span></div></div></div></section>
 </main></div></div>
-<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modaltitle">Nova nota</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modaltitle">Nova nota</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalbody"></div></div></div><div class="media-picker-back" id="media-picker-back" onclick="if(event.target===this)closeMediaPicker()"><div class="media-picker-modal"><div class="modalhead"><div><h2>Seleccionar des de la galeria</h2><p class="sub" id="media-picker-subtitle">Tria una o diverses imatges de la biblioteca.</p></div><button class="close" onclick="closeMediaPicker()">×</button></div><div id="media-picker-grid" class="media-picker-grid"></div><div class="modalactions"><button class="btn light" type="button" onclick="closeMediaPicker()">Cancel·lar</button><button class="btn" type="button" onclick="applyMediaSelection()">Afegir selecció</button></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://juchtytiqkrgqqwzuyld.supabase.co";
@@ -103,6 +160,8 @@ const SUPABASE_ANON_KEY="sb_publishable_-cMQtKo25FGi5Pp-coe38A_vBWuwHAH";
 const EDITOR_EMAILS=["holaninabaldo@gmail.com","hello.sarasoldevila@gmail.com"];
 let supabaseClient=null,currentUser=null,remoteReady=false,remoteChannel=null,remoteFeedbackChannel=null;
 let clientFeedback=[],clientProposal=null,clientShareToken=null;
+const MEDIA_BUCKET="studio-media";
+let mediaItems=[],mediaPickerSelection=new Set(),mediaUploadPending=Promise.resolve();
 const KEY='lamerca_content_studio_v2';
 const LANGUAGE_KEY='sara_nina_studio_language';
 const CA_ES={
@@ -122,7 +181,7 @@ Object.assign(CA_ES,{
  'Obrir':'Abrir','Descarregar':'Descargar','Descarregant…':'Descargando…',
  'Imatge descarregada':'Imagen descargada',
  'No s’ha pogut descarregar directament. S’ha obert la imatge perquè la puguis desar.':'No se pudo descargar directamente. Se ha abierto la imagen para que puedas guardarla.',
- 'Galeria':'Galería','Imatges de les publicacions':'Imágenes de las publicaciones',
+ 'Galeria':'Galería','Imatges de les publicacions':'Imágenes de las publicaciones','Seleccionar des de la galeria':'Seleccionar desde la galería','Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.':'Biblioteca compartida de imágenes. Súbelas una vez y reutilízalas en cualquier publicación.','＋ Pujar imatges':'＋ Subir imágenes','Cercar per nom…':'Buscar por nombre…','Arrossega imatges aquí o selecciona-les des del teu ordinador':'Arrastra imágenes aquí o selecciónalas desde tu ordenador','Seleccionar fitxers':'Seleccionar archivos','Afegir selecció':'Añadir selección','Tria una o diverses imatges de la biblioteca.':'Elige una o varias imágenes de la biblioteca.','Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.':'Sube las primeras desde el ordenador o añádelas desde una publicación.','No hi ha cap imatge amb aquest nom.':'No hay imágenes con ese nombre.','Carregant imatges…':'Cargando imágenes…','Pujant ':'Subiendo ',' de ':' de ','imatge(s) pujades correctament.':'imagen(es) subidas correctamente.','imatge(s) afegida(es) a la publicació.':'imagen(es) añadida(s) a la publicación.','Imatge eliminada de la galeria.':'Imagen eliminada de la galería.','No s’ha pogut carregar la galeria.':'No se ha podido cargar la galería.','No s’ha pogut pujar el fitxer.':'No se pudo subir el archivo.','La galeria està buida. Tanca aquesta finestra i puja imatges a la galeria.':'La galería está vacía. Cierra esta ventana y sube imágenes a la galería.'
  'Encara no hi ha imatges a la galeria.':'Todavía no hay imágenes en la galería.'
 });
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
