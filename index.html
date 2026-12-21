@@ -218,7 +218,7 @@
 <button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Galeria</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
 <main class="main">
-<section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div><div class="postlist-wrap"><div class="postlist-head"><span>DATA</span><span>DIA</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></section>
+<section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div><div class="postlist-wrap"><div class="postlist-head"><span>DATA DE PUBLICACIÓ</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></section>
 <section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>El nostre feed</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
 <section id="view-media" class="hidden">
 <div class="heading"><div><div class="eyebrow">03 / Shared image library</div><h1>Galeria</h1><div class="sub">Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.</div></div><div><label class="btn" for="media-upload-input">＋ Pujar imatges</label><input id="media-upload-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="uploadMediaFromPage(this)"></div></div>
@@ -362,7 +362,7 @@ function normalize(s){
  s.projects=Array.isArray(s.projects)&&s.projects.length?s.projects:[{id:'saguir',name:'Saguir'}];
  if(!s.projects.some(p=>p.id==='saguir'))s.projects.unshift({id:'saguir',name:'Saguir'});
  s.activeProjectId=s.activeProjectId||'saguir';if(!s.projects.some(p=>p.id===s.activeProjectId))s.activeProjectId=s.projects[0].id;
- s.posts=s.posts.map(p=>({...p,projectId:p.projectId||'saguir',category:p.category||'Saguir Style',images:p.images||(p.image?[p.image]:[]),publishDate:p.publishDate||'',publishTime:p.publishTime||'',archived:!!p.archived}));
+ s.posts=s.posts.map(p=>({...p,projectId:p.projectId||'saguir',type:p.type||'Post',category:(p.type||'Post')==='Reel'?(p.category||'Saguir Style'):'',images:p.images||(p.image?[p.image]:[]),publishDate:p.publishDate||'',publishTime:p.publishTime||'',archived:!!p.archived}));
  s.notes=s.notes.map(n=>({...n,projectId:n.projectId||'saguir',tag:n.tag||'Altres'}));s.feed=s.posts.filter(p=>!p.archived).map(p=>p.id);return s;
 }
 function activeProject(){return state.projects.find(p=>p.id===state.activeProjectId)||state.projects[0]}
@@ -388,7 +388,7 @@ async function syncPublishedClientProposals(){
   if(readError)throw readError;
   const meta=state.clientShareMeta?.[projectId]||{},project=state.projects.find(x=>x.id===projectId);
   let posts=state.posts.filter(p=>(p.projectId||'saguir')===projectId&&!p.archived).map(p=>({
-   id:p.id,title:p.title||'',type:p.type||'Post',category:p.category||'',status:p.status||'Idea',
+   id:p.id,title:p.title||'',type:p.type||'Post',category:p.type==='Reel'?(p.category||'Saguir Style'):'',status:p.status||'Idea',
    caption:p.caption||'',hashtags:p.hashtags||'',publishDate:p.publishDate||'',publishTime:p.publishTime||'',
    image:p.image||'',images:p.images|| (p.image?[p.image]:[])
   }));
@@ -587,20 +587,34 @@ function closeMediaPicker(){const el=document.getElementById('media-picker-back'
 
 function formatIcon(type){return type==='Reel'?'▶':type==='Carrusel'?'▧':'▣'}
 function coverOf(p){return p.image||(p.images&&p.images[0])||''}
-function dateParts(p){
- if(!p.publishDate)return {date:'—',day:'—'};
- const d=new Date(p.publishDate+'T12:00:00');
- const days=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'];
- return {date:p.publishDate.split('-').reverse().join('/'),day:days[d.getDay()]};
+function publicationDateInfo(value,language=currentLanguage){
+ if(!value)return {label:'',exact:''};
+ const match=String(value).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(!match)return {label:value,exact:value};
+ const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]);
+ const target=new Date(year,month-1,day,12),now=new Date();
+ const delta=Math.round((Date.UTC(year,month-1,day)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+ const locale=language==='es'?'es-ES':'ca-ES';
+ const exact=target.toLocaleDateString(locale,{day:'2-digit',month:'2-digit',year:'numeric'});
+ let label=exact;
+ if(delta===0)label=language==='es'?'Hoy':'Avui';
+ else if(delta===1)label=language==='es'?'Mañana':'Demà';
+ else if(delta>1&&(((now.getDay()+6)%7)+delta)<7){
+  const weekday=target.toLocaleDateString(locale,{weekday:'long'});
+  label=language==='es'?'El '+weekday:weekday.charAt(0).toUpperCase()+weekday.slice(1);
+ }else if(delta>1){
+  label=target.toLocaleDateString(locale,{weekday:'short',day:'numeric',month:'short'});
+ }
+ return {label,exact};
 }
+function dateParts(p){return publicationDateInfo(p.publishDate);}
 function renderPosts(){
  const el=document.getElementById('posts');
  const rows=activePosts().map(p=>{
   const d=dateParts(p),cover=coverOf(p);
   return `<div class="postrow ${p.archived?'archived':''}" draggable="true" data-id="${p.id}" onclick="openPost('${p.id}')">
-   <span class="muted">${d.date}</span><span class="muted">${d.day}</span><span class="muted">${esc(p.publishTime||'—')}</span>
+   <span class="date-cell"><strong>${esc(d.label||'—')}</strong>${d.exact?`<small>${esc(d.exact)}</small>`:''}</span><span class="post-time">${esc(p.publishTime||'—')}</span>
    <span class="meta">${esc(p.type||'Post').toUpperCase()}</span>
-   <span><span class="post-title">${esc(p.title||'Sense títol')}</span><br><span class="meta">${esc(p.category||'Saguir Style')}</span></span>
+   <span><span class="post-title">${esc(p.title||'Sense títol')}</span>${p.type==='Reel'&&p.category?`<br><span class="meta">${esc(p.category)}</span>`:''}</span>
    ${cover?`<img class="thumb" src="${cover}">`:`<span class="no-thumb">—</span>`}
    <span class="post-caption">${esc(p.caption||p.notes||'Sense text')}</span>
    <span><span class="status-pill">${esc(p.status||'Idea')}${p.archived?' · Arxivada':''}</span>${clientFeedbackBadge(p.id)}</span>
@@ -642,9 +656,11 @@ function previewFile(input,id){let file=input.files[0];if(!file)return;let r=new
 function deleteNote(id){if(confirm('Eliminar aquesta nota?')){state.notes=state.notes.filter(x=>x.id!==id);save();toast('Nota eliminada')}}
 function convertNote(id){
  let n=state.notes.find(x=>x.id===id);if(!n)return;
- let p={id:uid(),projectId:n.projectId||state.activeProjectId,title:n.title,type:'Reel',category:n.tag||'Saguir Style',status:'Idea',caption:'',notes:n.text,hashtags:'',image:n.image||'',images:n.image?[n.image]:[],archived:false};
+ let p={id:uid(),projectId:n.projectId||state.activeProjectId,title:n.title,type:'Reel',category:'Saguir Style',status:'Idea',caption:'',notes:n.text,hashtags:'',image:n.image||'',images:n.image?[n.image]:[],archived:false};
  state.posts.unshift(p);save();showView('posts');openPost(p.id);toast('Idea convertida en publicació');
 }
+const REEL_SERIES=['Saguir Style','The Saguir Story','Mercedes Unfiltered','Saguir Style Lab'];
+function toggleReelSeries(type){const field=document.getElementById('reel-series-field');if(field)field.style.display=type==='Reel'?'':'none'}
 function openPost(id){
  let p=state.posts.find(x=>x.id===id)||{title:'',type:'Reel',category:'',status:'Idea',caption:'',notes:'',hashtags:'',image:'',images:[],publishDate:'',publishTime:'',archived:false,projectId:state.activeProjectId};
  const feedback=clientFeedback.find(f=>f.postId===p.id);
@@ -654,8 +670,8 @@ function openPost(id){
  openModal(id?'Editar publicació':'Nova idea / publicació',`<form onsubmit="return false">
  <div class="formgrid">
  <div class="field"><label>Títol</label><input name="title" value="${esc(p.title)}" placeholder="Ex. 3 looks per aquestes festes" required></div>
- <div class="field"><label>Format</label><select name="type">${['Reel','Post','Carrusel'].map(x=>`<option ${p.type===x?'selected':''}>${x}</option>`).join('')}</select></div>
- <div class="field"><label>Categoria temàtica</label><input name="category" value="${esc(p.category||'')}" placeholder="Ex. Campanya, Novetats, Editorial"></div>
+ <div class="field"><label>Format</label><select name="type" onchange="toggleReelSeries(this.value)">${['Reel','Post','Carrusel'].map(x=>`<option ${p.type===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="field" id="reel-series-field" style="${p.type==='Reel'?'':'display:none'}"><label>Sèrie editorial</label><select name="category">${REEL_SERIES.map(x=>`<option value="${esc(x)}" ${p.category===x?'selected':''}>${esc(x)}</option>`).join('')}</select><div class="hint">Aquesta classificació només s’aplica als Reels.</div></div>
  <div class="field"><label>Data de publicació</label><input type="date" name="publishDate" value="${esc(p.publishDate||'')}"></div><div class="field"><label>Hora de publicació</label><input type="time" name="publishTime" value="${esc(p.publishTime||'')}"></div>
  <div class="field"><label>Estat</label><select name="status">${['Idea','En preparació','En revisió','Aprovat','Publicat'].map(x=>`<option ${p.status===x?'selected':''}>${x}</option>`).join('')}</select></div>
  <div class="field full"><label>${p.type==='Carrusel'?'Imatges del carrusel':'Imatge principal'} · Galeria o ordinador</label><div class="post-media-actions"><button type="button" class="btn light small" onclick="openMediaPicker()">Seleccionar des de la galeria</button><label class="btn light small" for="post-local-images">Pujar des de l’ordinador</label><input id="post-local-images" type="file" name="images" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="previewGallery(this)"></div><div class="hint">La primera imatge és la portada. Pots barrejar imatges de la galeria i del teu ordinador, i reordenar-les amb les fletxes.</div></div>
@@ -692,7 +708,7 @@ async function savePostClick(button){
    projectId:old?.projectId||state.activeProjectId,
    title,
    type:field('type')?.value||'Reel',
-   category:field('category')?.value||'Saguir Style',
+   category:(field('type')?.value||'Reel')==='Reel'?(field('category')?.value||'Saguir Style'):'',
    status:field('status')?.value||'Idea',
    caption:field('caption')?.value||'',
    notes:field('notes')?.value||'',
