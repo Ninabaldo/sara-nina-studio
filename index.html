@@ -225,7 +225,7 @@
 <div class="media-toolbar"><div><strong id="media-count">0 imatges</strong><span class="sub" id="media-brand-label"></span></div><input id="media-search" type="search" placeholder="Cercar per nom…" oninput="renderMediaGrid()"></div>
 <div class="media-upload-note"><span class="media-upload-icon">＋</span><div><strong>Arrossega imatges aquí o selecciona-les des del teu ordinador</strong><p>JPG, PNG, WEBP, GIF o AVIF · Màxim 25 MB per imatge. Els fitxers es comparteixen amb l’altra editora.</p></div><label class="btn light small" for="media-upload-input">Seleccionar fitxers</label></div>
 <div id="media-upload-status" class="media-upload-status" aria-live="polite"></div><div id="media-gallery" class="media-gallery"></div></section>
-<section id="view-share"<section id="view-share" class="hidden"><div class="heading"><div><div class="eyebrow">03 / Client approval</div><h1>Compartir proposta</h1><div class="sub">Crea un enllaç privat de revisió per a la clienta.</div></div></div><div class="sharebox"><h2>Proposta visual amb validació</h2><p class="sub">La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.</p><div class="field" style="margin-top:18px"><label>Nom de la proposta</label><input id="sharetitle" value="Proposta de contingut · Sara &amp; Nina Studio"></div><div class="field" style="margin-top:14px"><label>Missatge de presentació</label><textarea id="shareintro">Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="publishClientProposal()">↗ Crear / actualitzar enllaç</button></div><div id="sharelinkbox" class="share-linkbox hidden" style="margin-top:18px"><label for="shareurl">ENLLAÇ PER ENVIAR A LA CLIENTA</label><div class="share-linkrow"><input id="shareurl" readonly><button class="btn light" onclick="copyShareLink()">Copiar</button><button class="btn light" onclick="openShareLink()">Obrir</button></div><p class="hint">El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s'esborren en actualitzar la proposta.</p></div><div class="sharesteps"><div class="step"><b>01 · Preparar</b><span>Reviseu les publicacions i l’ordre del feed.</span></div><div class="step"><b>02 · Compartir</b><span>Genereu l’enllaç privat de revisió.</span></div><div class="step"><b>03 · Validar</b><span>La clienta respon a cada publicació.</span></div></div></div></section>
+<section id="view-share"<section id="view-share" class="hidden"><div class="heading"><div><div class="eyebrow">03 / Client approval</div><h1>Compartir proposta</h1><div class="sub">Crea un enllaç privat de revisió per a la clienta.</div></div></div><div class="sharebox"><h2>Proposta visual amb validació</h2><p class="sub">La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.</p><div class="field" style="margin-top:18px"><label>Nom de la proposta</label><input id="sharetitle" value="Proposta de contingut · Sara &amp; Nina Studio"></div><div class="field" style="margin-top:14px"><label>Missatge de presentació</label><textarea id="shareintro">Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="publishClientProposal()">↗ Crear / actualitzar enllaç</button></div><div id="sharelinkbox" class="share-linkbox hidden" style="margin-top:18px"><label for="shareurl">ENLLAÇ PER ENVIAR A LA CLIENTA</label><div class="share-linkrow"><input id="shareurl" readonly><button class="btn light" onclick="copyShareLink()">Copiar</button><button class="btn light" onclick="openShareLink()">Obrir</button></div><p class="hint">El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s'esborren en actualitzar la proposta.</p></div><div class="sharesteps"><div class="step"><b>01 · Preparar</b><span>Reviseu les publicacions i l’ordre del feed.</span></div><div class="step"><b>02 · Compartir</b><span>Genereu l’enllaç privat de revisió.</span></div><div class="step"><b>03 · Validar</b><span>La clienta respon a cada publicació.</span></div></div></div></section>
 </main></div></div>
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modaltitle">Nova nota</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalbody"></div></div></div><div class="media-picker-back" id="media-picker-back" onclick="if(event.target===this)closeMediaPicker()"><div class="media-picker-modal"><div class="modalhead"><div><h2>Seleccionar des de la galeria</h2><p class="sub" id="media-picker-subtitle">Tria una o diverses imatges de la biblioteca.</p></div><button class="close" onclick="closeMediaPicker()">×</button></div><div id="media-picker-grid" class="media-picker-grid"></div><div class="modalactions"><button class="btn light" type="button" onclick="closeMediaPicker()">Cancel·lar</button><button class="btn" type="button" onclick="applyMediaSelection()">Afegir selecció</button></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -757,7 +757,7 @@ function renderShareLink(){
  const token=state.clientShareTokens?.[state.activeProjectId],meta=state.clientShareMeta?.[state.activeProjectId]||{};
  const title=document.getElementById('sharetitle'),intro=document.getElementById('shareintro');
  if(title&&document.activeElement!==title)title.value=meta.title||('Proposta de contingut · '+activeProject().name);
- if(intro&&document.activeElement!==intro)intro.value=meta.intro||"Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.";
+ if(intro&&document.activeElement!==intro)intro.value=meta.intro||"Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.";
  const box=document.getElementById('sharelinkbox'),url=document.getElementById('shareurl');
  if(box&&url&&token){url.value=clientLink(token);box.classList.remove('hidden')}else if(box)box.classList.add('hidden');
 }
@@ -796,29 +796,21 @@ async function initClientView(token){
  }catch(err){console.error(err);shell.innerHTML='<div class="public-notfound"><h1>'+clientText('No s’ha pogut obrir la proposta','No se ha podido abrir la propuesta')+'</h1><p>'+clientText('Torneu-ho a provar més tard o contacteu amb Sara &amp; Nina Studio.','Volved a intentarlo más tarde o contactad con Sara &amp; Nina Studio.')+'</p></div>'}
 }
 function switchClientTab(tab){
- const sections={feed:'public-feed',list:'public-list',gallery:'public-gallery-view'};
+ const sections={feed:'public-feed',gallery:'public-gallery-view'};
  for(const [key,id] of Object.entries(sections))document.getElementById(id)?.classList.toggle('hidden',tab!==key);
  document.querySelectorAll('.public-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.clientTab===tab));
 }
 function clientText(ca,es){return currentLanguage==='es'?es:ca}
 function clientProposalIntro(raw){
- const value=String(raw||'').trim().replace(/[’‘]/g,"'").replace(/\\s+/g,' ');
- const defaults=[
-  {
-   ca:"Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.",
-   es:"Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos los datos en la lista."
-  },
-  {
-   ca:"Hem preparat aquesta selecció de continguts perquè la pugueu revisar.",
-   es:"Hemos preparado esta selección de contenidos para que podáis revisarla."
-  },
-  {
-   ca:"Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.",
-   es:"Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos los datos en la lista."
-  }
+ const value=String(raw||'').trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+ const oldDefaults=[
+  "Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.",
+  "Hem preparat aquesta selecció de continguts perquè la pugueu revisar."
  ];
- const match=defaults.find(item=>item.ca.replace(/[’‘]/g,"'").replace(/\\s+/g,' ')===value);
- return match?clientText(match.ca,match.es):(raw||clientText("Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.","Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos los datos en la lista."));
+ const newCa="Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.";
+ const newEs="Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis abrir cada publicación haciendo clic en la imagen para consultar los detalles y dejar comentarios.";
+ if(oldDefaults.some(item=>item.replace(/[’‘]/g,"'").replace(/\s+/g,' ')===value))return clientText(newCa,newEs);
+ return raw||clientText(newCa,newEs);
 }
 function clientStatusLabel(status){
  const labels={
@@ -875,17 +867,23 @@ function publicFeedTileMarkup(post){
  const images=(post.images&&post.images.length?post.images:[post.image]).filter(Boolean);
  const cover=images[0]||'';
  const format=post.type==='Reel'?'▶':post.type==='Carrusel'?'▧':'▣';
+ const schedule=post.publishDate?publicationDateInfo(post.publishDate):null;
+ const dateBadge=schedule?'<span class="public-grid-date"><strong>'+esc(schedule.label)+'</strong>'+(post.publishTime?'<small>'+esc(post.publishTime)+'</small>':'')+'</span>':'';
  return '<button type="button" class="public-grid-tile" data-client-post-id="'+esc(post.id)+'" aria-label="'+esc(post.title||clientText('Obrir publicació','Abrir publicación'))+'">'+
   (cover?'<img src="'+esc(cover)+'" alt="'+esc(post.title||'')+'" loading="lazy">':'<span class="public-grid-placeholder">'+clientText('Sense imatge','Sin imagen')+'</span>')+
   '<span class="public-grid-format">'+format+'</span>'+
-  (images.length>1?'<span class="public-grid-stack">▧ '+images.length+'</span>':'')+
+  (images.length>1?'<span class="public-grid-stack">▧ '+images.length+'</span>':'')+dateBadge+
   '<span class="public-grid-overlay"><strong>'+esc(post.title||clientText('Sense títol','Sin título'))+'</strong><small>'+esc(clientStatusLabel(post.status))+'</small></span></button>';
 }
 function clientPostDetailMarkup(post){
  const images=(post.images&&post.images.length?post.images:[post.image]).filter(Boolean);
  const media=images.length?images.map(src=>'<a class="public-detail-image" href="'+esc(src)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(post.title||'')+'"></a>').join(''):'<div class="public-feed-no-image">'+clientText('Publicació sense imatge','Publicación sin imagen')+'</div>';
- const date=(post.publishDate?esc(post.publishDate):clientText('Data pendent','Fecha pendiente'))+(post.publishTime?' · '+esc(post.publishTime):'');
- return '<div class="public-detail-layout"><div class="public-detail-media">'+media+'</div><div class="public-detail-copy"><div class="public-detail-topline"><span class="public-meta">'+esc(post.type||'Post')+' · '+esc(post.category||clientText('Altres','Otros'))+'</span><span class="public-feed-format">'+esc(clientStatusLabel(post.status))+'</span></div><div class="public-meta">'+date+'</div><h2 class="public-detail-content-title">'+esc(post.title||clientText('Sense títol','Sin título'))+'</h2>'+(post.caption?'<p class="public-detail-caption">'+esc(post.caption)+'</p>':'')+(post.hashtags?'<p class="public-detail-hashtags">'+esc(post.hashtags)+'</p>':'')+clientFeedbackMarkup(post)+'</div></div>';
+ const dateInfo=publicationDateInfo(post.publishDate);
+ const schedule=post.publishDate
+  ?'<div class="public-detail-schedule"><strong>'+esc(dateInfo.label)+'</strong>'+(post.publishTime?'<span class="public-detail-time">'+esc(post.publishTime)+'</span>':'')+'<small>'+esc(dateInfo.exact)+'</small></div>'
+  :'<div class="public-detail-schedule"><strong>'+clientText('Data pendent','Fecha pendiente')+'</strong></div>';
+ const series=post.type==='Reel'&&post.category?' · '+esc(post.category):'';
+ return '<div class="public-detail-layout"><div class="public-detail-media">'+media+'</div><div class="public-detail-copy"><div class="public-detail-topline"><span class="public-meta">'+esc(post.type||'Post')+series+'</span><span class="public-feed-format">'+esc(clientStatusLabel(post.status))+'</span></div>'+schedule+'<h2 class="public-detail-content-title">'+esc(post.title||clientText('Sense títol','Sin título'))+'</h2>'+(post.caption?'<p class="public-detail-caption">'+esc(post.caption)+'</p>':'')+(post.hashtags?'<p class="public-detail-hashtags">'+esc(post.hashtags)+'</p>':'')+clientFeedbackMarkup(post)+'</div></div>';
 }
 function openClientPost(id){
  const post=(clientProposal?.posts||[]).find(p=>p.id===id);if(!post)return;
@@ -913,11 +911,6 @@ function renderPublicProposal(){
  const shell=document.getElementById('client-shell'),posts=clientProposal.posts||[];
  const updated=clientProposal.updatedAt?new Date(clientProposal.updatedAt).toLocaleDateString(currentLanguage==='es'?'es-ES':'ca-ES'):'';
  const cards=posts.map(publicFeedTileMarkup).join('');
- const rows=posts.map(p=>{
-  const imageList=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean);
-  const images=imageList.map((src,index)=>publicImageItemMarkup(src,p.title,index)).join('');
-  return '<article class="public-row"><div class="public-row-media">'+(images||'')+'</div><div class="public-row-content"><div class="public-meta">'+esc(p.type||'Post')+' · '+esc(p.category||clientText('Altres','Otros'))+' · '+esc(clientStatusLabel(p.status))+'</div><h2 class="public-card-title">'+esc(p.title||clientText('Sense títol','Sin título'))+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):clientText('Data pendent','Fecha pendiente'))+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+clientFeedbackMarkup(p)+'</div></article>';
- }).join('');
  const galleryPosts=posts.map(p=>{
   const imageList=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean);
   if(!imageList.length)return '';
@@ -929,7 +922,7 @@ function renderPublicProposal(){
  if(title==='Proposta de contingut')title=clientText('Proposta de contingut','Propuesta de contenido');
  else if(title.startsWith('Proposta de contingut · '))title=clientText('Proposta de contingut · ','Propuesta de contenido · ')+title.slice('Proposta de contingut · '.length);
  const intro=clientProposalIntro(clientProposal.intro);
- shell.innerHTML='<header class="public-header"><div class="public-brand-block"><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-brand-caption">'+clientText('CONTINGUT I ESTRATÈGIA','CONTENIDO Y ESTRATEGIA')+'</div></div><div class="public-header-actions"><div class="public-updated"><span class="public-updated-label">'+clientText('Darrera actualització','Última actualización')+'</span><strong>'+esc(updated||'—')+'</strong></div><label class="public-language-picker"><span>'+clientText('Idioma','Idioma')+'</span><select class="language-select" id="client-language-select" aria-label="'+clientText('Idioma','Idioma')+'"><option value="ca" '+(currentLanguage==='ca'?'selected':'')+'>CAT</option><option value="es" '+(currentLanguage==='es'?'selected':'')+'>ES</option></select></label></div></header><section class="public-hero"><div class="public-hero-kicker">'+clientText('PROPOSTA DE CONTINGUT','PROPUESTA DE CONTENIDO')+' · '+esc(clientProposal.projectName||'')+'</div><h1 class="public-title">'+esc(title)+'</h1><p class="public-intro">'+esc(intro)+'</p></section><nav class="public-tabs"><button class="active" data-client-tab="feed">'+clientText('Feed visual','Feed visual')+'</button><button data-client-tab="list">'+clientText('Llista de publicacions','Lista de publicaciones')+'</button><button data-client-tab="gallery">'+clientText('Galeria','Galería')+'</button></nav><section id="public-feed"><div class="public-feed-toolbar"><h2 class="public-feed-heading">'+clientText('Vista del perfil','Vista del perfil')+'</h2><span class="public-feed-count">'+posts.length+' '+clientText('publicacions','publicaciones')+'</span></div><div class="public-feed-grid">'+(cards||'<p class="public-notfound">'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</div></section><section id="public-list" class="public-list hidden">'+(rows||'<p>'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</section><section id="public-gallery-view" class="hidden">'+gallery+'</section><div id="client-post-modal" class="public-post-modal hidden"><div class="public-post-dialog"><button class="public-post-close" type="button" data-close-client-post aria-label="'+clientText('Tancar','Cerrar')+'">×</button><div id="client-post-detail"></div></div></div><footer class="public-footer">SARA &amp; NINA STUDIO · '+clientText('ESPAI DE REVISIÓ DE CONTINGUTS','ESPACIO DE REVISIÓN DE CONTENIDOS')+'</footer>';
+ shell.innerHTML='<header class="public-header"><div class="public-brand-block"><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-brand-caption">'+clientText('CONTINGUT I ESTRATÈGIA','CONTENIDO Y ESTRATEGIA')+'</div></div><div class="public-header-actions"><div class="public-updated"><span class="public-updated-label">'+clientText('Darrera actualització','Última actualización')+'</span><strong>'+esc(updated||'—')+'</strong></div><label class="public-language-picker"><span>'+clientText('Idioma','Idioma')+'</span><select class="language-select" id="client-language-select" aria-label="'+clientText('Idioma','Idioma')+'"><option value="ca" '+(currentLanguage==='ca'?'selected':'')+'>CAT</option><option value="es" '+(currentLanguage==='es'?'selected':'')+'>ES</option></select></label></div></header><section class="public-hero"><div class="public-hero-kicker">'+clientText('PROPOSTA DE CONTINGUT','PROPUESTA DE CONTENIDO')+' · '+esc(clientProposal.projectName||'')+'</div><h1 class="public-title">'+esc(title)+'</h1><p class="public-intro">'+esc(intro)+'</p></section><nav class="public-tabs"><button class="active" data-client-tab="feed">'+clientText('Feed visual','Feed visual')+'</button><button data-client-tab="gallery">'+clientText('Galeria','Galería')+'</button></nav><section id="public-feed"><div class="public-feed-toolbar"><h2 class="public-feed-heading">'+clientText('Vista del perfil','Vista del perfil')+'</h2><span class="public-feed-count">'+posts.length+' '+clientText('publicacions','publicaciones')+'</span></div><div class="public-feed-grid">'+(cards||'<p class="public-notfound">'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</div></section><section id="public-gallery-view" class="hidden">'+gallery+'</section><div id="client-post-modal" class="public-post-modal hidden"><div class="public-post-dialog"><button class="public-post-close" type="button" data-close-client-post aria-label="'+clientText('Tancar','Cerrar')+'">×</button><div id="client-post-detail"></div></div></div><footer class="public-footer">SARA &amp; NINA STUDIO · '+clientText('ESPAI DE REVISIÓ DE CONTINGUTS','ESPACIO DE REVISIÓN DE CONTENIDOS')+'</footer>';
  bindClientPortalEvents(shell);
 }
 async function submitClientFeedback(postId,decision,button){
