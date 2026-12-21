@@ -234,7 +234,7 @@ const SUPABASE_URL="https://juchtytiqkrgqqwzuyld.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_-cMQtKo25FGi5Pp-coe38A_vBWuwHAH";
 const EDITOR_EMAILS=["holaninabaldo@gmail.com","hello.sarasoldevila@gmail.com"];
 let supabaseClient=null,currentUser=null,remoteReady=false,remoteChannel=null,remoteFeedbackChannel=null;
-let clientFeedback=[],clientProposal=null,clientShareToken=null;
+let clientFeedback=[],clientProposal=null,clientShareToken=null,clientOpenPostId=null;
 const MEDIA_BUCKET="studio-media";
 let mediaItems=[],mediaPickerSelection=new Set(),mediaUploadPending=Promise.resolve();
 const KEY='lamerca_content_studio_v2';
@@ -869,6 +869,8 @@ function bindClientPortalEvents(shell){
  shell.querySelectorAll('[data-client-post-id]').forEach(tile=>tile.addEventListener('click',()=>openClientPost(tile.dataset.clientPostId)));
  shell.querySelectorAll('[data-client-tab]').forEach(button=>button.addEventListener('click',()=>switchClientTab(button.dataset.clientTab)));
  shell.querySelectorAll('[data-close-client-post]').forEach(button=>button.addEventListener('click',closeClientPost));
+ const languageSelect=shell.querySelector('#client-language-select');
+ if(languageSelect)languageSelect.addEventListener('change',()=>setLanguage(languageSelect.value));
  const modal=shell.querySelector('#client-post-modal');
  if(modal)modal.addEventListener('click',event=>{if(event.target===modal)closeClientPost()});
 }
