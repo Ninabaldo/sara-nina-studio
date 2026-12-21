@@ -715,10 +715,10 @@ function clientText(ca,es){return currentLanguage==='es'?es:ca}
 function clientStatusLabel(status){
  const labels={
   'Idea':['Idea','Idea'],
-  'En preparació':['En preparación','En preparación'],
-  'En revisió':['En revisión','En revisión'],
-  'Aprovat':['Aprobado','Aprobado'],
-  'Publicat':['Publicado','Publicado']
+  'En preparació':['En preparación','En preparació'],
+  'En revisió':['En revisión','En revisió'],
+  'Aprovat':['Aprobado','Aprovat'],
+  'Publicat':['Publicado','Publicat']
  };
  if(!status)return clientText('En revisió','En revisión');
  return labels[status]?.[currentLanguage==='es'?0:1]||status;
@@ -747,7 +747,7 @@ async function downloadPublicImage(button){
  const item=button.closest('.public-image-item'),src=item?.dataset.src,filename=item?.dataset.filename||'imatge.jpg';
  if(!src)return;
  const original=button.textContent;
- button.disabled=true;button.textContent='Descarregant…';
+ button.disabled=true;button.textContent=clientText('Descarregant…','Descargando…');
  try{
   const response=await fetch(src);
   if(!response.ok)throw new Error('HTTP '+response.status);
@@ -755,12 +755,12 @@ async function downloadPublicImage(button){
   const link=document.createElement('a');link.href=objectUrl;link.download=filename;
   document.body.appendChild(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
-  toast('Imatge descarregada');
+  toast(clientText('Imatge descarregada','Imagen descargada'));
  }catch(error){
   console.error('No s’ha pogut descarregar la imatge:',error);
   const link=document.createElement('a');link.href=src;link.target='_blank';link.rel='noopener';
   document.body.appendChild(link);link.click();link.remove();
-  toast('No s’ha pogut descarregar directament. S’ha obert la imatge perquè la puguis desar.');
+  toast(clientText('No s’ha pogut descarregar directament. S’ha obert la imatge perquè la puguis desar.','No se pudo descargar directamente. Se ha abierto la imagen para que puedas guardarla.'));
  }finally{button.disabled=false;button.textContent=original}
 }
 function renderPublicProposal(){
@@ -787,10 +787,13 @@ function renderPublicProposal(){
  }).join('');
  const gallery=galleryPosts||'<p class="public-notfound">'+clientText('Encara no hi ha imatges a la galeria.','Todavía no hay imágenes en la galería.')+'</p>';
  const fallbackTitle=clientText('Proposta de contingut','Propuesta de contenido');
- const title=clientProposal.title||fallbackTitle;
- const defaultIntroCa="Hem preparat aquesta selecció d'idees i continguts perquè la pugueu revisar.";
- const defaultIntroEs="Hemos preparado esta selección de ideas y contenidos para que podáis revisarla.";
- const intro=clientProposal.intro||clientText(defaultIntroCa,defaultIntroEs);
+ let title=clientProposal.title||fallbackTitle;
+ if(title==='Proposta de contingut')title=clientText('Proposta de contingut','Propuesta de contenido');
+ else if(title.startsWith('Proposta de contingut · '))title=clientText('Proposta de contingut · ','Propuesta de contenido · ')+title.slice('Proposta de contingut · '.length);
+ const defaultIntroCa="Hem preparat aquesta selecció d’idees i continguts per al perfil d’Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.";
+ const defaultIntroEs="Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos los datos en la lista.";
+ let intro=clientProposal.intro||clientText(defaultIntroCa,defaultIntroEs);
+ if(intro===defaultIntroCa)intro=clientText(defaultIntroCa,defaultIntroEs);
  shell.innerHTML='<header class="public-header"><div><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-kicker">'+clientText('Proposta de contingut · ','Propuesta de contenido · ')+esc(clientProposal.projectName||'')+'</div></div><div class="public-header-right"><select class="language-select" id="client-language-select" aria-label="'+clientText('Idioma','Idioma')+'" onchange="setLanguage(this.value)"><option value="ca" '+(currentLanguage==='ca'?'selected':'')+'>CAT</option><option value="es" '+(currentLanguage==='es'?'selected':'')+'>ES</option></select><div class="public-updated">'+(updated?clientText('Actualitzada el ','Actualizada el ')+esc(updated):'')+'</div></div></header><h1 class="public-title">'+esc(title)+'</h1><p class="public-intro">'+esc(intro)+'</p><div class="public-tabs"><button class="active" data-tab="feed" onclick="switchClientTab(\'feed\')">'+clientText('Feed visual','Feed visual')+'</button><button data-tab="list" onclick="switchClientTab(\'list\')">'+clientText('Llista de publicacions','Lista de publicaciones')+'</button><button data-tab="gallery" onclick="switchClientTab(\'gallery\')">'+clientText('Galeria','Galería')+'</button></div><section id="public-feed" class="public-feed-grid">'+(cards||'<p>'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</section><section id="public-list" class="public-list hidden">'+(rows||'<p>'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</section><section id="public-gallery-view" class="hidden">'+gallery+'</section><footer class="public-footer">SARA &amp; NINA STUDIO · '+clientText('ESPAI DE REVISIÓ DE CONTINGUTS','ESPACIO DE REVISIÓN DE CONTENIDOS')+'</footer>';
 }
 async function submitClientFeedback(postId,decision,button){
