@@ -208,6 +208,22 @@
  .public-post-dialog{max-height:96vh}
  .public-detail-content-title{font-size:25px}
 }
+
+/* Editorial series and publication date refinements */
+.postlist-head,.postrow{grid-template-columns:130px 68px 76px minmax(170px,1.2fr) 76px minmax(200px,1.5fr) 110px 65px;min-width:930px}
+.postrow .date-cell{display:flex;flex-direction:column;gap:2px;min-width:0}
+.postrow .date-cell strong{font-size:11px;line-height:1.2;font-weight:650;color:#4d4a42;white-space:nowrap}
+.postrow .date-cell small{font-size:9px;line-height:1.2;color:#aaa9a1}
+.postrow .post-time{font-size:10px;color:#a09e96;white-space:nowrap}
+@media(max-width:700px){.postlist-head,.postrow{grid-template-columns:112px 60px 70px minmax(145px,1fr) 64px minmax(165px,1.4fr) 88px 58px;min-width:850px;gap:8px;padding-left:10px;padding-right:10px}}
+.public-grid-date{position:absolute;left:8px;bottom:8px;z-index:1;display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 16px);padding:5px 7px;border-radius:5px;background:#282722d9;color:#fff;pointer-events:none}
+.public-grid-date strong{font-size:10px;line-height:1.15;font-weight:600;white-space:nowrap}
+.public-grid-date small{font-size:8px;line-height:1;color:#e7e4dc;letter-spacing:.04em}
+.public-detail-schedule{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:6px 0 16px}
+.public-detail-schedule strong{font-size:14px;font-weight:600;color:#45433d}
+.public-detail-time{font-size:10px;color:#9b978c;letter-spacing:.03em}
+.public-detail-schedule small{font-size:9px;color:#aaa69b}
+
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
@@ -589,7 +605,7 @@ function formatIcon(type){return type==='Reel'?'▶':type==='Carrusel'?'▧':'�
 function coverOf(p){return p.image||(p.images&&p.images[0])||''}
 function publicationDateInfo(value,language=currentLanguage){
  if(!value)return {label:'',exact:''};
- const match=String(value).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(!match)return {label:value,exact:value};
+ const match=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!match)return {label:value,exact:value};
  const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]);
  const target=new Date(year,month-1,day,12),now=new Date();
  const delta=Math.round((Date.UTC(year,month-1,day)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
@@ -803,13 +819,14 @@ function switchClientTab(tab){
 function clientText(ca,es){return currentLanguage==='es'?es:ca}
 function clientProposalIntro(raw){
  const value=String(raw||'').trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
- const oldDefaults=[
-  "Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.",
-  "Hem preparat aquesta selecció de continguts perquè la pugueu revisar."
+ const legacyDefaults=[
+  "Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.",
+  "Hem preparat aquesta selecció de continguts perquè la pugueu revisar.",
+  "Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista."
  ];
  const newCa="Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.";
  const newEs="Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis abrir cada publicación haciendo clic en la imagen para consultar los detalles y dejar comentarios.";
- if(oldDefaults.some(item=>item.replace(/[’‘]/g,"'").replace(/\s+/g,' ')===value))return clientText(newCa,newEs);
+ if(legacyDefaults.some(item=>item.replace(/[’‘]/g,"'").replace(/\s+/g,' ')===value))return clientText(newCa,newEs);
  return raw||clientText(newCa,newEs);
 }
 function clientStatusLabel(status){
