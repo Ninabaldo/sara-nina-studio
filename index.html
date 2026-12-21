@@ -399,7 +399,7 @@ async function uploadEmbeddedImages(value,cache=new Map(),projectId=state.active
  }
  return value;
 }
-async async function persistState(){
+async function persistState(){
  // IndexedDB is a local cache, not a prerequisite for cloud synchronization.
  try{await saveLocalState()}catch(cacheError){console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError)}
  if(!remoteReady||!supabaseClient||!currentUser)return;
