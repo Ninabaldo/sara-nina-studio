@@ -181,7 +181,7 @@ Object.assign(CA_ES,{
  'Obrir':'Abrir','Descarregar':'Descargar','Descarregant…':'Descargando…',
  'Imatge descarregada':'Imagen descargada',
  'No s’ha pogut descarregar directament. S’ha obert la imatge perquè la puguis desar.':'No se pudo descargar directamente. Se ha abierto la imagen para que puedas guardarla.',
- 'Galeria':'Galería','Imatges de les publicacions':'Imágenes de las publicaciones','Seleccionar des de la galeria':'Seleccionar desde la galería','Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.':'Biblioteca compartida de imágenes. Súbelas una vez y reutilízalas en cualquier publicación.','＋ Pujar imatges':'＋ Subir imágenes','Cercar per nom…':'Buscar por nombre…','Arrossega imatges aquí o selecciona-les des del teu ordinador':'Arrastra imágenes aquí o selecciónalas desde tu ordenador','Seleccionar fitxers':'Seleccionar archivos','Afegir selecció':'Añadir selección','Tria una o diverses imatges de la biblioteca.':'Elige una o varias imágenes de la biblioteca.','Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.':'Sube las primeras desde el ordenador o añádelas desde una publicación.','No hi ha cap imatge amb aquest nom.':'No hay imágenes con ese nombre.','Carregant imatges…':'Cargando imágenes…','Pujant ':'Subiendo ',' de ':' de ','imatge(s) pujades correctament.':'imagen(es) subidas correctamente.','imatge(s) afegida(es) a la publicació.':'imagen(es) añadida(s) a la publicación.','Imatge eliminada de la galeria.':'Imagen eliminada de la galería.','No s’ha pogut carregar la galeria.':'No se ha podido cargar la galería.','No s’ha pogut pujar el fitxer.':'No se pudo subir el archivo.','La galeria està buida. Tanca aquesta finestra i puja imatges a la galeria.':'La galería está vacía. Cierra esta ventana y sube imágenes a la galería.'
+ 'Galeria':'Galería','Imatges de les publicacions':'Imágenes de las publicaciones','Seleccionar des de la galeria':'Seleccionar desde la galería','Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.':'Biblioteca compartida de imágenes. Súbelas una vez y reutilízalas en cualquier publicación.','＋ Pujar imatges':'＋ Subir imágenes','Cercar per nom…':'Buscar por nombre…','Arrossega imatges aquí o selecciona-les des del teu ordinador':'Arrastra imágenes aquí o selecciónalas desde tu ordenador','Seleccionar fitxers':'Seleccionar archivos','Afegir selecció':'Añadir selección','Tria una o diverses imatges de la biblioteca.':'Elige una o varias imágenes de la biblioteca.','Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.':'Sube las primeras desde el ordenador o añádelas desde una publicación.','No hi ha cap imatge amb aquest nom.':'No hay imágenes con ese nombre.','Carregant imatges…':'Cargando imágenes…','Pujant ':'Subiendo ',' de ':' de ','imatge(s) pujades correctament.':'imagen(es) subidas correctamente.','imatge(s) afegida(es) a la publicació.':'imagen(es) añadida(s) a la publicación.','Imatge eliminada de la galeria.':'Imagen eliminada de la galería.','No s’ha pogut carregar la galeria.':'No se ha podido cargar la galería.','No s’ha pogut pujar el fitxer.':'No se pudo subir el archivo.','La galeria està buida. Tanca aquesta finestra i puja imatges a la galeria.':'La galería está vacía. Cierra esta ventana y sube imágenes a la galería.',
  'Encara no hi ha imatges a la galeria.':'Todavía no hay imágenes en la galería.'
 });
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
@@ -297,7 +297,7 @@ async function syncPublishedClientProposals(){
    caption:p.caption||'',hashtags:p.hashtags||'',publishDate:p.publishDate||'',publishTime:p.publishTime||'',
    image:p.image||'',images:p.images|| (p.image?[p.image]:[])
   }));
-  posts=await uploadEmbeddedImages(posts);
+  posts=await uploadEmbeddedImages(posts,new Map(),projectId);
   const proposal={shareToken:token,title:meta.title||('Proposta de contingut · '+(project?.name||'')),
    intro:meta.intro||'Hem preparat aquesta selecció de continguts perquè la pugueu revisar.',
    projectName:project?.name||'',updatedAt:new Date().toISOString(),posts,feedback:existing?.data?.feedback||[]};
@@ -311,7 +311,7 @@ function randomShareToken(){
 }
 
 function renderProjectControls(){const select=document.getElementById('project-select');if(!select)return;select.innerHTML=state.projects.map(p=>`<option value="${esc(p.id)}" ${p.id===state.activeProjectId?'selected':''}>${esc(p.name)}</option>`).join('')}
-async function switchProject(id){if(!state.projects.some(p=>p.id===id)||id===state.activeProjectId)return;state.activeProjectId=id;renderProjectControls();render();await persistState();await loadClientFeedback();if(!document.getElementById('view-share').classList.contains('hidden'))renderShareLink();toast('Marca canviada: '+activeProject().name)}
+async function switchProject(id){if(!state.projects.some(p=>p.id===id)||id===state.activeProjectId)return;state.activeProjectId=id;renderProjectControls();render();await persistState();await loadClientFeedback();if(!document.getElementById('view-share').classList.contains('hidden'))renderShareLink();if(!document.getElementById('view-media').classList.contains('hidden'))await loadMediaLibrary();toast('Marca canviada: '+activeProject().name)}
 async function createProject(){const name=(prompt('Nom de la nova marca o compte:')||'').trim();if(!name)return;if(state.projects.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Ja existeix una marca amb aquest nom.');return}const project={id:uid(),name};state.projects.push(project);state.activeProjectId=project.id;await persistState();renderProjectControls();render();showView('posts');toast('Marca creada: '+name)}
 const DB_NAME='sara_nina_studio_db', DB_STORE='workspace', DB_KEY='main';
 function openStudioDB(){
@@ -332,23 +332,10 @@ async function saveLocalState(){
  db.close();
  try{localStorage.removeItem(KEY);localStorage.removeItem('lamerca_content_studio_v1')}catch(e){}
 }
-async function uploadEmbeddedImages(value,cache=new Map()){
- if(typeof value==='string'){
-  if(!value.startsWith('data:image/'))return value;
-  if(cache.has(value))return cache.get(value);
-  const blob=await (await fetch(value)).blob();
-  const ext=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg').replace(/[^a-z0-9]/gi,'');
-  const path=`${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-  const {error}=await supabaseClient.storage.from('studio-media').upload(path,blob,{contentType:blob.type,upsert:false});
-  if(error)throw error;
-  const {data}=supabaseClient.storage.from('studio-media').getPublicUrl(path);
-  cache.set(value,data.publicUrl);return data.publicUrl;
- }
- if(Array.isArray(value))return Promise.all(value.map(v=>uploadEmbeddedImages(v,cache)));
- if(value&&typeof value==='object'){
-  const out={};for(const [k,v] of Object.entries(value))out[k]=await uploadEmbeddedImages(v,cache);return out;
- }
- return value;
+async function uploadEmbeddedImages(value,cache=new Map(),projectId=state.activeProjectId){
+ if(typeof value==='string'){if(!value.startsWith('data:image/'))return value;if(cache.has(value))return cache.get(value);const blob=await (await fetch(value)).blob();const ext=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg').replace(/[^a-z0-9]/gi,'');const fileName='imatge-importada-'+Date.now()+'.'+ext;const path=projectId+'/'+Date.now()+'-'+uid()+'-'+fileName;const {error}=await supabaseClient.storage.from(MEDIA_BUCKET).upload(path,blob,{contentType:blob.type,cacheControl:'3600',upsert:false});if(error)throw error;try{await registerMediaObject(path,fileName,blob.type,blob.size,projectId)}catch(err){await supabaseClient.storage.from(MEDIA_BUCKET).remove([path]);throw err}const {data}=supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(path);cache.set(value,data.publicUrl);return data.publicUrl}
+ if(Array.isArray(value))return Promise.all(value.map(v=>uploadEmbeddedImages(v,cache,projectId)));
+ if(value&&typeof value==='object'){const pid=typeof value.projectId==='string'?value.projectId:projectId;const out={};for(const [k,v] of Object.entries(value))out[k]=await uploadEmbeddedImages(v,cache,pid);return out}return value;
 }
 async function persistState(){
  await saveLocalState();
@@ -459,11 +446,50 @@ function save(){
 function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
-function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')renderShareLink()}
+function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')renderShareLink();if(v==='media')loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la galeria.')})}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 function render(){renderProjectControls();renderPosts();renderFeed()}
 function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' notes';let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
 el.querySelectorAll('.note').forEach(card=>{card.addEventListener('dragstart',()=>dragId=card.dataset.id);card.addEventListener('dragover',e=>e.preventDefault());card.addEventListener('drop',e=>{e.preventDefault();let target=card.dataset.id;let a=state.notes.findIndex(x=>x.id===dragId),b=state.notes.findIndex(x=>x.id===target);if(a>-1&&b>-1){let [it]=state.notes.splice(a,1);state.notes.splice(b,0,it);save()}})})}
+function mediaPublicUrl(path){return supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl}
+function safeMediaFileName(name){return (String(name||'imatge').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/-+/g,'-').slice(-100)||'imatge')}
+function prettyFileSize(bytes){const n=Number(bytes)||0;if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(0)+' KB';return (n/(1024*1024)).toFixed(1)+' MB'}
+function prettyMediaDate(value){if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString('ca-ES')}
+async function registerMediaObject(path,fileName,mimeType,fileSize,projectId=state.activeProjectId){
+ const {data,error}=await supabaseClient.from('studio_media_library').insert({project_id:projectId,storage_path:path,file_name:fileName,mime_type:mimeType||'image/jpeg',file_size:fileSize||0,uploaded_by:currentUser?.id||''}).select().single();
+ if(error)throw error;return {...data,url:mediaPublicUrl(path)};
+}
+async function loadMediaLibrary(){
+ if(!supabaseClient||!currentUser||!remoteReady)return;
+ const el=document.getElementById('media-gallery');if(el)el.innerHTML='<div class="media-empty">Carregant imatges…</div>';
+ const {data,error}=await supabaseClient.from('studio_media_library').select('*').eq('project_id',state.activeProjectId).order('created_at',{ascending:false});
+ if(error)throw error;mediaItems=(data||[]).map(item=>({...item,url:mediaPublicUrl(item.storage_path)}));
+ const brand=document.getElementById('media-brand-label');if(brand)brand.textContent=' · '+activeProject().name;renderMediaGrid();
+}
+function mediaIsUsed(item){const match=src=>String(src||'').includes(item.storage_path);return state.posts.some(p=>match(p.image)||(p.images||[]).some(match))||state.notes.some(n=>match(n.image))}
+function renderMediaGrid(){
+ const el=document.getElementById('media-gallery');if(!el)return;const search=(document.getElementById('media-search')?.value||'').trim().toLowerCase();
+ const filtered=mediaItems.filter(item=>!search||String(item.file_name||'').toLowerCase().includes(search));const count=document.getElementById('media-count');if(count)count.textContent=mediaItems.length+' '+(mediaItems.length===1?'imatge':'imatges');
+ if(!filtered.length){el.innerHTML='<div class="media-empty">'+(search?'No hi ha cap imatge amb aquest nom.':'Encara no hi ha imatges a la galeria. Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.')+'</div>';return}
+ el.innerHTML=filtered.map(item=>{const used=mediaIsUsed(item);return '<article class="media-card"><img class="media-card-image" src="'+esc(item.url)+'" alt="'+esc(item.file_name)+'" loading="lazy"><div class="media-card-info"><div class="media-card-name" title="'+esc(item.file_name)+'">'+esc(item.file_name)+'</div><div class="media-card-meta">'+prettyFileSize(item.file_size)+' · '+prettyMediaDate(item.created_at)+'</div><div class="media-card-actions"><button type="button" data-download="'+esc(item.id)+'">Descarregar</button><button type="button" class="danger" data-delete="'+esc(item.id)+'" '+(used?'disabled':'')+'>Eliminar</button></div></div></article>'}).join('');
+ el.querySelectorAll('[data-download]').forEach(button=>button.addEventListener('click',()=>downloadMedia(button.dataset.download)));el.querySelectorAll('[data-delete]').forEach(button=>button.addEventListener('click',()=>deleteMedia(button.dataset.delete)));
+}
+async function uploadMediaFiles(files,{silent=false}={}){
+ if(!supabaseClient||!currentUser||!remoteReady)throw new Error('Cal iniciar sessió per pujar imatges.');const chosen=[...files];if(!chosen.length)return [];
+ const status=document.getElementById('media-upload-status'),uploaded=[];
+ for(let i=0;i<chosen.length;i++){const file=chosen[i];if(!['image/jpeg','image/png','image/webp','image/gif','image/avif'].includes(file.type))throw new Error('Format no admès: '+file.name);if(file.size>25*1024*1024)throw new Error(file.name+' supera el límit de 25 MB.');const fileName=safeMediaFileName(file.name),path=state.activeProjectId+'/'+Date.now()+'-'+uid()+'-'+fileName;if(status&&!silent)status.textContent='Pujant '+(i+1)+' de '+chosen.length+': '+file.name;const {error:uploadError}=await supabaseClient.storage.from(MEDIA_BUCKET).upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});if(uploadError)throw uploadError;try{uploaded.push(await registerMediaObject(path,fileName,file.type,file.size,state.activeProjectId))}catch(err){await supabaseClient.storage.from(MEDIA_BUCKET).remove([path]);throw err}}
+ if(!silent){if(status)status.textContent=uploaded.length+' imatge(s) pujades correctament.';toast(uploaded.length+' imatge(s) pujades correctament.')}if(!document.getElementById('view-media')?.classList.contains('hidden')){mediaItems=[...uploaded,...mediaItems.filter(old=>!uploaded.some(item=>item.id===old.id))];renderMediaGrid()}return uploaded;
+}
+async function uploadMediaFromPage(input){try{await uploadMediaFiles(input.files);input.value=''}catch(err){console.error(err);const status=document.getElementById('media-upload-status');if(status)status.textContent=err.message||'No s’ha pogut pujar el fitxer.';toast(err.message||'No s’ha pogut pujar el fitxer.')}}
+async function downloadMedia(id){const item=mediaItems.find(x=>x.id===id);if(!item)return;try{const {data,error}=await supabaseClient.storage.from(MEDIA_BUCKET).download(item.storage_path);if(error)throw error;const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=item.file_name||'imatge';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(err){console.error(err);toast('No s’ha pogut descarregar aquesta imatge.')}}
+async function deleteMedia(id){const item=mediaItems.find(x=>x.id===id);if(!item)return;if(mediaIsUsed(item)){toast('No es pot eliminar: aquesta imatge està utilitzada en una publicació o nota.');return}if(!confirm('Eliminar definitivament «'+item.file_name+'» de la galeria?'))return;try{const {error:removeError}=await supabaseClient.storage.from(MEDIA_BUCKET).remove([item.storage_path]);if(removeError)throw removeError;const {error:deleteError}=await supabaseClient.from('studio_media_library').delete().eq('id',id);if(deleteError)throw deleteError;mediaItems=mediaItems.filter(x=>x.id!==id);renderMediaGrid();toast('Imatge eliminada de la galeria.')}catch(err){console.error(err);toast(err.message||'No s’ha pogut eliminar la imatge.')}}
+async function openMediaPicker(){mediaPickerSelection=new Set();document.getElementById('media-picker-back').classList.add('show');await refreshMediaPicker()}
+async function refreshMediaPicker(){const grid=document.getElementById('media-picker-grid');if(!grid)return;const subtitle=document.getElementById('media-picker-subtitle');if(subtitle)subtitle.textContent='Biblioteca de '+activeProject().name+' · Pots seleccionar diverses imatges.';try{await loadMediaLibrary();renderMediaPicker()}catch(err){console.error(err);grid.innerHTML='<div class="media-picker-empty">No s’ha pogut carregar la galeria.</div>'}}
+function renderMediaPicker(){const grid=document.getElementById('media-picker-grid');if(!grid)return;if(!mediaItems.length){grid.innerHTML='<div class="media-picker-empty">La galeria està buida. Tanca aquesta finestra i puja imatges a la galeria.</div>';return}grid.innerHTML=mediaItems.map(item=>'<button type="button" class="media-picker-card '+(mediaPickerSelection.has(item.id)?'selected':'')+'" data-media-id="'+esc(item.id)+'"><img src="'+esc(item.url)+'" alt="'+esc(item.file_name)+'"><span>'+esc(item.file_name)+(mediaPickerSelection.has(item.id)?' · Seleccionada':'')+'</span></button>').join('');grid.querySelectorAll('[data-media-id]').forEach(button=>button.addEventListener('click',()=>toggleMediaPickerItem(button.dataset.mediaId)))}
+function toggleMediaPickerItem(id){if(mediaPickerSelection.has(id))mediaPickerSelection.delete(id);else mediaPickerSelection.add(id);renderMediaPicker()}
+function applyMediaSelection(){const chosen=mediaItems.filter(item=>mediaPickerSelection.has(item.id)).map(item=>item.url);window.pendingGallery=[...(window.pendingGallery||[])];for(const url of chosen)if(!window.pendingGallery.includes(url))window.pendingGallery.push(url);drawGallery();closeMediaPicker();if(chosen.length)toast(chosen.length+' imatge(s) afegida(es) a la publicació.')}
+function closeMediaPicker(){const el=document.getElementById('media-picker-back');if(el)el.classList.remove('show');mediaPickerSelection.clear()}
+
 function formatIcon(type){return type==='Reel'?'▶':type==='Carrusel'?'▧':'▣'}
 function coverOf(p){return p.image||(p.images&&p.images[0])||''}
 function dateParts(p){
@@ -537,7 +563,7 @@ function openPost(id){
  <div class="field"><label>Categoria temàtica</label><input name="category" value="${esc(p.category||'')}" placeholder="Ex. Campanya, Novetats, Editorial"></div>
  <div class="field"><label>Data de publicació</label><input type="date" name="publishDate" value="${esc(p.publishDate||'')}"></div><div class="field"><label>Hora de publicació</label><input type="time" name="publishTime" value="${esc(p.publishTime||'')}"></div>
  <div class="field"><label>Estat</label><select name="status">${['Idea','En preparació','En revisió','Aprovat','Publicat'].map(x=>`<option ${p.status===x?'selected':''}>${x}</option>`).join('')}</select></div>
- <div class="field full"><label>${p.type==='Carrusel'?'Imatges del carrusel (selecciona’n diverses)':'Imatge principal (pots afegir-ne més si cal)'}</label><input type="file" name="images" accept="image/*" multiple onchange="previewGallery(this)"><div class="hint">La primera imatge és la portada. Pots reordenar-les amb les fletxes després de pujar-les.</div></div>
+ <div class="field full"><label>${p.type==='Carrusel'?'Imatges del carrusel':'Imatge principal'} · Galeria o ordinador</label><div class="post-media-actions"><button type="button" class="btn light small" onclick="openMediaPicker()">Seleccionar des de la galeria</button><label class="btn light small" for="post-local-images">Pujar des de l’ordinador</label><input id="post-local-images" type="file" name="images" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="previewGallery(this)"></div><div class="hint">La primera imatge és la portada. Pots barrejar imatges de la galeria i del teu ordinador, i reordenar-les amb les fletxes.</div></div>
  <div class="field full"><div id="postgallery" class="gallery">${gallery}</div></div>
  <div class="field full"><label>Copy de la publicació</label><textarea name="caption" placeholder="Text que acompanyarà la publicació...">${esc(p.caption)}</textarea></div>
  <div class="field full"><label>Notes internes / guió / instruccions</label><textarea name="notes" placeholder="Idees, pla de rodatge, material pendent, observacions...">${esc(p.notes)}</textarea></div>
@@ -547,14 +573,7 @@ function openPost(id){
  </div>
  <div class="modalactions"><button type="button" class="btn light" onclick="${id?`if(confirm('Eliminar publicació?'))deletePost('${p.id}')`:'closeModal()'}">${id?'Eliminar':'Cancel·lar'}</button><button type="button" class="btn" onclick="savePostClick(this)">Guardar publicació</button></div></form>`);
 }
-function previewGallery(input){
- let files=[...input.files];if(!files.length)return;
- let old=state.posts.find(x=>x.id===editing.id),base=old?.images|| (old?.image?[old.image]:[]);
- Promise.all(files.map(file=>new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)}))).then(imgs=>{
-  window.pendingGallery=base.concat(imgs);
-  drawGallery();
- });
-}
+function previewGallery(input){const files=[...(input.files||[])];if(!files.length)return;const base=[...(window.pendingGallery||[])];mediaUploadPending=uploadMediaFiles(files,{silent:true}).then(uploaded=>{window.pendingGallery=base.concat(uploaded.map(item=>item.url));drawGallery();toast(uploaded.length+' imatge(s) afegida(es) a la publicació i a la galeria.');return uploaded}).catch(err=>{console.error(err);toast(err.message||'No s’han pogut pujar les imatges.');throw err});mediaUploadPending.finally(()=>{input.value=''}).catch(()=>{})}
 function drawGallery(){
  let el=document.getElementById('postgallery');if(!el)return;
  el.innerHTML=(window.pendingGallery||[]).map((src,i)=>`<div class="galleryitem"><img src="${src}"><span class="coverflag">${i===0?'Portada':'Imatge '+(i+1)}</span><button type="button" class="btn light small" onclick="moveImage(${i},-1)" ${i===0?'disabled':''}>↑</button><button type="button" class="btn light small" onclick="moveImage(${i},1)" ${i===(window.pendingGallery.length-1)?'disabled':''}>↓</button><button type="button" class="textbtn" onclick="removeImage(${i})">Eliminar</button></div>`).join('');
@@ -571,19 +590,8 @@ async function savePostClick(button){
  try{
   const old=state.posts.find(x=>x.id===editing?.id);
   let imgs=[...(window.pendingGallery||old?.images|| (old?.image?[old.image]:[]))];
-  const files=[...(field('images')?.files||[])];
-  if(files.length){
-   const read=file=>new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(reader.result);
-    reader.onerror=()=>reject(reader.error||new Error('Error llegint la imatge'));
-    reader.readAsDataURL(file);
-   });
-   const loaded=await Promise.all(files.map(read));
-   // Do not duplicate files already shown in the gallery preview.
-   if(window.pendingGallery && window.pendingGallery.length>=loaded.length) imgs=[...window.pendingGallery];
-   else imgs=imgs.concat(loaded);
-  }
+  await mediaUploadPending;
+  imgs=[...(window.pendingGallery||imgs)];
   const obj={
    id:editing?.id||uid(),
    projectId:old?.projectId||state.activeProjectId,
@@ -717,8 +725,10 @@ function renderPublicProposal(){
  const shell=document.getElementById('client-shell'),posts=clientProposal.posts||[];
  const updated=clientProposal.updatedAt?new Date(clientProposal.updatedAt).toLocaleDateString('ca-ES'):'';
  const cards=posts.map(p=>{
-  const cover=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean)[0];
-  return '<article class="public-card"><div class="public-card-image">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'">':'')+'</div><div class="public-card-info"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+clientFeedbackMarkup(p)+'</div></article>';
+  const imageList=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean);
+  const media=imageList.length?'<div class="public-feed-images '+(imageList.length>1?'multiple':'')+'">'+imageList.map((src,index)=>'<a class="public-feed-photo" href="'+esc(src)+'" target="_blank" rel="noopener" aria-label="Obrir imatge '+(index+1)+'"><img src="'+esc(src)+'" alt="'+esc(p.title||'Publicació')+'"></a>').join('')+'</div>':'<div class="public-feed-no-image">Publicació sense imatge</div>';
+  const publicationDate=(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'');
+  return '<article class="public-card public-feed-post"><header class="public-feed-post-head"><div><div class="public-feed-account">SARA &amp; NINA STUDIO</div><div class="public-feed-account-sub">'+esc(p.category||clientProposal.projectName||'Contingut')+' · '+esc(publicationDate)+'</div></div><span class="public-feed-format">'+esc(p.type||'Post')+'</span></header>'+media+'<div class="public-card-info"><div class="public-meta">'+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+clientFeedbackMarkup(p)+'</div></article>';
  }).join('');
  const rows=posts.map(p=>{
   const imageList=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean);
@@ -749,5 +759,5 @@ async function submitClientFeedback(postId,decision,button){
 
 render();
 initLanguage();
-initCloud();
+const mediaDropzone=document.querySelector('.media-upload-note');if(mediaDropzone){mediaDropzone.addEventListener('dragover',e=>{e.preventDefault();mediaDropzone.classList.add('drag-active')});mediaDropzone.addEventListener('dragleave',()=>mediaDropzone.classList.remove('drag-active'));mediaDropzone.addEventListener('drop',async e=>{e.preventDefault();mediaDropzone.classList.remove('drag-active');try{await uploadMediaFiles(e.dataTransfer.files)}catch(err){toast(err.message||'No s’han pogut pujar les imatges.')}})}initCloud();initCloud();
 </script></body></html>
