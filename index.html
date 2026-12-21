@@ -832,7 +832,7 @@ function renderTaskBoard(){
     '<div class="kanban-card-meta"><span class="kanban-card-date '+(overdue?'overdue':'')+'">'+(due?'◷ '+esc(due):'')+'</span>'+(card.owner?'<span class="kanban-card-owner">'+esc(card.owner)+'</span>':'')+'</div>'+
    '</article>';
   }).join('');
-  return '<section class="kanban-column" data-board-status="'+column.id+'"><div class="kanban-column-head"><strong>'+boardText(column.label,({idea:'Ideas',todo:'Por hacer',doing:'En curso',done:'Hecho'})[column.id])+'</strong><span class="kanban-count">'+items.length+'</span></div><div class="kanban-card-list">'+(markup||'<div class="kanban-empty">'+boardText('Encara no hi ha targetes en aquesta columna.','Todavía no hay tarjetas en esta columna.')+'</div>')+'</div></section>';
+  return '<div class="kanban-column" data-board-status="'+column.id+'"><div class="kanban-column-head"><strong>'+boardText(column.label,({idea:'Ideas',todo:'Por hacer',doing:'En curso',done:'Hecho'})[column.id])+'</strong><span class="kanban-count">'+items.length+'</span></div><div class="kanban-card-list">'+(markup||'<div class="kanban-empty">'+boardText('Encara no hi ha targetes en aquesta columna.','Todavía no hay tarjetas en esta columna.')+'</div>')+'</div></div>';
  }).join('');
  root.querySelectorAll('.kanban-card').forEach(card=>{
   card.addEventListener('dragstart',event=>{event.dataTransfer.setData('text/plain',card.dataset.boardCard);event.dataTransfer.effectAllowed='move';card.classList.add('dragging')});
