@@ -782,7 +782,7 @@ async function initClientView(token){
 function switchClientTab(tab){
  const sections={feed:'public-feed',list:'public-list',gallery:'public-gallery-view'};
  for(const [key,id] of Object.entries(sections))document.getElementById(id)?.classList.toggle('hidden',tab!==key);
- document.querySelectorAll('.public-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ document.querySelectorAll('.public-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.clientTab===tab));
 }
 function clientText(ca,es){return currentLanguage==='es'?es:ca}
 function clientStatusLabel(status){
