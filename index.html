@@ -41,36 +41,6 @@
 .public-header-right{display:flex;align-items:center;gap:12px}
 @media(max-width:760px){.public-header-right{width:100%;justify-content:space-between}}
 
-/* Compact client review list with full-size image access */
-.public-list{display:grid;gap:8px}
-.public-row{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:start;gap:0}
-.public-row-media{background:#f5f3ed;min-height:0;padding:7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:7px}
-.public-row-content{padding:10px 13px;min-width:0}
-.public-row-content .public-card-title{font-size:17px;margin:4px 0}
-.public-row-content .public-response{margin-top:8px;padding-top:8px}
-.public-row-content .public-caption{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:5px 0}
-.public-row-content .public-hashtags{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0}
-.public-image-item{min-width:0}
-.public-image-open{display:block;border-radius:5px;overflow:hidden;background:#e8e5dd}
-.public-image-open img{display:block;width:100%;height:58px;min-height:0;object-fit:cover}
-.public-image-tools{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:4px;white-space:nowrap}
-.public-image-tools a,.public-image-tools button{border:0;background:transparent;padding:2px 0;color:#625f56;font:inherit;font-size:9px;text-decoration:underline;cursor:pointer}
-.public-image-tools button:disabled{opacity:.55;cursor:wait}
-@media(max-width:760px){
- .public-row{grid-template-columns:112px minmax(0,1fr)}
- .public-row-content{padding:9px}
- .public-image-open img{height:54px}
-}
-@media(max-width:480px){
- .public-row{grid-template-columns:88px minmax(0,1fr)}
- .public-row-media{padding:5px;gap:5px}
- .public-row-content{padding:8px}
- .public-row-content .public-card-title{font-size:15px}
- .public-image-open img{height:46px}
- .public-image-tools{gap:4px}
- .public-image-tools a,.public-image-tools button{font-size:8px}
-}
-
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
@@ -108,11 +78,6 @@ const CA_ES={
 'No s’ha pogut connectar amb el núvol: ':'No se ha podido conectar con la nube: ','Error de sincronització':'Error de sincronización','Sincronitzant…':'Sincronizando…','Sincronitzat':'Sincronizado','Desat al núvol':'Guardado en la nube','Actualitzat per l’altra editora':'Actualizado por la otra editora','Proposta pendent d’actualitzar':'Propuesta pendiente de actualizar','No s’han pogut desar els canvis. Comprova l’espai disponible del navegador.':'No se han podido guardar los cambios. Comprueba el espacio disponible del navegador.',
 'No s’ha pogut obrir l’emmagatzematge del navegador':'No se ha podido abrir el almacenamiento del navegador','No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.':'No se ha podido cargar el servicio de conexión. Comprueba la conexión a internet e inténtalo de nuevo.','No s’ha pogut carregar la biblioteca de Media':'No se ha podido cargar la biblioteca de Media','Nom de la nova marca o compte:':'Nombre de la nueva marca o cuenta:','Ja existeix una marca amb aquest nom.':'Ya existe una marca con ese nombre.','Marca canviada:':'Marca cambiada:','Marca creada:':'Marca creada:'
 };
-Object.assign(CA_ES,{
- 'Obrir':'Abrir','Descarregar':'Descargar','Descarregant…':'Descargando…',
- 'Imatge descarregada':'Imagen descargada',
- 'No s’ha pogut descarregar directament. S’ha obert la imatge perquè la puguis desar.':'No se pudo descargar directamente. Se ha abierto la imagen para que puedas guardarla.'
-});
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
 let currentLanguage=localStorage.getItem(LANGUAGE_KEY)||'ca';
 function translateTextNode(node){
@@ -580,33 +545,6 @@ function clientFeedbackMarkup(post){
  const status=f?'<div class="public-current">Estat: <strong>'+esc(feedbackLabel(f.decision))+'</strong>'+(f.comment?' · '+esc(f.comment):'')+'</div>':'<div class="public-current">Encara no heu respost a aquesta publicació.</div>';
  return '<div class="public-response"><label for="client-comment-'+id+'">Comentari o nota</label><textarea id="client-comment-'+id+'" placeholder="Escriviu què voldríeu canviar o afegir…">'+esc(f?.comment||'')+'</textarea><div class="public-actions"><button class="primary" onclick="submitClientFeedback(\''+id+'\',\'ok\',this)">OK</button><button class="request" onclick="submitClientFeedback(\''+id+'\',\'modify\',this)">Demanar modificacions</button><button onclick="submitClientFeedback(\''+id+'\',\'note\',this)">Afegir nota</button></div>'+status+'</div>';
 }
-function publicImageItemMarkup(src,title,index){
- const baseName=String(title||'imatge').trim().replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'imatge';
- let extension='jpg';
- try{const match=new URL(src,location.href).pathname.match(/\.(png|jpe?g|webp|gif|avif)$/i);if(match)extension=match[1].toLowerCase().replace('jpeg','jpg')}catch(e){}
- const filename=baseName+'-'+(index+1)+'.'+extension;
- return '<div class="public-image-item" data-src="'+esc(src)+'" data-filename="'+esc(filename)+'"><a class="public-image-open" href="'+esc(src)+'" target="_blank" rel="noopener" aria-label="Obrir imatge"><img src="'+esc(src)+'" alt="'+esc(title||'Imatge')+'"></a><div class="public-image-tools"><a href="'+esc(src)+'" target="_blank" rel="noopener">Obrir</a><button type="button" onclick="downloadPublicImage(this)">Descarregar</button></div></div>';
-}
-async function downloadPublicImage(button){
- const item=button.closest('.public-image-item'),src=item?.dataset.src,filename=item?.dataset.filename||'imatge.jpg';
- if(!src)return;
- const original=button.textContent;
- button.disabled=true;button.textContent='Descarregant…';
- try{
-  const response=await fetch(src);
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const blob=await response.blob(),objectUrl=URL.createObjectURL(blob);
-  const link=document.createElement('a');link.href=objectUrl;link.download=filename;
-  document.body.appendChild(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
-  toast('Imatge descarregada');
- }catch(error){
-  console.error('No s’ha pogut descarregar la imatge:',error);
-  const link=document.createElement('a');link.href=src;link.target='_blank';link.rel='noopener';
-  document.body.appendChild(link);link.click();link.remove();
-  toast('No s’ha pogut descarregar directament. S’ha obert la imatge perquè la puguis desar.');
- }finally{button.disabled=false;button.textContent=original}
-}
 function renderPublicProposal(){
  const shell=document.getElementById('client-shell'),posts=clientProposal.posts||[];
  const updated=clientProposal.updatedAt?new Date(clientProposal.updatedAt).toLocaleDateString('ca-ES'):'';
@@ -615,9 +553,9 @@ function renderPublicProposal(){
   return '<article class="public-card"><div class="public-card-image">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'">':'')+'</div><div class="public-card-info"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+clientFeedbackMarkup(p)+'</div></article>';
  }).join('');
  const rows=posts.map(p=>{
-  const imageList=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean);
-  const images=imageList.map((src,index)=>publicImageItemMarkup(src,p.title,index)).join('');
-  return '<article class="public-row"><div class="public-row-media">'+(images||'')+'</div><div class="public-row-content"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+clientFeedbackMarkup(p)+'</div></article>';
+  const cover=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean)[0];
+  const images=(p.images||[]).filter(Boolean).map(src=>'<img src="'+esc(src)+'" alt="">').join('');
+  return '<article class="public-row"><div class="public-row-media">'+(cover?'<img src="'+esc(cover)+'" alt="'+esc(p.title)+'">':'')+'</div><div class="public-row-content"><div class="public-meta">'+esc(p.type)+' · '+esc(p.category||'Altres')+' · '+esc(p.status||'En revisió')+'</div><h2 class="public-card-title">'+esc(p.title||'Sense títol')+'</h2><div class="public-meta">'+(p.publishDate?esc(p.publishDate):'Data pendent')+(p.publishTime?' · '+esc(p.publishTime):'')+'</div>'+(p.caption?'<p class="public-caption">'+esc(p.caption)+'</p>':'')+(p.hashtags?'<p class="public-hashtags">'+esc(p.hashtags)+'</p>':'')+(images?'<div class="public-gallery">'+images+'</div>':'')+clientFeedbackMarkup(p)+'</div></article>';
  }).join('');
  shell.innerHTML='<header class="public-header"><div><div class="public-brand">SARA &amp; NINA STUDIO</div><div class="public-kicker">Proposta de contingut · '+esc(clientProposal.projectName||'')+'</div></div><div class="public-header-right"><select class="language-select" id="client-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><div class="public-updated">'+(updated?'Actualitzada el '+esc(updated):'')+'</div></div></header><h1 class="public-title">'+esc(clientProposal.title||'Proposta de contingut')+'</h1><p class="public-intro">'+esc(clientProposal.intro||'')+'</p><div class="public-tabs"><button class="active" data-tab="feed" onclick="switchClientTab(\'feed\')">Feed visual</button><button data-tab="list" onclick="switchClientTab(\'list\')">Llista de publicacions</button></div><section id="public-feed" class="public-feed-grid">'+(cards||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><section id="public-list" class="public-list hidden">'+(rows||'<p>Encara no hi ha publicacions en aquesta proposta.</p>')+'</section><footer class="public-footer">SARA &amp; NINA STUDIO · ESPAI DE REVISIÓ DE CONTINGUTS</footer>';
 }
