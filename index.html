@@ -928,12 +928,15 @@ function bindClientPortalEvents(shell){
  shell.querySelectorAll('[data-close-client-post]').forEach(button=>button.addEventListener('click',closeClientPost));
  const languageSelect=shell.querySelector('#client-language-select');
  if(languageSelect)languageSelect.addEventListener('change',()=>setLanguage(languageSelect.value));
- shell.addEventListener('click',event=>{
-  const feedbackButton=event.target.closest('[data-client-feedback]');
-  if(feedbackButton){submitClientFeedback(feedbackButton.dataset.clientFeedback,feedbackButton.dataset.decision,feedbackButton);return}
-  const withdrawButton=event.target.closest('[data-withdraw-approval]');
-  if(withdrawButton)withdrawClientApproval(withdrawButton.dataset.withdrawApproval,withdrawButton);
- });
+ if(!shell.dataset.feedbackEventsBound){
+  shell.addEventListener('click',event=>{
+   const feedbackButton=event.target.closest('[data-client-feedback]');
+   if(feedbackButton){submitClientFeedback(feedbackButton.dataset.clientFeedback,feedbackButton.dataset.decision,feedbackButton);return}
+   const withdrawButton=event.target.closest('[data-withdraw-approval]');
+   if(withdrawButton)withdrawClientApproval(withdrawButton.dataset.withdrawApproval,withdrawButton);
+  });
+  shell.dataset.feedbackEventsBound='true';
+ }
  const modal=shell.querySelector('#client-post-modal');
  if(modal)modal.addEventListener('click',event=>{if(event.target===modal)closeClientPost()});
 }
