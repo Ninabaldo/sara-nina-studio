@@ -227,6 +227,46 @@
 
 .public-actions button.withdraw-approval{margin-left:auto;background:#fff;border-color:#e4d7d2;color:#8a5148}
 .public-actions button.withdraw-approval:hover{background:#f8eeeb}
+
+/* Publication planner */
+.posts-view-switch{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 16px;padding-bottom:10px}
+.posts-view-tab{border:1px solid transparent;background:transparent;color:#77756e;border-radius:7px;padding:8px 14px;font-size:12px}
+.posts-view-tab.active{background:#e8e5dc;border-color:#e8e5dc;color:var(--ink);font-weight:600}
+.planner-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:6px 0 14px}
+.planner-period,.planner-controls,.planner-mode-switch{display:flex;align-items:center;gap:8px}
+.planner-period h2{font:25px Georgia,serif;font-weight:400;margin:0 8px 0 0;text-transform:capitalize}
+.planner-mode-switch{border:1px solid var(--line);padding:3px;border-radius:8px;background:#fff;gap:2px}
+.planner-mode-switch button{border:0;background:transparent;padding:6px 10px;border-radius:5px;font-size:11px;color:#777}
+.planner-mode-switch button.active{background:#282823;color:white}
+.planner-nav{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:20px;line-height:1;color:#555}
+.planner-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.planner-weekday{background:#f7f6f2;color:#888;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:10px 8px;text-align:center}
+.planner-day{min-width:0;min-height:132px;background:#fff;padding:7px;overflow:hidden}
+.planner-day.is-outside{background:#faf9f6;color:#aaa}
+.planner-day.is-today{box-shadow:inset 0 0 0 2px #b6a58d}
+.planner-day-number{font-size:10px;font-weight:600;color:#777;margin:0 0 7px;display:flex;align-items:center;justify-content:space-between}
+.planner-day.is-today .planner-day-number span:first-child{background:#282823;color:white;border-radius:50%;width:21px;height:21px;display:grid;place-items:center}
+.planner-events{display:grid;gap:5px}
+.planner-event{display:flex;gap:6px;align-items:center;width:100%;min-width:0;padding:4px;border:1px solid #eeece6;border-radius:5px;background:#fbfaf7;text-align:left;color:var(--ink);cursor:pointer}
+.planner-event:hover{border-color:#b6a58d;background:#f7f4ed}
+.planner-event img,.planner-event-placeholder{width:36px;height:36px;flex:0 0 36px;object-fit:cover;border-radius:3px;background:#eeece6}
+.planner-event-placeholder{display:grid;place-items:center;color:#999;font-size:12px}
+.planner-event-copy{display:grid;gap:2px;min-width:0;line-height:1.2}
+.planner-event-title{font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.planner-event-meta{font-size:9px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.planner-more{font-size:9px;color:#888;padding:1px 3px}
+.planner-day-week{min-height:330px;padding:10px}
+.planner-day-week .planner-event{align-items:flex-start;padding:6px}
+.planner-day-week .planner-event img,.planner-day-week .planner-event-placeholder{width:52px;height:52px;flex-basis:52px}
+.planner-day-week .planner-event-title{font-size:11px;white-space:normal}
+.planner-day-week .planner-event-meta{font-size:10px}
+.planner-unscheduled{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px}
+.planner-unscheduled h3{font:17px Georgia,serif;font-weight:400;margin:0 0 10px}
+.planner-unscheduled-list{display:flex;flex-wrap:wrap;gap:8px}
+.planner-unscheduled .planner-event{width:min(230px,100%)}
+.planner-empty{grid-column:1/-1;background:#fff;padding:28px;text-align:center;color:#888;font-size:12px}
+@media(max-width:850px){.planner-day{min-height:108px;padding:5px}.planner-event img,.planner-event-placeholder{width:29px;height:29px;flex-basis:29px}.planner-event-title{font-size:9px}.planner-day-week{min-height:260px}}
+@media(max-width:620px){.planner-toolbar{align-items:flex-start;flex-direction:column}.planner-period{width:100%;justify-content:space-between}.planner-controls{width:100%;justify-content:flex-end}.planner-calendar{gap:1px}.planner-weekday{padding:7px 1px;font-size:8px}.planner-day{min-height:86px;padding:3px}.planner-day-number{font-size:9px;margin-bottom:4px}.planner-events{gap:3px}.planner-event{justify-content:center;padding:2px}.planner-event img,.planner-event-placeholder{width:31px;height:31px;flex-basis:31px}.planner-event-copy{display:none}.planner-more{font-size:8px;text-align:center}.planner-day-week{min-height:205px;padding:4px}.planner-day-week .planner-event{padding:3px;align-items:center}.planner-day-week .planner-event img,.planner-day-week .planner-event-placeholder{width:34px;height:34px;flex-basis:34px}.planner-day-week .planner-event-copy{display:grid}.planner-day-week .planner-event-title{font-size:9px}.planner-day-week .planner-event-meta{font-size:8px}.planner-period h2{font-size:22px}}
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
@@ -237,7 +277,11 @@
 <button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Galeria</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
 <main class="main">
-<section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div><div class="postlist-wrap"><div class="postlist-head"><span>DATA DE PUBLICACIÓ</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></section>
+<section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div>
+<div class="posts-view-switch"><button type="button" class="posts-view-tab active" data-post-panel="list" onclick="setPostsPanel('list')">Llistat</button><button type="button" class="posts-view-tab" data-post-panel="calendar" onclick="setPostsPanel('calendar')">Calendari</button></div>
+<div id="posts-list-view"><div class="postlist-wrap"><div class="postlist-head"><span>DATA DE PUBLICACIÓ</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></div>
+<div id="posts-calendar-view" class="hidden"><div class="planner-toolbar"><div class="planner-period"><h2 id="planner-period-label">Calendari</h2><button type="button" class="btn light small" onclick="goPlannerToday()">Avui</button></div><div class="planner-controls"><div class="planner-mode-switch"><button type="button" id="planner-month-button" class="active" onclick="setPlannerMode('month')">Mes</button><button type="button" id="planner-week-button" onclick="setPlannerMode('week')">Setmana</button></div><button type="button" class="planner-nav" aria-label="Anterior" onclick="shiftPlanner(-1)">‹</button><button type="button" class="planner-nav" aria-label="Següent" onclick="shiftPlanner(1)">›</button></div></div><div id="planner-calendar" class="planner-calendar"></div><div id="planner-unscheduled" class="planner-unscheduled"></div></div>
+</section>
 <section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>El nostre feed</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
 <section id="view-media" class="hidden">
 <div class="heading"><div><div class="eyebrow">03 / Shared image library</div><h1>Galeria</h1><div class="sub">Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.</div></div><div><label class="btn" for="media-upload-input">＋ Pujar imatges</label><input id="media-upload-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="uploadMediaFromPage(this)"></div></div>
@@ -337,6 +381,12 @@ function translateTree(root){
  }
 }
 let languageObserver=null;
+Object.assign(CA_ES,{
+ 'Llistat':'Listado','Calendari':'Calendario','Avui':'Hoy','Mes':'Mes','Setmana':'Semana',
+ 'Anterior':'Anterior','Següent':'Siguiente','més':'más','Sense data assignada':'Sin fecha asignada',
+ 'Totes les publicacions tenen una data assignada.':'Todas las publicaciones tienen una fecha asignada.',
+ 'No hi ha publicacions programades.':'No hay publicaciones programadas.'
+});
 function setLanguage(language){
  currentLanguage=language==='es'?'es':'ca';
  localStorage.setItem(LANGUAGE_KEY,currentLanguage);
@@ -345,6 +395,7 @@ function setLanguage(language){
   const openId=clientOpenPostId;renderPublicProposal();if(openId)openClientPost(openId);
  }else{
   translateTree(document.body);
+  renderCalendar();
  }
  document.querySelectorAll('.language-select').forEach(el=>el.value=currentLanguage);
 }
@@ -373,6 +424,7 @@ function initLanguage(){
 }
 
 let state=load(), currentFilter='all', editing=null, dragId=null;
+let plannerMode='month', plannerDate=new Date(), postsPanel='list';
 function load(){
  try{let fresh=JSON.parse(localStorage.getItem(KEY));if(fresh)return normalize(fresh);let old=JSON.parse(localStorage.getItem('lamerca_content_studio_v1'));if(old){let migrated=normalize(old);localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}}catch(e){}
  return normalize({notes:[],posts:[],feed:[]});
@@ -563,7 +615,7 @@ function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='share')renderShareLink();if(v==='media')loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la galeria.')})}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
-function render(){renderProjectControls();renderPosts();renderFeed()}
+function render(){renderProjectControls();renderPosts();renderFeed();renderCalendar()}
 function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' notes';let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
 el.querySelectorAll('.note').forEach(card=>{card.addEventListener('dragstart',()=>dragId=card.dataset.id);card.addEventListener('dragover',e=>e.preventDefault());card.addEventListener('drop',e=>{e.preventDefault();let target=card.dataset.id;let a=state.notes.findIndex(x=>x.id===dragId),b=state.notes.findIndex(x=>x.id===target);if(a>-1&&b>-1){let [it]=state.notes.splice(a,1);state.notes.splice(b,0,it);save()}})})}
 function mediaPublicUrl(path){return supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl}
@@ -642,6 +694,89 @@ function renderPosts(){
   </div>`;
  }).join('');
  el.innerHTML=rows||'<div class="emptyfeed" style="padding:30px">Encara no hi ha publicacions. Crea la primera amb «Nova publicació».</div>';
+}
+
+function setPostsPanel(panel){
+ postsPanel=panel==='calendar'?'calendar':'list';
+ document.getElementById('posts-list-view')?.classList.toggle('hidden',postsPanel!=='list');
+ document.getElementById('posts-calendar-view')?.classList.toggle('hidden',postsPanel!=='calendar');
+ document.querySelectorAll('.posts-view-tab').forEach(button=>button.classList.toggle('active',button.dataset.postPanel===postsPanel));
+ if(postsPanel==='calendar')renderCalendar();
+}
+function setPlannerMode(mode){
+ plannerMode=mode==='week'?'week':'month';
+ document.getElementById('planner-month-button')?.classList.toggle('active',plannerMode==='month');
+ document.getElementById('planner-week-button')?.classList.toggle('active',plannerMode==='week');
+ renderCalendar();
+}
+function shiftPlanner(amount){
+ if(plannerMode==='month')plannerDate=new Date(plannerDate.getFullYear(),plannerDate.getMonth()+amount,1,12);
+ else plannerDate=new Date(plannerDate.getFullYear(),plannerDate.getMonth(),plannerDate.getDate()+amount*7,12);
+ renderCalendar();
+}
+function goPlannerToday(){plannerDate=new Date();renderCalendar()}
+function plannerDateKey(date){
+ return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+}
+function plannerDateTitle(date,options){
+ return date.toLocaleDateString(currentLanguage==='es'?'es-ES':'ca-ES',options);
+}
+function plannerEventMarkup(post){
+ const cover=coverOf(post),format=formatIcon(post.type);
+ return '<button type="button" class="planner-event" data-planner-post="'+esc(post.id)+'">'+
+  (cover?'<img src="'+esc(cover)+'" alt="">':'<span class="planner-event-placeholder">'+format+'</span>')+
+  '<span class="planner-event-copy"><span class="planner-event-title">'+esc(post.title||clientText('Sense títol','Sin título'))+'</span><span class="planner-event-meta">'+(post.publishTime?esc(post.publishTime)+' · ':'')+esc(post.type||'Post')+'</span></span></button>';
+}
+function renderCalendar(){
+ const calendar=document.getElementById('planner-calendar');
+ if(!calendar)return;
+ const posts=activePosts().filter(post=>!post.archived);
+ const scheduled=new Map(),unscheduled=[];
+ posts.forEach(post=>{
+  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(post.publishDate||'')){unscheduled.push(post);return}
+  const key=post.publishDate;
+  if(!scheduled.has(key))scheduled.set(key,[]);
+  scheduled.get(key).push(post);
+ });
+ for(const items of scheduled.values())items.sort((a,b)=>(a.publishTime||'').localeCompare(b.publishTime||'')||(a.title||'').localeCompare(b.title||''));
+ let start,end,period;
+ if(plannerMode==='month'){
+  const first=new Date(plannerDate.getFullYear(),plannerDate.getMonth(),1,12);
+  const offset=(first.getDay()+6)%7;
+  start=new Date(first.getFullYear(),first.getMonth(),1-offset,12);
+  const daysInMonth=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+  const cellCount=Math.ceil((offset+daysInMonth)/7)*7;
+  end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+cellCount,12);
+  period=plannerDateTitle(first,{month:'long',year:'numeric'});
+ }else{
+  const offset=(plannerDate.getDay()+6)%7;
+  start=new Date(plannerDate.getFullYear(),plannerDate.getMonth(),plannerDate.getDate()-offset,12);
+  end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+7,12);
+  const last=new Date(end.getFullYear(),end.getMonth(),end.getDate()-1,12);
+  const left=plannerDateTitle(start,{day:'numeric',month:'short'});
+  const right=plannerDateTitle(last,{day:'numeric',month:'short',year:'numeric'});
+  period=left+' – '+right;
+ }
+ document.getElementById('planner-period-label').textContent=period;
+ const weekdays=Array.from({length:7},(_,i)=>plannerDateTitle(new Date(2024,0,1+i,12),{weekday:'short'}));
+ const head=weekdays.map(day=>'<div class="planner-weekday">'+esc(day)+'</div>').join('');
+ const cells=[];
+ for(let date=new Date(start);date<end;date.setDate(date.getDate()+1)){
+  const current=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12),key=plannerDateKey(current);
+  const list=scheduled.get(key)||[];
+  const inMonth=current.getMonth()===plannerDate.getMonth();
+  const today=key===plannerDateKey(new Date());
+  const limit=plannerMode==='month'?3:20;
+  const events=list.slice(0,limit).map(plannerEventMarkup).join('');
+  const more=list.length>limit?'<div class="planner-more">+'+(list.length-limit)+' '+clientText('més','más')+'</div>':'';
+  cells.push('<div class="planner-day '+(plannerMode==='week'?'planner-day-week ':'')+(!inMonth&&plannerMode==='month'?'is-outside ':'')+(today?'is-today':'')+'"><div class="planner-day-number"><span>'+current.getDate()+'</span>'+(list.length?'<span>'+list.length+'</span>':'')+'</div><div class="planner-events">'+events+more+'</div></div>');
+ }
+ calendar.innerHTML=head+(cells.length?cells.join(''):'<div class="planner-empty">'+clientText('No hi ha publicacions programades.','No hay publicaciones programadas.')+'</div>');
+ calendar.querySelectorAll('[data-planner-post]').forEach(button=>button.addEventListener('click',()=>openPost(button.dataset.plannerPost)));
+ const unscheduledEl=document.getElementById('planner-unscheduled');
+ const unscheduledMarkup=unscheduled.length?unscheduled.map(plannerEventMarkup).join(''):'<span class="sub">'+clientText('Totes les publicacions tenen una data assignada.','Todas las publicaciones tienen una fecha asignada.')+'</span>';
+ unscheduledEl.innerHTML='<h3>'+clientText('Sense data assignada','Sin fecha asignada')+'</h3><div class="planner-unscheduled-list">'+unscheduledMarkup+'</div>';
+ unscheduledEl.querySelectorAll('[data-planner-post]').forEach(button=>button.addEventListener('click',()=>openPost(button.dataset.plannerPost)));
 }
 function renderFeed(){
  const el=document.getElementById('feed'),posts=activePosts().filter(p=>!p.archived);
