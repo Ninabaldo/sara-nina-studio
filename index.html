@@ -401,7 +401,7 @@ async function uploadEmbeddedImages(value,cache=new Map(),projectId=state.active
 }
 async function persistState(){
  // IndexedDB is a local cache, not a prerequisite for cloud synchronization.
- try{await saveLocalState()}catch(cacheError){console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError)}
+ try{await withTimeout(saveLocalState(),1500,'La memòria cau local no respon. Continuo amb el desament al núvol.')}catch(cacheError){console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError)}
  if(!remoteReady||!supabaseClient||!currentUser)return;
  const cloudData=await uploadEmbeddedImages(state);
  state=normalize(cloudData);
