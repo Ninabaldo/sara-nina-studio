@@ -454,14 +454,9 @@ function showAuth(message=''){
  document.getElementById('autherror').textContent=message;
 }
 async function signOut(){if(supabaseClient)await supabaseClient.auth.signOut();remoteReady=false;cloudWorkspaceLoaded=false;currentUser=null;if(remoteChannel)supabaseClient.removeChannel(remoteChannel);if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);if(mediaRealtimeChannel)supabaseClient.removeChannel(mediaRealtimeChannel);showAuth('Has tancat la sessió.')}
-async function loadCloudWorkspace(){
+async function loadCloudWorkspace(session){
  setCloudStatus('Consultant dades del núvol…');
- const {data:authData,error:authError}=await withTimeout(
-  supabaseClient.auth.getSession(),8000,
-  'La sessió està trigant massa a carregar. Torna-ho a provar.'
- );
- if(authError)throw authError;
- const accessToken=authData?.session?.access_token;
+ const accessToken=session?.access_token;
  if(!accessToken)throw new Error('La sessió ha caducat. Tanca la sessió i torna a entrar.');
  const endpoint=SUPABASE_URL+'/rest/v1/studio_workspace?select=data&id=eq.main';
  const response=await withTimeout(fetch(endpoint,{
@@ -473,20 +468,21 @@ async function loadCloudWorkspace(){
    Accept:'application/json'
   }
  }),12000,'Supabase no ha respost a temps. Torna-ho a provar.');
- if(!response.ok){
-  const detail=(await response.text()).slice(0,240);
-  throw new Error('Error llegint l’espai de treball ('+response.status+'). '+detail);
- }
- const rows=await withTimeout(response.json(),8000,'La resposta del núvol no s’ha pogut processar a temps.');
+ setCloudStatus('Servidor respost ('+response.status+'), llegint dades…');
+ const bodyText=await withTimeout(response.text(),8000,'El servidor ha respost però la lectura de les dades s’ha bloquejat.');
+ if(!response.ok)throw new Error('Error llegint l’espai de treball ('+response.status+'). '+bodyText.slice(0,240));
+ let rows;
+ try{rows=JSON.parse(bodyText)}catch(parseError){throw new Error('El servidor ha retornat una resposta que no és JSON vàlid.')}
+ setCloudStatus('Resposta rebuda, carregant publicacions…');
  if(!Array.isArray(rows)||!rows.length||!rows[0]?.data){
-  // Never seed or overwrite a cloud workspace from an empty local cache.
   throw new Error('No s’ha rebut cap espai de treball del núvol. Les dades existents no s’han modificat.');
  }
- cloudWorkspaceLoaded=true;
- state=normalize(rows[0].data);
+ const nextState=normalize(rows[0].data);
+ if(!Array.isArray(nextState.posts))throw new Error('Les dades del núvol no tenen un format de publicacions vàlid.');
+ state=nextState;
  renderProjectControls();render();
+ cloudWorkspaceLoaded=true;
  saveLocalState().catch(cacheError=>console.warn('No s’ha pogut actualitzar la memòria cau local:',cacheError));
- renderProjectControls();
  remoteReady=true;
  setCloudStatus('Sincronitzat · '+state.posts.length+' publicacions');
  if(!document.getElementById('view-share').classList.contains('hidden'))renderShareLink();
@@ -503,7 +499,7 @@ async function loadCloudWorkspace(){
  mediaRealtimeChannel=supabaseClient.channel('studio-media-library-live').on('postgres_changes',{event:'*',schema:'public',table:'studio_media_library'},async()=>{if(!document.getElementById('view-media').classList.contains('hidden'))await loadMediaLibrary();if(document.getElementById('media-picker-back').classList.contains('show'))await refreshMediaPicker()}).subscribe();
  if(!document.getElementById('view-media').classList.contains('hidden'))loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la biblioteca de Media')});
 }
-async function onAuthenticated(user){
+async function onAuthenticated(user,session){
  const email=(user.email||'').toLowerCase();
  if(!EDITOR_EMAILS.includes(email)){await supabaseClient.auth.signOut();showAuth('Aquest correu no té permisos d’edició.');return}
  if(authLoadUserId===user.id){
@@ -514,7 +510,7 @@ async function onAuthenticated(user){
  document.getElementById('authscreen').style.display='none';document.getElementById('app-shell').style.display='block';document.getElementById('signed-email').textContent=email;
  localCacheRestorePromise=restoreState();
  authLoadPromise=(async()=>{
-  try{await loadCloudWorkspace()}
+  try{await loadCloudWorkspace(session)}
   catch(err){console.error(err);remoteReady=false;setCloudStatus('Error de sincronització');toast('No s’ha pogut connectar amb el núvol: '+(err.message||'comprova Supabase'))}
  })();
  try{await authLoadPromise}finally{authLoadPromise=null}
@@ -542,14 +538,14 @@ async function initCloud(){
  try{
   const {data,error}=await withTimeout(supabaseClient.auth.getSession(),12000,'No s’ha pogut comprovar la sessió. Torna-ho a provar.');
   if(error)throw error;
-  if(data?.session)await onAuthenticated(data.session.user);
+  if(data?.session)await onAuthenticated(data.session.user,data.session);
   else{restoreState().catch(err=>console.warn(err));showAuth()}
  }catch(err){
   console.error('Error inicialitzant la sessió:',err);
   restoreState().catch(cacheError=>console.warn(cacheError));
   showAuth(err.message||'No s’ha pogut comprovar la sessió.');
  }
- supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session)onAuthenticated(session.user);else{remoteReady=false;cloudWorkspaceLoaded=false;authLoadUserId=null;authLoadPromise=null;currentUser=null;showAuth()}});
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session)onAuthenticated(session.user,session);else{remoteReady=false;cloudWorkspaceLoaded=false;authLoadUserId=null;authLoadPromise=null;currentUser=null;showAuth()}});
  document.getElementById('authform').addEventListener('submit',async e=>{
   e.preventDefault();const email=document.getElementById('auth-email').value.trim().toLowerCase(),password=document.getElementById('auth-password').value;
   if(!EDITOR_EMAILS.includes(email)){document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';return}
