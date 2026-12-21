@@ -111,7 +111,7 @@ async function persistState(){
  const cloudData=await uploadEmbeddedImages(state);
  // Replace local embedded image data with hosted URLs after successful upload.
  state=normalize(cloudData);await saveLocalState();
- const {error}=await supabaseClient.from('studio_workspace').upsert({id:'main',data:cloudData,updated_at:new Date().toISOString()},{onConflict:'id'});
+ const {error}=await supabaseClient.from('studio_workspace').upsert({id:'main',data:cloudData},{onConflict:'id'});
  if(error)throw error;
  setCloudStatus('Desat al núvol');
 }
@@ -133,7 +133,7 @@ async function loadCloudWorkspace(){
  const {data,error}=await supabaseClient.from('studio_workspace').select('data').eq('id','main').maybeSingle();
  if(error)throw error;
  if(data?.data){state=normalize(data.data);await saveLocalState();renderProjectControls();render()}
- else {state=normalize(state);await persistState()}
+ else {state=normalize(state);remoteReady=true;await persistState()}
  renderProjectControls();
  remoteReady=true;setCloudStatus('Sincronitzat');
  if(remoteChannel)supabaseClient.removeChannel(remoteChannel);
