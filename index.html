@@ -1454,7 +1454,18 @@ async function submitClientFeedback(postId,decision,button){
   toast(clientText('Resposta actualitzada correctament.','Respuesta actualizada correctamente.'));
  }catch(err){console.error(err);toast(err.message||clientText('No s’ha pogut enviar la resposta.','No se ha podido enviar la respuesta.'));button.disabled=false}
 }
-render();
-initLanguage();
-const mediaDropzone=document.querySelector('.media-upload-note');if(mediaDropzone){mediaDropzone.addEventListener('dragover',e=>{e.preventDefault();mediaDropzone.classList.add('drag-active')});mediaDropzone.addEventListener('dragleave',()=>mediaDropzone.classList.remove('drag-active'));mediaDropzone.addEventListener('drop',async e=>{e.preventDefault();mediaDropzone.classList.remove('drag-active');try{await uploadMediaFiles(e.dataTransfer.files)}catch(err){toast(err.message||'No s’han pogut pujar les imatges.')}})}initCloud();
+// Bind authentication controls before any optional workspace rendering.
+wireAuthHandlers();
+initCloud().catch(err=>{
+ console.error('Error inesperat inicialitzant l’espai:',err);
+ remoteReady=false;
+ showAuth();
+ setAuthMessage('No s’ha pogut iniciar l’aplicació: '+(err?.message||'error desconegut'));
+});
+try{render()}catch(err){
+ console.error('Error renderitzant l’espai de treball:',err);
+ setAuthMessage('El login està disponible, però hi ha un error en carregar el contingut: '+(err?.message||'error desconegut'));
+}
+try{initLanguage()}catch(err){console.error('Error inicialitzant l’idioma:',err)}
+const mediaDropzone=document.querySelector('.media-upload-note');if(mediaDropzone){mediaDropzone.addEventListener('dragover',e=>{e.preventDefault();mediaDropzone.classList.add('drag-active')});mediaDropzone.addEventListener('dragleave',()=>mediaDropzone.classList.remove('drag-active'));mediaDropzone.addEventListener('drop',async e=>{e.preventDefault();mediaDropzone.classList.remove('drag-active');try{await uploadMediaFiles(e.dataTransfer.files)}catch(err){toast(err.message||'No s’han pogut pujar les imatges.')}})}
 </script></body></html>
