@@ -1331,7 +1331,7 @@ function clientFeedbackMarkup(post){
 function publicImageItemMarkup(src,title,index){
  const baseName=String(title||'imatge').trim().replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'imatge';
  let extension='jpg';
- try{const match=new URL(src,location.href).pathname.match(/\\.(png|jpe?g|webp|gif|avif)$/i);if(match)extension=match[1].toLowerCase().replace('jpeg','jpg')}catch(e){}
+ try{const ext=new URL(src,location.href).pathname.split('.').pop().toLowerCase();if(['png','jpg','jpeg','webp','gif','avif'].includes(ext))extension=ext.replace('jpeg','jpg')}catch(e){}
  const filename=baseName+'-'+(index+1)+'.'+extension;
  return '<div class="public-image-item" data-src="'+esc(src)+'" data-filename="'+esc(filename)+'"><a class="public-image-open" href="'+esc(src)+'" target="_blank" rel="noopener" aria-label="'+clientText('Obrir imatge','Abrir imagen')+'"><img src="'+esc(src)+'" alt="'+esc(title||clientText('Imatge','Imagen'))+'"></a><div class="public-image-tools"><a href="'+esc(src)+'" target="_blank" rel="noopener">'+clientText('Obrir','Abrir')+'</a><button type="button" onclick="downloadPublicImage(this)">'+clientText('Descarregar','Descargar')+'</button></div></div>';
 }
