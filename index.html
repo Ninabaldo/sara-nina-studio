@@ -1456,7 +1456,8 @@ function clientProposalIntro(raw){
  ];
  const newCa="Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.";
  const newEs="Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis abrir cada publicación haciendo clic en la imagen para consultar los detalles y dejar comentarios.";
- if(legacyDefaults.some(item=>item.replace(/[’‘]/g,"'").replace(/\s+/g,' ')===value))return clientText(newCa,newEs);
+ const normalize=value=>String(value||'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+ if([...legacyDefaults,newCa].some(item=>normalize(item)===normalize(value)))return clientText(newCa,newEs);
  return raw||clientText(newCa,newEs);
 }
 function clientStatusLabel(status){
