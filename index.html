@@ -274,8 +274,10 @@
 .kanban-board{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;min-height:420px;padding:2px 2px 18px;scrollbar-width:thin}
 .kanban-column{flex:0 0 280px;max-width:280px;background:#efeee8;border:1px solid #e6e3da;border-radius:10px;padding:9px;min-height:170px;transition:background .15s,border-color .15s}
 .kanban-column.drop-target{background:#e8e5dc;border-color:#b6a58d}
-.kanban-column-head{display:flex;align-items:center;gap:7px;padding:3px 2px 11px;cursor:grab}
-.kanban-column-head.dragging{opacity:.4}
+.kanban-column-head{display:flex;align-items:center;gap:7px;padding:3px 2px 11px}
+.kanban-column-drag-handle{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:5px;color:#8a877e;cursor:grab;user-select:none;touch-action:none;font-size:16px;line-height:1}
+.kanban-column-drag-handle:hover{background:#e5e3dc;color:var(--ink)}
+.kanban-column-drag-handle.dragging{opacity:.4;cursor:grabbing}
 .kanban-column-title{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:5px 6px;border-radius:5px;font-size:13px;font-weight:650;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kanban-column-title:hover{background:#e5e3dc}
 .kanban-count{background:#fff;border-radius:20px;padding:3px 8px;color:#777;font-size:10px}
@@ -495,7 +497,7 @@
 <div id="posts-list-view"><div class="postlist-wrap"><div class="postlist-head"><span>DATA DE PUBLICACIÓ</span><span>HORA</span><span>FORMAT</span><span>PUBLICACIÓ</span><span>IMATGE</span><span>TEXT</span><span>ESTAT</span><span>ACCIONS</span></div><div class="postlist" id="posts"></div></div></div>
 <div id="posts-calendar-view" class="hidden"><div class="planner-toolbar"><div class="planner-period"><h2 id="planner-period-label">Calendari</h2><button type="button" class="btn light small" onclick="goPlannerToday()">Avui</button></div><div class="planner-controls"><div class="planner-mode-switch"><button type="button" id="planner-month-button" class="active" onclick="setPlannerMode('month')">Mes</button><button type="button" id="planner-week-button" onclick="setPlannerMode('week')">Setmana</button></div><button type="button" class="planner-nav" aria-label="Anterior" onclick="shiftPlanner(-1)">‹</button><button type="button" class="planner-nav" aria-label="Següent" onclick="shiftPlanner(1)">›</button></div></div><div id="planner-calendar" class="planner-calendar"></div><div id="planner-unscheduled" class="planner-unscheduled"></div></div>
 </section>
-<section id="view-board" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Private workspace</div><h1>Tauler de l’equip</h1><div class="sub">Un espai privat per organitzar idees, tasques i continguts de l’equip.</div></div><button class="btn" type="button" onclick="openBoardColumn()">＋ Afegir llista</button></div><p class="kanban-help">Arrossega les targetes entre llistes i canvia l’ordre. Pots afegir llistes i canviar-ne el nom en qualsevol moment.</p><div id="kanban-board" class="kanban-board"></div></section>
+<section id="view-board" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Private workspace</div><h1>Tauler de l’equip</h1><div class="sub">Un espai privat per organitzar idees, tasques i continguts de l’equip.</div></div><button class="btn" type="button" onclick="openBoardColumn()">＋ Afegir llista</button></div><p class="kanban-help">Arrossega el tirador ⠿ per reordenar les llistes i mou les targetes entre llistes. Pots afegir llistes i canviar-ne el nom quan vulguis.</p><div id="kanban-board" class="kanban-board"></div></section>
 <section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>Feed IG</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
 <section id="view-stories" class="hidden"><div class="heading"><div><div class="eyebrow">04 / Stories</div><h1>Stories</h1><div class="sub">Puja les imatges que la clienta podrà descarregar i publicar com a Stories.</div></div><div><label class="btn" for="stories-upload-input">＋ Pujar imatges</label><input id="stories-upload-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="uploadStoryImages(this)"></div></div><div class="stories-editor-toolbar"><strong id="stories-editor-count">0 imatges</strong><span class="sub">Les imatges es desen només a Stories i es comparteixen amb la clienta.</span></div><div id="stories-editor-grid" class="stories-editor-grid"></div></section>
 <section id="view-media" class="hidden">
@@ -551,7 +553,7 @@ Object.assign(CA_ES,{
  'Espai de revisió de continguts':'Espacio de revisión de contenidos'
 });
 Object.assign(CA_ES,{
- 'Tauler':'Tablero','Tauler de l’equip':'Tablero del equipo','Un espai privat per organitzar idees, tasques i continguts de l’equip.':'Un espacio privado para organizar ideas, tareas y contenidos del equipo.','Arrossega les targetes entre llistes i canvia l’ordre. Pots afegir llistes i canviar-ne el nom en qualsevol moment.':'Arrastra las tarjetas entre listas y cambia el orden. Puedes añadir listas y cambiarles el nombre en cualquier momento.','Idees, notes i tasques internes. Només visible per les editores.':'Ideas, notas y tareas internas. Solo visible para las editoras.','＋ Nova targeta':'＋ Nueva tarjeta','Arrossega les targetes entre columnes per canviar-ne l’estat. Clica una targeta per editar-ne les notes o la data.':'Arrastra las tarjetas entre columnas para cambiar su estado. Haz clic en una tarjeta para editar sus notas o la fecha.',
+ 'Tauler':'Tablero','Tauler de l’equip':'Tablero del equipo','Un espai privat per organitzar idees, tasques i continguts de l’equip.':'Un espacio privado para organizar ideas, tareas y contenidos del equipo.','Arrossega el tirador ⠿ per reordenar les llistes i mou les targetes entre llistes. Pots afegir llistes i canviar-ne el nom quan vulguis.':'Arrastra el tirador ⠿ para reordenar las listas y mueve las tarjetas entre listas. Puedes añadir listas y cambiarles el nombre cuando quieras.','Idees, notes i tasques internes. Només visible per les editores.':'Ideas, notas y tareas internas. Solo visible para las editoras.','＋ Nova targeta':'＋ Nueva tarjeta','Arrossega les targetes entre columnes per canviar-ne l’estat. Clica una targeta per editar-ne les notes o la data.':'Arrastra las tarjetas entre columnas para cambiar su estado. Haz clic en una tarjeta para editar sus notas o la fecha.',
  'Idees':'Ideas','Per fer':'Por hacer','En curs':'En curso','Fet':'Hecho','Sense targetes':'Sin tarjetas','Responsable':'Responsable','Sense assignar':'Sin asignar','Data límit':'Fecha límite','Categoria':'Categoría','Notes':'Notas','Títol de la targeta':'Título de la tarjeta','Guardar targeta':'Guardar tarjeta','Nova targeta':'Nueva tarjeta','Editar targeta':'Editar tarjeta','Targeta guardada':'Tarjeta guardada','Targeta eliminada':'Tarjeta eliminada','Eliminar targeta?':'¿Eliminar tarjeta?','Afegir llista':'Añadir lista','Afegir una llista':'Añadir una lista','Afegir una targeta':'Añadir una tarjeta','Nom de la llista':'Nombre de la lista','Nova llista':'Nueva lista','Canviar nom de la llista':'Cambiar nombre de la lista','Guardar llista':'Guardar lista','Llista guardada':'Lista guardada','Llista eliminada':'Lista eliminada','Eliminar llista':'Eliminar lista','Canviar el nom de la llista':'Cambiar el nombre de la lista','Títol de la tasca o idea':'Título de la tarea o idea','Llista':'Lista','El tauler ha de tenir almenys una llista.':'El tablero debe tener al menos una lista.','Eliminar aquesta llista? Les targetes passaran a la primera llista restant.':'¿Eliminar esta lista? Las tarjetas pasarán a la primera lista restante.'
 });
 const ES_CA=Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca]));
@@ -1225,7 +1227,8 @@ function renderTaskBoard(){
    '</article>';
   }).join('');
   return '<section class="kanban-column" data-board-column="'+esc(column.id)+'">'+
-   '<div class="kanban-column-head" draggable="true" data-board-column-drag="'+esc(column.id)+'">'+
+   '<div class="kanban-column-head">'+
+    '<span class="kanban-column-drag-handle" draggable="true" data-board-column-drag="'+esc(column.id)+'" title="'+boardText('Arrossega per moure la llista','Arrastra para mover la lista')+'" aria-label="'+boardText('Arrossega per moure la llista','Arrastra para mover la lista')+'">⠿</span>'+
     '<button type="button" class="kanban-column-title" title="'+boardText('Canviar el nom de la llista','Cambiar el nombre de la lista')+'" onclick="openBoardColumn(\''+esc(column.id)+'\')">'+esc(column.title)+'</button>'+
     '<span class="kanban-count">'+items.length+'</span>'+
     '<button type="button" class="kanban-column-delete" title="'+boardText('Eliminar llista','Eliminar lista')+'" aria-label="'+boardText('Eliminar llista','Eliminar lista')+'" onclick="deleteBoardColumn(\''+esc(column.id)+'\')">×</button>'+
@@ -1263,7 +1266,7 @@ function renderTaskBoard(){
   column.addEventListener('drop',event=>{
    column.classList.remove('drop-target');
    const draggedColumn=event.dataTransfer.getData('application/x-board-column');
-   if(draggedColumn){event.preventDefault();event.stopPropagation();moveBoardColumn(draggedColumn,column.dataset.boardColumn);return}
+   if(draggedColumn){event.preventDefault();event.stopPropagation();const rect=column.getBoundingClientRect();moveBoardColumn(draggedColumn,column.dataset.boardColumn,event.clientX<rect.left+rect.width/2);return}
    const draggedCard=event.dataTransfer.getData('application/x-board-card');
    if(draggedCard){event.preventDefault();event.stopPropagation();moveBoardCard(draggedCard,column.dataset.boardColumn,null)}
   });
@@ -1304,12 +1307,14 @@ async function deleteBoardColumn(id){
  try{await persistState();renderTaskBoard();if(boardEditingColumnId===id)closeModal();toast(boardText('Llista eliminada','Lista eliminada'))}
  catch(error){state.boardColumns=previousColumns;state.boardCards=previousCards;renderTaskBoard();toast(boardText('No s’ha pogut eliminar la llista.','No se ha podido eliminar la lista.'))}
 }
-async function moveBoardColumn(id,targetId){
+async function moveBoardColumn(id,targetId,insertBefore=true){
  if(id===targetId)return;
  const columns=activeBoardColumns(),from=columns.findIndex(item=>item.id===id),to=columns.findIndex(item=>item.id===targetId);
  if(from<0||to<0)return;
  const previous=columns.map(item=>({...item}));
- const [moved]=columns.splice(from,1);columns.splice(to,0,moved);columns.forEach((item,index)=>item.position=index);
+ const [moved]=columns.splice(from,1),targetIndex=columns.findIndex(item=>item.id===targetId);
+ if(targetIndex<0)return;
+ columns.splice(targetIndex+(insertBefore?0:1),0,moved);columns.forEach((item,index)=>item.position=index);
  try{await persistState();renderTaskBoard()}
  catch(error){previous.forEach(item=>{const current=state.boardColumns.find(x=>x.id===item.id);if(current)current.position=item.position});renderTaskBoard();toast(boardText('No s’ha pogut reordenar les llistes.','No se han podido reordenar las listas.'))}
 }
