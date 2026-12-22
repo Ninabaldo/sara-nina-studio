@@ -1406,7 +1406,7 @@ function renderShareLink(){
  const box=document.getElementById('sharelinkbox'),url=document.getElementById('shareurl');
  if(box&&url&&token){url.value=clientLink(token);box.classList.remove('hidden')}else if(box)box.classList.add('hidden');
 }
-function clientLink(token){return window.location.origin+window.location.pathname+'?client='+encodeURIComponent(token)}
+function clientLink(token){return 'https://sara-nina-studio.vercel.app/?client='+encodeURIComponent(token)}
 async function publishClientProposal(){
  if(!remoteReady||!currentUser){toast('Cal estar connectada per crear l’enllaç.');return}
  const project=activeProject(),title=(document.getElementById('sharetitle').value||'').trim(),intro=(document.getElementById('shareintro').value||'').trim();
