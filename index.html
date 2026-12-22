@@ -462,9 +462,9 @@ function initLanguage(){
  }
 }
 
+const BOARD_DEFAULT_COLUMNS=[{id:'idea',title:'Idees'},{id:'todo',title:'Per fer'},{id:'doing',title:'En curs'},{id:'done',title:'Fet'}];
 let state=load(), currentFilter='all', editing=null, dragId=null;
 let plannerMode='month', plannerDate=new Date(), postsPanel='list', boardEditingId=null, boardEditingColumnId=null;
-const BOARD_DEFAULT_COLUMNS=[{id:'idea',title:'Idees'},{id:'todo',title:'Per fer'},{id:'doing',title:'En curs'},{id:'done',title:'Fet'}];
 function load(){
  try{let fresh=JSON.parse(localStorage.getItem(KEY));if(fresh)return normalize(fresh);let old=JSON.parse(localStorage.getItem('lamerca_content_studio_v1'));if(old){let migrated=normalize(old);localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}}catch(e){}
  return normalize({notes:[],posts:[],feed:[]});
