@@ -27,8 +27,6 @@
 .feed-help{font-size:11px;color:#777;margin:0 0 12px}
 @media(max-width:700px){.postlist-head,.postrow{grid-template-columns:80px 75px 60px 75px minmax(150px,1fr) 65px minmax(180px,1.5fr) 90px 60px;gap:8px;padding-left:10px;padding-right:10px}}
 
-.authscreen{position:fixed;inset:0;z-index:100;background:#f7f6f2;display:none;align-items:center;justify-content:center;padding:22px}.authcard{width:min(420px,100%);background:#fff;border:1px solid #e9e7e0;border-radius:14px;padding:30px;box-shadow:0 12px 40px #302b2010}.authcard h1{font:30px Georgia,serif;font-weight:400;margin:0 0 8px}.authcard p{color:#777;font-size:13px;margin:0 0 22px}.authcard label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#777;margin:13px 0 6px}.authcard input{width:100%;border:1px solid #e9e7e0;border-radius:7px;padding:12px}.authcard .btn{width:100%;margin-top:14px}.autherror{color:#9a554d;font-size:12px;margin-top:12px;min-height:18px}.cloudstatus{font-size:11px;color:#777}.signout{border:1px solid #d8d5cc;background:transparent;border-radius:7px;padding:7px 10px;font-size:11px;color:#555}
-
 /* Client approval portal */
 .share-linkbox{border-top:1px solid var(--line);padding-top:16px}.share-linkbox>label{display:block;font-size:9px;letter-spacing:.14em;color:#888;margin-bottom:8px}.share-linkrow{display:flex;gap:8px}.share-linkrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:7px;padding:10px;font-size:11px;background:#faf9f6}
 .client-response-badge{display:inline-block;margin-top:5px;border-radius:20px;padding:3px 7px;font-size:9px;background:#f0eee8;color:#605b50;white-space:nowrap}.client-response-badge.modify{background:#f4e4e0;color:#91564c}.client-response-badge.note{background:#e8e5ed;color:#635b74}.client-response-badge.ok{background:#e4ece2;color:#48634a}.client-feedback-comment{margin-top:5px;font-size:10px;color:#666;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:190px}.editor-feedback{border:1px solid var(--line);background:#f7f6f2;border-radius:7px;padding:12px;font-size:12px}.editor-feedback .client-feedback-comment{max-width:none;-webkit-line-clamp:8}
@@ -303,9 +301,9 @@
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
-<div class="authscreen" id="authscreen" style="display:flex"><div class="authcard"><div class="auth-language"><select class="language-select" id="auth-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select></div><div class="brand" style="margin-bottom:24px">SARA &amp; NINA <small>STUDIO</small></div><h1>Espai de treball privat</h1><p>Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.</p><form id="authform"><label>Correu electrònic</label><input id="auth-email" type="email" autocomplete="username" required><label>Contrasenya</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="btn" type="submit">Iniciar sessió</button></form><button class="btn light" id="signup-btn" type="button" style="width:100%;margin-top:9px">Crear compte amb aquest correu</button><div class="autherror" id="autherror"></div><div class="hint">Accés restringit als dos comptes autoritzats.</div></div></div>
-<div class="shell" id="app-shell" style="display:none">
-<header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
+<div id="authscreen" style="display:none"></div>
+<div class="shell" id="app-shell" style="display:block">
+<header class="top"><div class="brand">SARA &amp; NINA <small>STUDIO</small></div><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span></div></header>
 <div class="layout"><aside><p class="workspace">WORKSPACE · MARQUES</p><nav class="nav">
 <button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="board"><span class="ico">▦</span> Tauler</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Galeria</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
@@ -329,9 +327,7 @@
 <script>
 const SUPABASE_URL="https://juchtytiqkrgqqwzuyld.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_-cMQtKo25FGi5Pp-coe38A_vBWuwHAH";
-const EDITOR_EMAILS=["holaninabaldo@gmail.com","hello.sarasoldevila@gmail.com"];
 let supabaseClient=null,currentUser=null,remoteReady=false,remoteChannel=null,remoteFeedbackChannel=null;
-let authHandlingUserId=null,authHandlingPromise=null;
 let clientFeedback=[],clientProposal=null,clientShareToken=null,clientOpenPostId=null;
 const MEDIA_BUCKET="studio-media";
 let mediaItems=[],mediaPickerSelection=new Set(),mediaUploadPending=Promise.resolve();
@@ -576,11 +572,6 @@ async function restoreState(){
  }catch(err){console.error('Error carregant l’espai de treball:',err);toast('No s’ha pogut obrir l’emmagatzematge del navegador.')}
 }
 function setCloudStatus(message){const el=document.getElementById('cloudstatus');if(el)el.textContent=message}
-function showAuth(message=''){
- document.getElementById('app-shell').style.display='none';document.getElementById('authscreen').style.display='flex';
- document.getElementById('autherror').textContent=message;
-}
-async function signOut(){if(supabaseClient)await supabaseClient.auth.signOut();remoteReady=false;currentUser=null;if(remoteChannel)supabaseClient.removeChannel(remoteChannel);if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);showAuth('Has tancat la sessió.')}
 async function loadCloudWorkspace(){
  setCloudStatus('Sincronitzant…');
  const {data,error}=await supabaseClient.from('studio_workspace').select('data').eq('id','main').maybeSingle();
@@ -631,108 +622,28 @@ async function loadCloudWorkspace(){
  if(remoteFeedbackChannel)supabaseClient.removeChannel(remoteFeedbackChannel);
  remoteFeedbackChannel=supabaseClient.channel('studio-client-feedback-live').on('postgres_changes',{event:'*',schema:'public',table:'studio_client_snapshot'},async()=>{await loadClientFeedback()}).subscribe();
 }
-async function onAuthenticated(user){
- const email=(user.email||'').toLowerCase();
- if(!EDITOR_EMAILS.includes(email)){
-  await supabaseClient.auth.signOut();
-  showAuth('Aquest correu no té permisos d’edició.');
-  return;
- }
- if(currentUser?.id===user.id&&remoteReady){
-  document.getElementById('authscreen').style.display='none';
-  document.getElementById('app-shell').style.display='block';
-  document.getElementById('signed-email').textContent=email;
-  return;
- }
- if(authHandlingUserId===user.id&&authHandlingPromise)return authHandlingPromise;
- authHandlingUserId=user.id;
- authHandlingPromise=(async()=>{
-  currentUser=user;
-  document.getElementById('authscreen').style.display='none';
-  document.getElementById('app-shell').style.display='block';
-  document.getElementById('signed-email').textContent=email;
-  try{
-   await loadCloudWorkspace();
-  }catch(err){
-   console.error(err);
-   remoteReady=false;
-   setCloudStatus('Error de sincronització');
-   toast('No s’ha pogut connectar amb el núvol: '+(err.message||'comprova Supabase'));
-  }
- })();
- try{await authHandlingPromise}
- finally{authHandlingUserId=null;authHandlingPromise=null}
-}
 async function initCloud(){
  const clientToken=new URLSearchParams(window.location.search).get('client');
  if(clientToken){await initClientView(clientToken);return}
  await restoreState();
+ const app=document.getElementById('app-shell');
+ if(app)app.style.display='block';
  if(!window.supabase?.createClient){
-  showAuth('No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.');
+  setCloudStatus('Sense connexió al núvol');
+  toast('No s’ha pogut carregar el servei del núvol. Les dades locals continuen disponibles.');
   return;
  }
- // Keep each browser signed in using Supabase's persistent local storage.
- // No password is stored by the application.
- supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
-  auth:{
-   persistSession:true,
-   autoRefreshToken:true,
-   detectSessionInUrl:true,
-   storage:window.localStorage
-  }
- });
- supabaseClient.auth.onAuthStateChange((event,session)=>{
-  if(session){
-   void onAuthenticated(session.user);
-  }else if(event==='SIGNED_OUT'){
-   remoteReady=false;
-   currentUser=null;
-   authHandlingUserId=null;
-   authHandlingPromise=null;
-   showAuth();
-  }
- });
- const {data,error}=await supabaseClient.auth.getSession();
- if(error){
-  console.error('No s’ha pogut recuperar la sessió desada:',error);
-  showAuth('No s’ha pogut recuperar la sessió desada. Torna a iniciar sessió.');
- }else if(data.session){
-  await onAuthenticated(data.session.user);
- }else{
-  showAuth();
+ // Espai temporalment obert: totes les operacions es fan amb el rol anon de Supabase.
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ currentUser={id:'public-browser',email:''};
+ try{
+  await loadCloudWorkspace();
+ }catch(err){
+  console.error(err);
+  remoteReady=false;
+  setCloudStatus('Error de sincronització');
+  toast('No s’ha pogut connectar amb el núvol: '+(err.message||'comprova Supabase'));
  }
- document.getElementById('authform').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const email=document.getElementById('auth-email').value.trim().toLowerCase();
-  const password=document.getElementById('auth-password').value;
-  if(!EDITOR_EMAILS.includes(email)){
-   document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';
-   return;
-  }
-  const submitButton=document.querySelector('#authform button[type="submit"]');
-  const originalLabel=submitButton.textContent;
-  submitButton.disabled=true;
-  submitButton.textContent='Connectant…';
-  document.getElementById('autherror').textContent='';
-  const {error:signInError}=await supabaseClient.auth.signInWithPassword({email,password});
-  if(signInError)document.getElementById('autherror').textContent=signInError.message;
-  submitButton.disabled=false;
-  submitButton.textContent=originalLabel;
- });
- document.getElementById('signup-btn').addEventListener('click',async()=>{
-  const email=document.getElementById('auth-email').value.trim().toLowerCase();
-  const password=document.getElementById('auth-password').value;
-  if(!EDITOR_EMAILS.includes(email)){
-   document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';
-   return;
-  }
-  if(password.length<6){
-   document.getElementById('autherror').textContent='La contrasenya ha de tenir almenys 6 caràcters.';
-   return;
-  }
-  const {error:signUpError}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
-  document.getElementById('autherror').textContent=signUpError?signUpError.message:'Compte creat. Revisa el correu i obre l’enllaç de confirmació. Tornaràs a aquesta aplicació.';
- });
 }
 function save(){
  state.feed=state.posts.filter(p=>!p.archived).map(p=>p.id);
@@ -771,7 +682,7 @@ function renderMediaGrid(){
  el.querySelectorAll('[data-download]').forEach(button=>button.addEventListener('click',()=>downloadMedia(button.dataset.download)));el.querySelectorAll('[data-delete]').forEach(button=>button.addEventListener('click',()=>deleteMedia(button.dataset.delete)));
 }
 async function uploadMediaFiles(files,{silent=false}={}){
- if(!supabaseClient||!currentUser||!remoteReady)throw new Error('Cal iniciar sessió per pujar imatges.');const chosen=[...files];if(!chosen.length)return [];
+ if(!supabaseClient||!remoteReady)throw new Error('La galeria encara no està connectada al núvol.');const chosen=[...files];if(!chosen.length)return [];
  const status=document.getElementById('media-upload-status'),uploaded=[];
  for(let i=0;i<chosen.length;i++){const file=chosen[i];if(!['image/jpeg','image/png','image/webp','image/gif','image/avif'].includes(file.type))throw new Error('Format no admès: '+file.name);if(file.size>25*1024*1024)throw new Error(file.name+' supera el límit de 25 MB.');const fileName=safeMediaFileName(file.name),path=state.activeProjectId+'/'+Date.now()+'-'+uid()+'-'+fileName;if(status&&!silent)status.textContent='Pujant '+(i+1)+' de '+chosen.length+': '+file.name;const {error:uploadError}=await supabaseClient.storage.from(MEDIA_BUCKET).upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});if(uploadError)throw uploadError;try{uploaded.push(await registerMediaObject(path,fileName,file.type,file.size,state.activeProjectId))}catch(err){await supabaseClient.storage.from(MEDIA_BUCKET).remove([path]);throw err}}
  if(!silent){if(status)status.textContent=uploaded.length+' imatge(s) pujades correctament.';toast(uploaded.length+' imatge(s) pujades correctament.')}if(!document.getElementById('view-media')?.classList.contains('hidden')){mediaItems=[...uploaded,...mediaItems.filter(old=>!uploaded.some(item=>item.id===old.id))];renderMediaGrid()}return uploaded;
@@ -1218,7 +1129,7 @@ function renderShareLink(){
 }
 function clientLink(token){return window.location.origin+window.location.pathname+'?client='+encodeURIComponent(token)}
 async function publishClientProposal(){
- if(!remoteReady||!currentUser){toast('Cal estar connectada per crear l’enllaç.');return}
+ if(!remoteReady||!supabaseClient){toast('No hi ha connexió amb el núvol per crear l’enllaç.');return}
  const project=activeProject(),title=(document.getElementById('sharetitle').value||'').trim(),intro=(document.getElementById('shareintro').value||'').trim();
  if(!activePosts().some(p=>!p.archived)){toast('Afegeix almenys una publicació abans de compartir.');return}
  state.clientShareTokens=state.clientShareTokens||{};state.clientShareMeta=state.clientShareMeta||{};
@@ -1239,7 +1150,7 @@ async function copyShareLink(){
 function openShareLink(){const value=document.getElementById('shareurl')?.value;if(value)window.open(value,'_blank','noopener')}
 async function initClientView(token){
  const shell=document.getElementById('client-shell');
- document.getElementById('authscreen').style.display='none';document.getElementById('app-shell').style.display='none';shell.style.display='block';
+ document.getElementById('app-shell').style.display='none';shell.style.display='block';
  shell.innerHTML='<div class="public-notfound"><h1>'+clientText('Carregant proposta…','Cargando propuesta…')+'</h1></div>';
  if(!window.supabase?.createClient){shell.innerHTML='<div class="public-notfound"><h1>'+clientText('No s’ha pogut carregar','No se ha podido cargar')+'</h1><p>'+clientText('Comproveu la connexió i torneu a obrir l’enllaç.','Comprueba la conexión y vuelve a abrir el enlace.')+'</p></div>';return}
  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);clientShareToken=token;
