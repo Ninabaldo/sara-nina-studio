@@ -463,6 +463,15 @@
  .public-detail-copy{padding-right:13px;padding-left:13px}
  .public-actions button{flex-basis:100%}
 }
+@media(max-width:560px){
+ .public-header{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+ .public-brand-block{flex:0 1 auto;min-width:0}
+ .studio-logo-public{width:clamp(108px,38vw,142px)}
+ .public-brand-caption{font-size:7px;letter-spacing:.14em}
+ .public-header-actions{width:auto;flex:0 0 auto;justify-content:flex-end;gap:0}
+ .public-language-picker{gap:4px;padding:6px 8px}
+ .public-language-picker span{font-size:8px}
+}
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
