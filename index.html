@@ -1508,9 +1508,10 @@ function renderShareLink(){
  if(title&&document.activeElement!==title)title.value=meta.title||('Proposta de contingut · '+activeProject().name);
  if(intro&&document.activeElement!==intro)intro.value=meta.intro||"Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.";
  const box=document.getElementById('sharelinkbox'),url=document.getElementById('shareurl');
- if(box&&url&&token){url.value=meta.shortUrl||clientLink(token);box.classList.remove('hidden')}else if(box)box.classList.add('hidden');
+ if(box&&url&&token){url.value=meta.shortUrlBase===CLIENT_PORTAL_ORIGIN&&meta.shortUrl?meta.shortUrl:clientLink(token);box.classList.remove('hidden')}else if(box)box.classList.add('hidden');
 }
-function clientLink(token){return 'https://sara-nina-studio.vercel.app/?c='+encodeURIComponent(token)}
+const CLIENT_PORTAL_ORIGIN='https://sara-nina-studio.nbaldorousseau.workers.dev';
+function clientLink(token){return CLIENT_PORTAL_ORIGIN+'/?c='+encodeURIComponent(token)}
 function shortenClientLink(longUrl,token){
  return new Promise((resolve,reject)=>{
   const base=String(token||'').replace(/[^a-z0-9]/gi,'').slice(0,8).toUpperCase()||'STUDIO';
@@ -1543,13 +1544,14 @@ async function publishClientProposal(){
  const previousToken=state.clientShareTokens[project.id];
  if(!previousToken||previousToken.length>24)state.clientShareTokens[project.id]=randomShareToken();
  const token=state.clientShareTokens[project.id],previousMeta=state.clientShareMeta[project.id]||{};
- state.clientShareMeta[project.id]={...previousMeta,title:title||('Proposta de contingut · '+project.name),intro,shortUrl:previousToken===token?(previousMeta.shortUrl||''):''};
+ state.clientShareMeta[project.id]={...previousMeta,title:title||('Proposta de contingut · '+project.name),intro,shortUrl:previousToken===token&&previousMeta.shortUrlBase===CLIENT_PORTAL_ORIGIN?(previousMeta.shortUrl||''):'',shortUrlBase:previousToken===token&&previousMeta.shortUrlBase===CLIENT_PORTAL_ORIGIN?CLIENT_PORTAL_ORIGIN:''};
  try{
   await persistState();
   const {data,error}=await supabaseClient.from('studio_client_snapshot').select('data').eq('id',project.id).maybeSingle();
   if(error)throw error;if(data?.data?.shareToken!==token)throw new Error('No s’ha pogut publicar la proposta.');
   if(!state.clientShareMeta[project.id].shortUrl){
    state.clientShareMeta[project.id].shortUrl=await shortenClientLink(clientLink(token),token);
+   state.clientShareMeta[project.id].shortUrlBase=CLIENT_PORTAL_ORIGIN;
    await persistState();
   }
   renderShareLink();toast('Enllaç curt de SAGUIR actualitzat.');
