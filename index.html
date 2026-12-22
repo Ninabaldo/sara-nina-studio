@@ -1518,7 +1518,7 @@ function shortenClientLink(longUrl,token){
   let attempt=0;
   const request=()=>{
    const suffix=attempt?('_'+Math.random().toString(36).slice(2,7).toUpperCase()):'';
-   const alias=('SAGUIR_'+base+suffix).slice(0,30);
+   const alias=('SAGUIR_'+base+'_CF'+suffix).slice(0,30);
    const callback='__snShort_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);
    const script=document.createElement('script');let timeout;
    const cleanup=()=>{clearTimeout(timeout);delete window[callback];script.remove()};
