@@ -660,8 +660,8 @@ async function syncPublishedClientProposals(){
  }
 }
 function randomShareToken(){
- if(window.crypto?.randomUUID)return window.crypto.randomUUID()+window.crypto.randomUUID();
- const bytes=new Uint8Array(48);window.crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ const bytes=new Uint8Array(16);window.crypto.getRandomValues(bytes);
+ return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 
 function renderProjectControls(){const select=document.getElementById('project-select');if(!select)return;select.innerHTML=state.projects.map(p=>`<option value="${esc(p.id)}" ${p.id===state.activeProjectId?'selected':''}>${esc(p.name)}</option>`).join('')}
@@ -864,7 +864,8 @@ function wireAuthHandlers(){
 }
 async function initCloud(){
  wireAuthHandlers();
- const clientToken=new URLSearchParams(window.location.search).get('client');
+ const clientParams=new URLSearchParams(window.location.search);
+ const clientToken=clientParams.get('c')||clientParams.get('client');
  if(clientToken){await initClientView(clientToken);return}
  await restoreState();
  if(!window.supabase?.createClient){
@@ -1406,13 +1407,13 @@ function renderShareLink(){
  const box=document.getElementById('sharelinkbox'),url=document.getElementById('shareurl');
  if(box&&url&&token){url.value=clientLink(token);box.classList.remove('hidden')}else if(box)box.classList.add('hidden');
 }
-function clientLink(token){return 'https://sara-nina-studio.vercel.app/?client='+encodeURIComponent(token)}
+function clientLink(token){return 'https://sara-nina-studio.vercel.app/?c='+encodeURIComponent(token)}
 async function publishClientProposal(){
  if(!remoteReady||!currentUser){toast('Cal estar connectada per crear l’enllaç.');return}
  const project=activeProject(),title=(document.getElementById('sharetitle').value||'').trim(),intro=(document.getElementById('shareintro').value||'').trim();
  if(!activePosts().some(p=>!p.archived)){toast('Afegeix almenys una publicació abans de compartir.');return}
  state.clientShareTokens=state.clientShareTokens||{};state.clientShareMeta=state.clientShareMeta||{};
- state.clientShareTokens[project.id]=state.clientShareTokens[project.id]||randomShareToken();
+ if(!state.clientShareTokens[project.id]||state.clientShareTokens[project.id].length>24)state.clientShareTokens[project.id]=randomShareToken();
  state.clientShareMeta[project.id]={title:title||('Proposta de contingut · '+project.name),intro};
  try{
   await persistState();
