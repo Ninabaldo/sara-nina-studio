@@ -1358,7 +1358,7 @@ async function downloadPublicImage(button){
 function clientImageFilename(post,index,src){
  const base=String(post.title||'imatge').trim().replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'imatge';
  let extension='jpg';
- try{const match=new URL(src,location.href).pathname.match(/\\.(png|jpe?g|webp|gif|avif)$/i);if(match)extension=match[1].toLowerCase().replace('jpeg','jpg')}catch(e){}
+ try{const ext=new URL(src,location.href).pathname.split('.').pop().toLowerCase();if(['png','jpg','jpeg','webp','gif','avif'].includes(ext))extension=ext.replace('jpeg','jpg')}catch(e){}
  return base+'-'+(index+1)+'.'+extension;
 }
 function publicCarouselMarkup(post){
