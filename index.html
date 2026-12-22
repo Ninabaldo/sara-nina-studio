@@ -410,6 +410,59 @@
 
 /* Client Reel detail uses the reviewed preparation copy. */
 .public-detail-reel-instructions{margin:12px 0}.public-detail-reel-label{font-size:9px;letter-spacing:.13em;color:#9a927f;font-weight:650}
+
+/* Client preview mobile layout */
+@media(max-width:560px){
+ .public-shell{width:100%;padding:16px 12px 38px}
+ .public-header{gap:10px;padding-bottom:14px}
+ .public-header-actions{width:100%;justify-content:space-between;gap:8px}
+ .public-language-picker{min-height:40px;padding:7px 10px}
+ .public-hero{padding:22px 0 18px}
+ .public-hero-kicker{font-size:8px;line-height:1.5;letter-spacing:.13em}
+ .public-title{font-size:clamp(26px,8vw,32px);line-height:1.12;overflow-wrap:anywhere}
+ .public-intro{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+ .public-tabs{gap:6px;margin-bottom:16px;padding-bottom:10px}
+ .public-tabs button{min-height:40px;padding:9px 13px;font-size:12px}
+ .public-feed-toolbar{align-items:center;margin-bottom:10px}
+ .public-feed-heading{font-size:18px}
+ .public-feed-count{font-size:10px;white-space:nowrap}
+ .public-feed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:none}
+ .public-grid-tile{border-radius:4px}
+ .public-grid-format,.public-grid-stack{top:6px;padding:4px 5px;font-size:9px}
+ .public-grid-date{left:5px;bottom:5px;max-width:calc(100% - 10px);gap:2px;padding:5px 6px;border-radius:4px}
+ .public-grid-date strong{font-size:9px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+ .public-grid-date small{font-size:8px}
+ .public-post-modal{align-items:flex-end;padding:0}
+ .public-post-dialog{width:100%;height:min(96dvh,820px);max-height:96vh;max-height:96dvh;border-radius:14px 14px 0 0}
+ .public-post-close{position:sticky;top:8px;margin:8px 8px -42px 0}
+ .public-detail-layout{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;min-height:0;overflow:visible}
+ .public-detail-media{max-height:30dvh;min-height:0;padding:8px;overflow:hidden}
+ .public-carousel-stage,.public-carousel-single{max-height:27dvh;min-height:0}
+ .public-carousel-image-button,.public-carousel-image-button img{max-height:27dvh}
+ .public-detail-copy{max-height:none;overflow:visible;padding:14px 16px 24px}
+ .public-detail-topline{align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+ .public-detail-content-title{font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+ .public-detail-schedule{margin:8px 0 12px}
+ .public-detail-copy .public-response{margin-top:14px;padding-top:12px}
+ .public-detail-copy .public-response textarea{min-height:82px;font-size:16px}
+ .public-actions{gap:7px}
+ .public-actions button{min-height:40px;flex:1 1 auto;font-size:11px}
+ .public-reels-heading h2{font-size:22px}
+ .public-reel-card{padding:14px}
+ .public-reel-card-head{gap:7px}
+ .public-reel-date{margin-left:0;flex:1 0 100%;font-size:10px}
+ .public-reel-card h2{font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+ .public-reel-copy{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+ .public-footer{font-size:8px;line-height:1.6;letter-spacing:.1em}
+}
+@media(max-width:360px){
+ .public-shell{padding-right:9px;padding-left:9px}
+ .public-feed-grid{gap:5px}
+ .public-grid-date{left:4px;bottom:4px;padding:4px 5px}
+ .public-grid-date strong{font-size:8px}
+ .public-detail-copy{padding-right:13px;padding-left:13px}
+ .public-actions button{flex-basis:100%}
+}
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
