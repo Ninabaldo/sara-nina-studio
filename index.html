@@ -359,7 +359,7 @@
 .public-reel-copy.is-empty{min-height:140px;display:flex;align-items:center;padding:18px;border:1px dashed #dedbd2;border-radius:7px;background:#faf9f6;color:#9a978e;font-style:italic}
 @media(max-width:760px){
  .public-detail-layout{grid-template-columns:minmax(0,1fr);max-height:calc(94vh - 16px);overflow-y:auto}
- .public-detail-media{max-height:32vh;min-height:0;overflow:hidden;padding:8px;display:block}
+ .public-detail-media{max-height:46vh;min-height:0;overflow:hidden;padding:8px;display:block}
  .public-carousel-stage,.public-carousel-single{min-height:0;max-height:29vh}
  .public-carousel-stage img,.public-carousel-single img{width:100%;height:auto;max-height:29vh;aspect-ratio:auto;object-fit:contain}
  .public-carousel-controls{gap:10px;margin-top:5px}
@@ -379,15 +379,15 @@
 .public-detail-media{display:flex;align-items:center;justify-content:center;overflow:hidden;padding:18px}
 .public-carousel,.public-carousel-single{width:100%;min-width:0}
 .public-carousel-stage,.public-carousel-single{min-height:0;max-height:44vh}
-.public-carousel-image-button{display:block;width:100%;max-height:44vh;padding:0;border:0;border-radius:6px;background:transparent;cursor:pointer;overflow:hidden}
-.public-carousel-image-button img{display:block;width:100%;height:auto;max-height:44vh;aspect-ratio:auto;object-fit:contain}
+.public-carousel-image-wrap{position:relative;display:grid;place-items:center;width:100%;max-height:62vh;overflow:hidden;border-radius:6px;background:#f0eee8}
+.public-carousel-image-wrap img{display:block;width:100%;height:auto;max-height:62vh;aspect-ratio:auto;object-fit:contain}
 .public-detail-copy{max-height:90vh;padding:30px 28px 26px;overflow-y:auto}
 .public-detail-content-title{font-size:27px}
 @media(max-width:760px){
  .public-detail-layout{grid-template-columns:minmax(0,1fr);max-height:94vh;overflow-y:auto}
- .public-detail-media{max-height:29vh;min-height:0;padding:8px;overflow:hidden}
+ .public-detail-media{max-height:46dvh;min-height:0;padding:8px;overflow:hidden}
  .public-carousel-stage,.public-carousel-single{max-height:27vh}
- .public-carousel-image-button,.public-carousel-image-button img{max-height:27vh}
+ .public-carousel-image-wrap,.public-carousel-image-wrap img{max-height:42dvh}
  .public-detail-copy{max-height:none;padding:16px 18px 22px;overflow:visible}
 }
 
@@ -402,8 +402,8 @@
 
 /* Client feed: open the post first; downloads live inside the detail. */
 .public-grid-tile{cursor:pointer}
-.public-carousel-image-button{position:relative}
-.public-image-download-hint{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:6px;background:#282722df;color:#fff;font-size:10px;line-height:1}
+.public-carousel-image-wrap{position:relative}
+.public-image-download-hint{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:9px 12px;border:0;border-radius:6px;background:#282722df;color:#fff;font:600 11px Inter,sans-serif;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0002}
 
 /* Header dropdown spacing */
 .top .project-switcher select,.top .language-select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23292923%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:13px;cursor:pointer}
@@ -439,7 +439,7 @@
  .public-detail-layout{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;min-height:0;overflow:visible}
  .public-detail-media{max-height:30dvh;min-height:0;padding:8px;overflow:hidden}
  .public-carousel-stage,.public-carousel-single{max-height:27dvh;min-height:0}
- .public-carousel-image-button,.public-carousel-image-button img{max-height:27dvh}
+ .public-carousel-image-wrap,.public-carousel-image-wrap img{max-height:42dvh}
  .public-detail-copy{max-height:none;overflow:visible;padding:14px 16px 24px}
  .public-detail-topline{align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
  .public-detail-content-title{font-size:22px;line-height:1.2;overflow-wrap:anywhere}
@@ -1671,7 +1671,7 @@ function publicCarouselMarkup(post){
  const isCarousel=post.type==='Carrusel'&&images.length>1;
  const index=isCarousel?Math.max(0,Math.min(clientCarouselIndex,images.length-1)):0;
  const src=images[index],filename=clientImageFilename(post,index,src);
- const image='<button type="button" class="public-carousel-image-button" data-client-download-image data-image-src="'+esc(src)+'" data-image-filename="'+esc(filename)+'" aria-label="'+clientText('Desar al mòbil','Guardar en el móvil')+'"><img src="'+esc(src)+'" alt="'+esc(post.title||clientText('Imatge','Imagen'))+'"><span class="public-image-download-hint">↓ '+clientText('Desar al mòbil','Guardar en el móvil')+'</span></button>';
+ const image='<div class="public-carousel-image-wrap"><img src="'+esc(src)+'" alt="'+esc(post.title||clientText('Imatge','Imagen'))+'"><button type="button" class="public-image-download-hint" data-client-download-image data-image-src="'+esc(src)+'" data-image-filename="'+esc(filename)+'" aria-label="'+clientText('Desar al mòbil','Guardar en el móvil')+'">↓ '+clientText('Desar al mòbil','Guardar en el móvil')+'</button></div>';
  if(!isCarousel)return '<div class="public-carousel-single">'+image+'</div>';
  const dots=images.map((_,i)=>'<button type="button" class="public-carousel-dot '+(i===index?'active':'')+'" data-client-carousel-index="'+i+'" aria-label="'+clientText('Imatge','Imagen')+' '+(i+1)+'"></button>').join('');
  return '<div class="public-carousel" data-carousel-post="'+esc(post.id)+'"><div class="public-carousel-stage">'+image+'<span class="public-carousel-count">'+(index+1)+' / '+images.length+'</span></div><div class="public-carousel-controls"><button type="button" class="public-carousel-arrow" data-client-carousel-step="-1" '+(index===0?'disabled':'')+' aria-label="'+clientText('Imatge anterior','Imagen anterior')+'">‹</button><div class="public-carousel-dots">'+dots+'</div><button type="button" class="public-carousel-arrow" data-client-carousel-step="1" '+(index===images.length-1?'disabled':'')+' aria-label="'+clientText('Imatge següent','Imagen siguiente')+'">›</button></div></div>';
