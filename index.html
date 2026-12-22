@@ -653,7 +653,7 @@ async function syncPublishedClientProposals(){
   const namesByUrl=new Map((mediaRows||[]).map(item=>[mediaPublicUrl(item.storage_path),item.file_name]));
   posts=posts.map(post=>({...post,imageNames:(post.images|| (post.image?[post.image]:[])).map(src=>namesByUrl.get(src)||'')}));
   const proposal={shareToken:token,title:meta.title||('Proposta de contingut · '+(project?.name||'')),
-   intro:meta.intro||'Hem preparat aquesta selecció de continguts perquè la pugueu revisar.',
+   intro:meta.intro||'Hem preparat aquesta selecció de continguts perquè la pugueu revisar.',shortUrl:meta.shortUrl||'',
    projectName:project?.name||'',updatedAt:new Date().toISOString(),posts,feedback:existing?.data?.feedback||[]};
   const {error}=await supabaseClient.from('studio_client_snapshot').upsert({id:projectId,data:proposal},{onConflict:'id'});
   if(error)throw error;
@@ -1405,22 +1405,52 @@ function renderShareLink(){
  if(title&&document.activeElement!==title)title.value=meta.title||('Proposta de contingut · '+activeProject().name);
  if(intro&&document.activeElement!==intro)intro.value=meta.intro||"Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.";
  const box=document.getElementById('sharelinkbox'),url=document.getElementById('shareurl');
- if(box&&url&&token){url.value=clientLink(token);box.classList.remove('hidden')}else if(box)box.classList.add('hidden');
+ if(box&&url&&token){url.value=meta.shortUrl||clientLink(token);box.classList.remove('hidden')}else if(box)box.classList.add('hidden');
 }
 function clientLink(token){return 'https://sara-nina-studio.vercel.app/?c='+encodeURIComponent(token)}
+function shortenClientLink(longUrl,token){
+ return new Promise((resolve,reject)=>{
+  const base=String(token||'').replace(/[^a-z0-9]/gi,'').slice(0,8).toUpperCase()||'STUDIO';
+  let attempt=0;
+  const request=()=>{
+   const suffix=attempt?('_'+Math.random().toString(36).slice(2,7).toUpperCase()):'';
+   const alias=('SAGUIR_'+base+suffix).slice(0,30);
+   const callback='__snShort_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);
+   const script=document.createElement('script');let timeout;
+   const cleanup=()=>{clearTimeout(timeout);delete window[callback];script.remove()};
+   window[callback]=result=>{
+    cleanup();
+    if(result?.shorturl){resolve(result.shorturl);return}
+    if(result?.errorcode===2&&attempt<4){attempt++;request();return}
+    reject(new Error(result?.errormessage||'El servei d’enllaços curts no ha pogut crear l’adreça.'));
+   };
+   script.onerror=()=>{cleanup();reject(new Error('No s’ha pogut connectar amb is.gd.'))};
+   timeout=setTimeout(()=>{cleanup();reject(new Error('El servei d’enllaços curts ha trigat massa.'))},12000);
+   script.src='https://is.gd/create.php?format=json&callback='+encodeURIComponent(callback)+'&url='+encodeURIComponent(longUrl)+'&shorturl='+encodeURIComponent(alias);
+   document.head.appendChild(script);
+  };
+  request();
+ });
+}
 async function publishClientProposal(){
  if(!remoteReady||!currentUser){toast('Cal estar connectada per crear l’enllaç.');return}
  const project=activeProject(),title=(document.getElementById('sharetitle').value||'').trim(),intro=(document.getElementById('shareintro').value||'').trim();
  if(!activePosts().some(p=>!p.archived)){toast('Afegeix almenys una publicació abans de compartir.');return}
  state.clientShareTokens=state.clientShareTokens||{};state.clientShareMeta=state.clientShareMeta||{};
- if(!state.clientShareTokens[project.id]||state.clientShareTokens[project.id].length>24)state.clientShareTokens[project.id]=randomShareToken();
- state.clientShareMeta[project.id]={title:title||('Proposta de contingut · '+project.name),intro};
+ const previousToken=state.clientShareTokens[project.id];
+ if(!previousToken||previousToken.length>24)state.clientShareTokens[project.id]=randomShareToken();
+ const token=state.clientShareTokens[project.id],previousMeta=state.clientShareMeta[project.id]||{};
+ state.clientShareMeta[project.id]={...previousMeta,title:title||('Proposta de contingut · '+project.name),intro,shortUrl:previousToken===token?(previousMeta.shortUrl||''):''};
  try{
   await persistState();
   const {data,error}=await supabaseClient.from('studio_client_snapshot').select('data').eq('id',project.id).maybeSingle();
-  if(error)throw error;if(!data?.data?.shareToken)throw new Error('No s’ha pogut publicar la proposta.');
-  renderShareLink();toast('Enllaç de revisió actualitzat.');
- }catch(err){console.error(err);toast(err.message||'No s’ha pogut crear l’enllaç.')}
+  if(error)throw error;if(data?.data?.shareToken!==token)throw new Error('No s’ha pogut publicar la proposta.');
+  if(!state.clientShareMeta[project.id].shortUrl){
+   state.clientShareMeta[project.id].shortUrl=await shortenClientLink(clientLink(token),token);
+   await persistState();
+  }
+  renderShareLink();toast('Enllaç curt de SAGUIR actualitzat.');
+ }catch(err){console.error(err);renderShareLink();toast(err.message||'No s’ha pogut crear l’enllaç.')}
 }
 async function copyShareLink(){
  const value=document.getElementById('shareurl')?.value;if(!value)return;
