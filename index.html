@@ -482,6 +482,15 @@
 @media(max-width:560px){.stories-editor-toolbar{align-items:flex-start;flex-direction:column}.stories-editor-grid,.public-stories-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.public-stories-heading h2{font-size:22px}.stories-editor-card-foot,.public-story-foot{padding:8px}.public-story-foot .btn{width:100%;justify-content:center}}
 @media(max-width:560px){.public-shell{padding-left:16px;padding-right:16px}.public-detail-copy{padding-left:16px;padding-right:16px}}
 @media(max-width:360px){.public-shell{padding-left:12px;padding-right:12px}.public-detail-copy{padding-left:14px;padding-right:14px}}
+
+/* Keep the editor header anchored when views change their scroll height. */
+html{scrollbar-gutter:stable}
+.top{box-sizing:border-box}
+.project-switcher select{width:180px;flex:0 0 180px}
+.main>section:not(.hidden){animation:editor-view-enter .18s ease-out both}
+@keyframes editor-view-enter{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.project-switcher select{width:150px;flex-basis:150px}}
+@media(prefers-reduced-motion:reduce){.main>section:not(.hidden){animation:none}}
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
