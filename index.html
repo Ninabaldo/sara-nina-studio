@@ -438,9 +438,9 @@
  .public-post-dialog{width:100%;height:min(96dvh,820px);max-height:96vh;max-height:96dvh;border-radius:14px 14px 0 0}
  .public-post-close{position:sticky;top:8px;margin:8px 8px -42px 0}
  .public-detail-layout{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;min-height:0;overflow:visible}
- .public-detail-media{max-height:30dvh;min-height:0;padding:8px;overflow:hidden}
- .public-carousel-stage,.public-carousel-single{max-height:27dvh;min-height:0}
- .public-carousel-image-wrap,.public-carousel-image-wrap img{max-height:42dvh}
+ .public-detail-media{max-height:50dvh;min-height:44dvh;padding:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+ .public-carousel-stage,.public-carousel-single{max-height:48dvh;min-height:0}
+ .public-carousel-image-wrap,.public-carousel-image-wrap img{max-height:48dvh}
  .public-detail-copy{max-height:none;overflow:visible;padding:14px 16px 24px}
  .public-detail-topline{align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
  .public-detail-content-title{font-size:22px;line-height:1.2;overflow-wrap:anywhere}
@@ -1738,7 +1738,15 @@ function bindClientPortalEvents(shell){
  if(!shell.dataset.clientPreviewEventsBound){
   shell.addEventListener('click',event=>{
    const download=event.target.closest('[data-client-download-image]');
-   if(download){event.preventDefault();event.stopPropagation();downloadClientImage(download);return}
+   if(download){
+    event.preventDefault();event.stopPropagation();
+    if(download.closest('#public-detail-media')&&!download.closest('[data-client-image-preview]')){
+     const src=download.dataset.imageSrc,filename=download.dataset.imageFilename||'imatge.jpg',image=download.closest('.public-carousel-image-wrap')?.querySelector('img');
+     openClientImagePreview(shell,src,filename,image?.alt||'');
+     const previewSave=shell.querySelector('[data-client-image-preview] [data-client-download-image]');if(previewSave)downloadClientImage(previewSave);
+    }else downloadClientImage(download);
+    return
+   }
    const closePreview=event.target.closest('[data-close-image-preview]'),previewBackdrop=event.target.closest('[data-client-image-preview]');
    if(closePreview||event.target===previewBackdrop){closeClientImagePreview(shell);return}
    const previewImage=event.target.closest('[data-client-preview-image]');
