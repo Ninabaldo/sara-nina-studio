@@ -830,12 +830,9 @@ function publicationDateInfo(value,language=currentLanguage){
  const exact=target.toLocaleDateString(locale,{day:'2-digit',month:'2-digit',year:'numeric'});
  let label=exact;
  if(delta===0)label=language==='es'?'Hoy':'Avui';
- else if(delta===1)label=language==='es'?'Mañana':'Demà';
- else if(delta>1&&(((now.getDay()+6)%7)+delta)<7){
+ else if(delta>=1&&delta<=6){
   const weekday=target.toLocaleDateString(locale,{weekday:'long'});
-  label=language==='es'?'El '+weekday:weekday.charAt(0).toUpperCase()+weekday.slice(1);
- }else if(delta>1){
-  label=target.toLocaleDateString(locale,{weekday:'short',day:'numeric',month:'short'});
+  label=language==='es'?weekday:weekday.charAt(0).toUpperCase()+weekday.slice(1);
  }
  return {label,exact};
 }
@@ -1164,7 +1161,7 @@ function openPost(id){
  <div class="field full"><label>${p.type==='Carrusel'?'Imatges del carrusel':'Imatge principal'} · Galeria o ordinador</label><div class="post-media-actions"><button type="button" class="btn light small" onclick="openMediaPicker()">Seleccionar des de la galeria</button><label class="btn light small" for="post-local-images">Pujar des de l’ordinador</label><input id="post-local-images" type="file" name="images" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="previewGallery(this)"></div><div class="hint">La primera imatge és la portada. Pots barrejar imatges de la galeria i del teu ordinador, i reordenar-les amb les fletxes.</div></div>
  <div class="field full"><div id="postgallery" class="gallery">${gallery}</div></div>
  <div class="field full"><label>Copy de la publicació</label><textarea name="caption" placeholder="Text que acompanyarà la publicació...">${esc(p.caption)}</textarea></div>
- <div class="field full" id="reel-copy-field" style="${p.type==='Reel'?'':'display:none'}"><label>Copy ampliat del Reel · text perquè la clienta el prepari</label><textarea name="reelCopy" rows="8" placeholder="Guió ampliat, textos que apareixen en pantalla, instruccions de preparació, materials o accions necessàries...">${esc(p.reelCopy||'')}</textarea><div class="hint">Aquest text apareixerà automàticament a la pantalla Reels del preview de la clienta.</div></div>
+ <div class="field full" id="reel-copy-field" style="${p.type==='Reel'?'':'display:none'}"><label>Copy ampliat del Reel · text perquè la clienta el prepari</label><textarea class="reel-copy-editor" name="reelCopy" rows="16" placeholder="Guió ampliat, textos que apareixen en pantalla, instruccions de preparació, materials o accions necessàries...">${esc(p.reelCopy||'')}</textarea><div class="hint">Aquest text apareixerà automàticament a la pantalla Reels del preview de la clienta.</div></div>
  <div class="field full"><label>Notes internes / guió / instruccions</label><textarea name="notes" placeholder="Idees, pla de rodatge, material pendent, observacions...">${esc(p.notes)}</textarea></div>
  <div class="field full"><label>Hashtags</label><input name="hashtags" value="${esc(p.hashtags)}" placeholder="#lamerca #fashion"></div>
  ${feedback?'<div class="field full"><label>Resposta de la clienta</label><div class="editor-feedback">'+clientFeedbackBadge(p.id)+'</div></div>':''}
@@ -1361,6 +1358,12 @@ function clientImageFilename(post,index,src){
  try{const ext=new URL(src,location.href).pathname.split('.').pop().toLowerCase();if(['png','jpg','jpeg','webp','gif','avif'].includes(ext))extension=ext.replace('jpeg','jpg')}catch(e){}
  return base+'-'+(index+1)+'.'+extension;
 }
+function clientSelectedPostImage(post){
+ const images=(post.images&&post.images.length?post.images:[post.image]).filter(Boolean);
+ if(!images.length)return {src:'',filename:''};
+ const index=post.type==='Carrusel'&&images.length>1?Math.max(0,Math.min(clientCarouselIndex,images.length-1)):0;
+ return {src:images[index],filename:clientImageFilename(post,index,images[index])};
+}
 function publicCarouselMarkup(post){
  const images=(post.images&&post.images.length?post.images:[post.image]).filter(Boolean);
  if(!images.length)return '<div class="public-feed-no-image">'+clientText('Publicació sense imatge','Publicación sin imagen')+'</div>';
@@ -1376,13 +1379,17 @@ function publicCarouselMarkup(post){
 function renderClientCarousel(post){
  const media=document.getElementById('public-detail-media');
  if(media)media.innerHTML=publicCarouselMarkup(post);
+ const selected=clientSelectedPostImage(post),panelDownload=document.getElementById('public-detail-download');
+ if(panelDownload&&selected.src){
+  panelDownload.dataset.imageSrc=selected.src;panelDownload.dataset.imageFilename=selected.filename;
+ }
 }
 function publicFeedTileMarkup(post){
  const images=(post.images&&post.images.length?post.images:[post.image]).filter(Boolean);
  const cover=images[0]||'';
  const format=post.type==='Reel'?'REEL':post.type==='Carrusel'?'CARRUSEL':'POST';
  const schedule=post.publishDate?publicationDateInfo(post.publishDate):null;
- const dateLabel=schedule?(schedule.exact||schedule.label):clientText('Data pendent','Fecha pendiente');
+ const dateLabel=schedule?schedule.label:clientText('Data pendent','Fecha pendiente');
  const dateBadge='<span class="public-grid-date"><strong>'+esc(dateLabel)+'</strong>'+(post.publishTime?'<small>'+esc(post.publishTime)+'</small>':'')+'</span>';
  const download=cover?'<button type="button" class="public-grid-download" data-client-download-image data-image-src="'+esc(cover)+'" data-image-filename="'+esc(clientImageFilename(post,0,cover))+'" aria-label="'+clientText('Descarregar imatge','Descargar imagen')+'" title="'+clientText('Descarregar imatge','Descargar imagen')+'">↓</button>':'';
  return '<div class="public-grid-card"><button type="button" class="public-grid-tile" data-client-post-id="'+esc(post.id)+'" aria-label="'+esc(post.title||clientText('Obrir publicació','Abrir publicación'))+'">'+
@@ -1394,11 +1401,13 @@ function publicFeedTileMarkup(post){
 function clientPostDetailMarkup(post){
  const dateInfo=publicationDateInfo(post.publishDate);
  const schedule=post.publishDate
-  ?'<div class="public-detail-schedule"><strong>'+esc(dateInfo.exact||dateInfo.label)+'</strong>'+(post.publishTime?'<span class="public-detail-time">'+esc(post.publishTime)+'</span>':'')+'</div>'
+  ?'<div class="public-detail-schedule"><strong>'+esc(dateInfo.label)+'</strong>'+(post.publishTime?'<span class="public-detail-time">'+esc(post.publishTime)+'</span>':'')+'</div>'
   :'<div class="public-detail-schedule"><strong>'+clientText('Data pendent','Fecha pendiente')+'</strong></div>';
  const format=post.type==='Reel'?'REEL':post.type==='Carrusel'?'CARRUSEL':'POST';
  const series=post.type==='Reel'&&post.category?' · '+esc(post.category):'';
- return '<div class="public-detail-layout"><div class="public-detail-media" id="public-detail-media">'+publicCarouselMarkup(post)+'</div><div class="public-detail-copy"><div class="public-detail-topline"><span class="public-detail-type">'+format+series+'</span><span class="public-feed-format">'+esc(clientStatusLabel(post.status))+'</span></div>'+schedule+'<h2 class="public-detail-content-title">'+esc(post.title||clientText('Sense títol','Sin título'))+'</h2>'+(post.caption?'<p class="public-detail-caption">'+esc(post.caption)+'</p>':'')+(post.hashtags?'<p class="public-detail-hashtags">'+esc(post.hashtags)+'</p>':'')+clientFeedbackMarkup(post)+'</div></div>';
+ const selected=clientSelectedPostImage(post);
+ const panelDownload=selected.src?'<button type="button" class="public-detail-download" id="public-detail-download" data-client-download-image data-image-src="'+esc(selected.src)+'" data-image-filename="'+esc(selected.filename)+'">'+clientText('Descarregar imatge','Descargar imagen')+'</button>':'';
+ return '<div class="public-detail-layout"><div class="public-detail-media" id="public-detail-media">'+publicCarouselMarkup(post)+'</div><div class="public-detail-copy"><div class="public-detail-topline"><span class="public-detail-type">'+format+series+'</span><span class="public-feed-format">'+esc(clientStatusLabel(post.status))+'</span></div>'+schedule+'<h2 class="public-detail-content-title">'+esc(post.title||clientText('Sense títol','Sin título'))+'</h2>'+panelDownload+(post.caption?'<p class="public-detail-caption">'+esc(post.caption)+'</p>':'')+(post.hashtags?'<p class="public-detail-hashtags">'+esc(post.hashtags)+'</p>':'')+clientFeedbackMarkup(post)+'</div></div>';
 }
 function openClientPost(id){
  const post=(clientProposal?.posts||[]).find(p=>p.id===id);if(!post)return;
@@ -1479,12 +1488,13 @@ function renderPublicProposal(){
  const shell=document.getElementById('client-shell'),posts=clientProposal.posts||[];
  const updated=clientProposal.updatedAt?new Date(clientProposal.updatedAt).toLocaleDateString(currentLanguage==='es'?'es-ES':'ca-ES'):'';
  const cards=posts.map(publicFeedTileMarkup).join('');
- const reels=posts.filter(post=>post.type==='Reel'&&String(post.reelCopy||'').trim());
+ const reels=posts.filter(post=>post.type==='Reel');
  const reelCards=reels.map(post=>{
   const date=post.publishDate?publicationDateInfo(post.publishDate):null;
-  const dateLabel=date?(date.exact||date.label):clientText('Data pendent','Fecha pendiente');
+  const dateLabel=date?date.label:clientText('Data pendent','Fecha pendiente');
   const series=post.category?'<span class="public-meta">'+esc(post.category)+'</span>':'';
-  return '<article class="public-reel-card"><div class="public-reel-card-head"><span class="public-reel-label">REEL</span>'+series+'<span class="public-reel-date">'+esc(dateLabel)+(post.publishTime?' · '+esc(post.publishTime):'')+'</span></div><h2>'+esc(post.title||clientText('Sense títol','Sin título'))+'</h2><div class="public-reel-copy">'+esc(post.reelCopy)+'</div><div class="public-reel-actions"><button type="button" class="btn light small" data-copy-reel-id="'+esc(post.id)+'">'+clientText('Copiar text','Copiar texto')+'</button></div></article>';
+  const reelCopy=String(post.reelCopy||'').trim();
+  return '<article class="public-reel-card"><div class="public-reel-card-head"><span class="public-reel-label">REEL</span>'+series+'<span class="public-reel-date">'+esc(dateLabel)+(post.publishTime?' · '+esc(post.publishTime):'')+'</span></div><h2>'+esc(post.title||clientText('Sense títol','Sin título'))+'</h2><div class="public-reel-copy '+(reelCopy?'':'is-empty')+'">'+(reelCopy?esc(reelCopy):clientText('Text pendent de preparar des de l’editor.','Texto pendiente de preparar desde el editor.'))+'</div>'+(reelCopy?'<div class="public-reel-actions"><button type="button" class="btn light small" data-copy-reel-id="'+esc(post.id)+'">'+clientText('Copiar text','Copiar texto')+'</button></div>':'')+'</article>';
  }).join('');
  const reelsView=reelCards||'<p class="public-reels-empty">'+clientText('Encara no hi ha textos de Reels preparats. Quan afegim el copy ampliat des de l’editor, apareixerà aquí automàticament.','Todavía no hay textos de Reels preparados. Cuando añadamos el copy ampliado desde el editor, aparecerá aquí automáticamente.')+'</p>';
  let title=clientProposal.title||clientText('Proposta de contingut','Propuesta de contenido');
@@ -1584,3 +1594,27 @@ const mediaDropzone=document.querySelector('.media-upload-note');if(mediaDropzon
 .studio-logo-public{width:160px;height:auto}
 @media(max-width:850px){.studio-logo-header{width:126px}}
 @media(max-width:480px){.studio-logo-public{width:142px}.studio-logo-auth{width:164px}}
+
+
+/* Client post modal: keep media contained and post information readable */
+.public-detail-layout{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);min-height:0;max-height:calc(92vh - 2px);overflow:hidden}
+.public-detail-media{min-width:0;min-height:0;max-height:calc(92vh - 2px);overflow:auto;align-content:center;grid-template-columns:minmax(0,1fr)}
+.public-carousel,.public-carousel-single{min-width:0;width:100%}
+.public-carousel-stage,.public-carousel-single{min-height:0;max-height:62vh}
+.public-carousel-stage img,.public-carousel-single img{width:100%;height:auto;max-height:62vh;aspect-ratio:auto;object-fit:contain}
+.public-detail-copy{min-width:0;max-height:calc(92vh - 2px);overflow-y:auto;overscroll-behavior:contain}
+.public-detail-download{display:inline-flex;align-items:center;justify-content:center;margin:0 0 12px;padding:9px 12px;border:1px solid #d8d5cc;border-radius:6px;background:#fff;color:#4f4c44;font-size:11px;cursor:pointer}
+.public-detail-download:hover{background:#f0eee8}
+.reel-copy-editor{min-height:320px;line-height:1.6}
+.public-reel-copy.is-empty{min-height:140px;display:flex;align-items:center;padding:18px;border:1px dashed #dedbd2;border-radius:7px;background:#faf9f6;color:#9a978e;font-style:italic}
+@media(max-width:760px){
+ .public-detail-layout{grid-template-columns:minmax(0,1fr);max-height:calc(94vh - 16px);overflow-y:auto}
+ .public-detail-media{max-height:32vh;min-height:0;overflow:hidden;padding:8px;display:block}
+ .public-carousel-stage,.public-carousel-single{min-height:0;max-height:29vh}
+ .public-carousel-stage img,.public-carousel-single img{width:100%;height:auto;max-height:29vh;aspect-ratio:auto;object-fit:contain}
+ .public-carousel-controls{gap:10px;margin-top:5px}
+ .public-detail-copy{max-height:none;overflow:visible;padding:16px 18px 22px}
+ .public-detail-content-title{font-size:23px;margin:6px 0 10px}
+ .public-detail-copy .public-response{margin-top:14px;padding-top:12px}
+ .public-detail-copy .public-response textarea{min-height:76px}
+}
