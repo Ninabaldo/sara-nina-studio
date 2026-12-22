@@ -331,6 +331,7 @@ const SUPABASE_URL="https://juchtytiqkrgqqwzuyld.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_-cMQtKo25FGi5Pp-coe38A_vBWuwHAH";
 const EDITOR_EMAILS=["holaninabaldo@gmail.com","hello.sarasoldevila@gmail.com"];
 let supabaseClient=null,currentUser=null,remoteReady=false,remoteChannel=null,remoteFeedbackChannel=null;
+let authHandlingUserId=null,authHandlingPromise=null;
 let clientFeedback=[],clientProposal=null,clientShareToken=null,clientOpenPostId=null;
 const MEDIA_BUCKET="studio-media";
 let mediaItems=[],mediaPickerSelection=new Set(),mediaUploadPending=Promise.resolve();
@@ -632,29 +633,105 @@ async function loadCloudWorkspace(){
 }
 async function onAuthenticated(user){
  const email=(user.email||'').toLowerCase();
- if(!EDITOR_EMAILS.includes(email)){await supabaseClient.auth.signOut();showAuth('Aquest correu no té permisos d’edició.');return}
- currentUser=user;document.getElementById('authscreen').style.display='none';document.getElementById('app-shell').style.display='block';document.getElementById('signed-email').textContent=email;
- try{await loadCloudWorkspace()}catch(err){console.error(err);remoteReady=false;setCloudStatus('Error de sincronització');toast('No s’ha pogut connectar amb el núvol: '+(err.message||'comprova Supabase'))}
+ if(!EDITOR_EMAILS.includes(email)){
+  await supabaseClient.auth.signOut();
+  showAuth('Aquest correu no té permisos d’edició.');
+  return;
+ }
+ if(currentUser?.id===user.id&&remoteReady){
+  document.getElementById('authscreen').style.display='none';
+  document.getElementById('app-shell').style.display='block';
+  document.getElementById('signed-email').textContent=email;
+  return;
+ }
+ if(authHandlingUserId===user.id&&authHandlingPromise)return authHandlingPromise;
+ authHandlingUserId=user.id;
+ authHandlingPromise=(async()=>{
+  currentUser=user;
+  document.getElementById('authscreen').style.display='none';
+  document.getElementById('app-shell').style.display='block';
+  document.getElementById('signed-email').textContent=email;
+  try{
+   await loadCloudWorkspace();
+  }catch(err){
+   console.error(err);
+   remoteReady=false;
+   setCloudStatus('Error de sincronització');
+   toast('No s’ha pogut connectar amb el núvol: '+(err.message||'comprova Supabase'));
+  }
+ })();
+ try{await authHandlingPromise}
+ finally{authHandlingUserId=null;authHandlingPromise=null}
 }
 async function initCloud(){
  const clientToken=new URLSearchParams(window.location.search).get('client');
  if(clientToken){await initClientView(clientToken);return}
  await restoreState();
- if(!window.supabase?.createClient){showAuth('No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.');return}
- supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const {data:{session}}=await supabaseClient.auth.getSession();
- if(session)await onAuthenticated(session.user);else showAuth();
- supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session)onAuthenticated(session.user);else{remoteReady=false;currentUser=null;showAuth()}});
+ if(!window.supabase?.createClient){
+  showAuth('No s’ha pogut carregar el servei de connexió. Comprova la connexió a internet i torna-ho a provar.');
+  return;
+ }
+ // Keep each browser signed in using Supabase's persistent local storage.
+ // No password is stored by the application.
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+  auth:{
+   persistSession:true,
+   autoRefreshToken:true,
+   detectSessionInUrl:true,
+   storage:window.localStorage
+  }
+ });
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(session){
+   void onAuthenticated(session.user);
+  }else if(event==='SIGNED_OUT'){
+   remoteReady=false;
+   currentUser=null;
+   authHandlingUserId=null;
+   authHandlingPromise=null;
+   showAuth();
+  }
+ });
+ const {data,error}=await supabaseClient.auth.getSession();
+ if(error){
+  console.error('No s’ha pogut recuperar la sessió desada:',error);
+  showAuth('No s’ha pogut recuperar la sessió desada. Torna a iniciar sessió.');
+ }else if(data.session){
+  await onAuthenticated(data.session.user);
+ }else{
+  showAuth();
+ }
  document.getElementById('authform').addEventListener('submit',async e=>{
-  e.preventDefault();const email=document.getElementById('auth-email').value.trim().toLowerCase(),password=document.getElementById('auth-password').value;
-  if(!EDITOR_EMAILS.includes(email)){document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';return}
-  const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)document.getElementById('autherror').textContent=error.message;
+  e.preventDefault();
+  const email=document.getElementById('auth-email').value.trim().toLowerCase();
+  const password=document.getElementById('auth-password').value;
+  if(!EDITOR_EMAILS.includes(email)){
+   document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';
+   return;
+  }
+  const submitButton=document.querySelector('#authform button[type="submit"]');
+  const originalLabel=submitButton.textContent;
+  submitButton.disabled=true;
+  submitButton.textContent='Connectant…';
+  document.getElementById('autherror').textContent='';
+  const {error:signInError}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(signInError)document.getElementById('autherror').textContent=signInError.message;
+  submitButton.disabled=false;
+  submitButton.textContent=originalLabel;
  });
  document.getElementById('signup-btn').addEventListener('click',async()=>{
-  const email=document.getElementById('auth-email').value.trim().toLowerCase(),password=document.getElementById('auth-password').value;
-  if(!EDITOR_EMAILS.includes(email)){document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';return}
-  if(password.length<6){document.getElementById('autherror').textContent='La contrasenya ha de tenir almenys 6 caràcters.';return}
-  const {error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});document.getElementById('autherror').textContent=error?error.message:'Compte creat. Revisa el correu i obre l’enllaç de confirmació. Tornaràs a aquesta aplicació.';
+  const email=document.getElementById('auth-email').value.trim().toLowerCase();
+  const password=document.getElementById('auth-password').value;
+  if(!EDITOR_EMAILS.includes(email)){
+   document.getElementById('autherror').textContent='Aquest correu no està autoritzat.';
+   return;
+  }
+  if(password.length<6){
+   document.getElementById('autherror').textContent='La contrasenya ha de tenir almenys 6 caràcters.';
+   return;
+  }
+  const {error:signUpError}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
+  document.getElementById('autherror').textContent=signUpError?signUpError.message:'Compte creat. Revisa el correu i obre l’enllaç de confirmació. Tornaràs a aquesta aplicació.';
  });
 }
 function save(){
