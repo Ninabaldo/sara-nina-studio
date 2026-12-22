@@ -300,14 +300,124 @@
 .kanban-help{font-size:11px;color:#888;margin:-12px 0 18px}
 @media(max-width:620px){.kanban-board{min-height:320px;gap:9px}.kanban-column{flex-basis:260px}.kanban-add-list{flex-basis:230px}}
 
+
+
+/* Client preview refinements: carousel, inline downloads and Reel preparation */
+.public-grid-card{position:relative;min-width:0;aspect-ratio:1/1}
+.public-grid-card .public-grid-tile{height:100%}
+.public-grid-download{position:absolute;right:8px;bottom:8px;z-index:3;width:30px;height:30px;display:grid;place-items:center;border:1px solid #ffffff99;border-radius:50%;background:#252521df;color:#fff;font-size:17px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0002}
+.public-grid-download:hover,.public-carousel-download:hover{background:#49483f}
+.public-carousel{display:grid;gap:12px;width:100%;align-content:start}
+.public-carousel-stage,.public-carousel-single{position:relative;display:grid;place-items:center;min-height:300px;background:#e7e4dc;border-radius:8px;overflow:hidden}
+.public-carousel-stage img,.public-carousel-single img{display:block;width:100%;max-height:590px;aspect-ratio:1/1;object-fit:contain}
+.public-carousel-count{position:absolute;top:10px;left:10px;padding:5px 8px;border-radius:20px;background:#282722d9;color:#fff;font-size:10px}
+.public-carousel-download{position:absolute;right:10px;bottom:10px;padding:8px 11px;border:0;border-radius:6px;background:#282722df;color:#fff;font-size:10px;cursor:pointer}
+.public-carousel-controls{display:flex;align-items:center;justify-content:center;gap:16px}
+.public-carousel-arrow{width:32px;height:32px;border:1px solid #d8d4ca;border-radius:50%;background:#fff;color:#36352f;font-size:22px;line-height:1;cursor:pointer}
+.public-carousel-arrow:disabled{opacity:.3;cursor:default}
+.public-carousel-dots{display:flex;align-items:center;gap:7px}
+.public-carousel-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#c9c5ba;cursor:pointer}
+.public-carousel-dot.active{background:#48463e;transform:scale(1.25)}
+.public-detail-type{display:inline-flex;align-items:center;padding:7px 10px;border-radius:5px;background:#282823;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em}
+.public-reels-view{max-width:820px;margin:0 auto}
+.public-reels-heading{padding:10px 0 18px;border-bottom:1px solid #e8e5dd;margin-bottom:16px}
+.public-reels-heading h2{font:25px Georgia,serif;font-weight:400;margin:0 0 7px}
+.public-reels-heading p{font-size:12px;color:#777;line-height:1.55;margin:0 0 10px}
+.public-reels-heading>span{font-size:10px;color:#9a927f;letter-spacing:.08em;text-transform:uppercase}
+.public-reels-list{display:grid;gap:13px}
+.public-reel-card{background:#fff;border:1px solid #e8e5dd;border-radius:9px;padding:20px 22px;box-shadow:0 2px 8px #302b2008}
+.public-reel-card-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.public-reel-label{padding:5px 8px;border-radius:4px;background:#282823;color:#fff;font-size:9px;font-weight:700;letter-spacing:.1em}
+.public-reel-date{margin-left:auto;font-size:10px;color:#969187}
+.public-reel-card h2{font:22px/1.2 Georgia,serif;font-weight:400;margin:0 0 13px}
+.public-reel-copy{font-size:13px;line-height:1.7;color:#56544d;white-space:pre-wrap;border-top:1px solid #eeece6;padding-top:14px}
+.public-reel-actions{display:flex;justify-content:flex-end;margin-top:14px}
+.public-reels-empty{padding:24px;background:#f7f6f2;border:1px dashed #dedbd2;border-radius:8px;color:#858177;font-size:12px;line-height:1.6}
+@media(max-width:760px){.public-carousel-stage,.public-carousel-single{min-height:220px}.public-reel-card{padding:16px}.public-reel-card h2{font-size:20px}}
+
+
+/* SN Studio brand mark */
+.studio-logo{display:block;object-fit:contain;flex:0 0 auto;max-width:100%}
+.studio-logo-header{width:138px;height:auto}
+.studio-logo-auth{width:180px;height:auto;margin:0 0 24px}
+.studio-logo-public{width:160px;height:auto}
+@media(max-width:850px){.studio-logo-header{width:126px}}
+@media(max-width:480px){.studio-logo-public{width:142px}.studio-logo-auth{width:164px}}
+
+
+/* Client post modal: keep media contained and post information readable */
+.public-detail-layout{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);min-height:0;max-height:calc(92vh - 2px);overflow:hidden}
+.public-detail-media{min-width:0;min-height:0;max-height:calc(92vh - 2px);overflow:auto;align-content:center;grid-template-columns:minmax(0,1fr)}
+.public-carousel,.public-carousel-single{min-width:0;width:100%}
+.public-carousel-stage,.public-carousel-single{min-height:0;max-height:62vh}
+.public-carousel-stage img,.public-carousel-single img{width:100%;height:auto;max-height:62vh;aspect-ratio:auto;object-fit:contain}
+.public-detail-copy{min-width:0;max-height:calc(92vh - 2px);overflow-y:auto;overscroll-behavior:contain}
+.public-detail-download{display:inline-flex;align-items:center;justify-content:center;margin:0 0 12px;padding:9px 12px;border:1px solid #d8d5cc;border-radius:6px;background:#fff;color:#4f4c44;font-size:11px;cursor:pointer}
+.public-detail-download:hover{background:#f0eee8}
+.reel-copy-editor{min-height:320px;line-height:1.6}
+.public-reel-copy.is-empty{min-height:140px;display:flex;align-items:center;padding:18px;border:1px dashed #dedbd2;border-radius:7px;background:#faf9f6;color:#9a978e;font-style:italic}
+@media(max-width:760px){
+ .public-detail-layout{grid-template-columns:minmax(0,1fr);max-height:calc(94vh - 16px);overflow-y:auto}
+ .public-detail-media{max-height:32vh;min-height:0;overflow:hidden;padding:8px;display:block}
+ .public-carousel-stage,.public-carousel-single{min-height:0;max-height:29vh}
+ .public-carousel-stage img,.public-carousel-single img{width:100%;height:auto;max-height:29vh;aspect-ratio:auto;object-fit:contain}
+ .public-carousel-controls{gap:10px;margin-top:5px}
+ .public-detail-copy{max-height:none;overflow:visible;padding:16px 18px 22px}
+ .public-detail-content-title{font-size:23px;margin:6px 0 10px}
+ .public-detail-copy .public-response{margin-top:14px;padding-top:12px}
+ .public-detail-copy .public-response textarea{min-height:76px}
+}
+
+/* Client preview: image click downloads; post details give the text room. */
+.public-grid-image-button{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.public-grid-image-button img{display:block;width:100%;height:100%;object-fit:cover}
+.public-grid-format,.public-grid-stack,.public-grid-date,.public-grid-overlay{z-index:1}
+.public-grid-overlay{pointer-events:auto;cursor:pointer}
+.public-post-dialog{width:min(920px,100%)}
+.public-detail-layout{grid-template-columns:minmax(0,.78fr) minmax(360px,1.22fr);min-height:0;max-height:90vh}
+.public-detail-media{display:flex;align-items:center;justify-content:center;overflow:hidden;padding:18px}
+.public-carousel,.public-carousel-single{width:100%;min-width:0}
+.public-carousel-stage,.public-carousel-single{min-height:0;max-height:44vh}
+.public-carousel-image-button{display:block;width:100%;max-height:44vh;padding:0;border:0;border-radius:6px;background:transparent;cursor:pointer;overflow:hidden}
+.public-carousel-image-button img{display:block;width:100%;height:auto;max-height:44vh;aspect-ratio:auto;object-fit:contain}
+.public-detail-copy{max-height:90vh;padding:30px 28px 26px;overflow-y:auto}
+.public-detail-content-title{font-size:27px}
+@media(max-width:760px){
+ .public-detail-layout{grid-template-columns:minmax(0,1fr);max-height:94vh;overflow-y:auto}
+ .public-detail-media{max-height:29vh;min-height:0;padding:8px;overflow:hidden}
+ .public-carousel-stage,.public-carousel-single{max-height:27vh}
+ .public-carousel-image-button,.public-carousel-image-button img{max-height:27vh}
+ .public-detail-copy{max-height:none;padding:16px 18px 22px;overflow:visible}
+}
+
+
+/* Icon-button spacing: center arrows and add breathing room */
+.planner-nav,.public-carousel-arrow{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:38px;min-height:38px;padding:6px;line-height:1;flex:0 0 auto}
+.galleryitem button.btn.small{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:38px;padding:6px 12px;line-height:1}
+
+/* Gallery filename editing */
+.media-card-name.is-editing{white-space:normal;overflow:visible;text-overflow:clip}
+.media-card-rename-form{display:grid;gap:6px;margin-top:8px}.media-card-rename-form label{font-size:9px;color:#777}.media-card-rename-row{display:flex;align-items:center;gap:5px}.media-card-rename-row input{min-width:0;width:100%;border:1px solid #dedbd2;border-radius:5px;padding:7px 8px;font:inherit;font-size:11px}.media-card-rename-extension{font-size:10px;color:#777}.media-card-rename-actions{display:flex;gap:6px}.media-card-rename-actions button{border:1px solid #dedbd2;background:#fff;border-radius:5px;padding:6px 8px;color:#555;font-size:10px}
+
+/* Client feed: open the post first; downloads live inside the detail. */
+.public-grid-tile{cursor:pointer}
+.public-carousel-image-button{position:relative}
+.public-image-download-hint{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:6px;background:#282722df;color:#fff;font-size:10px;line-height:1}
+
+/* Header dropdown spacing */
+.top .project-switcher select,.top .language-select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23292923%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:13px;cursor:pointer}
+.top .language-select{min-width:70px}
+
+/* Client Reel detail uses the reviewed preparation copy. */
+.public-detail-reel-instructions{margin:12px 0}.public-detail-reel-label{font-size:9px;letter-spacing:.13em;color:#9a927f;font-weight:650}
 </style></head>
 <body>
 <div id="client-shell" class="public-shell" style="display:none"></div>
-<div class="authscreen" id="authscreen" style="display:flex"><div class="authcard"><div class="auth-language"><select class="language-select" id="auth-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select></div><img class="studio-logo studio-logo-auth" src="/sn-studio-logo.svg" alt="SN Studio" width="180" height="81" fetchpriority="high"><h1>Espai de treball privat</h1><p>Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.</p><form id="authform"><label>Correu electrònic</label><input id="auth-email" type="email" autocomplete="username" required><label>Contrasenya</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="btn" type="submit">Iniciar sessió</button></form><button class="btn light" id="signup-btn" type="button" style="width:100%;margin-top:9px">Crear compte amb aquest correu</button><button class="textbtn" id="password-reset-btn" type="button" style="display:block;margin:12px auto 0">He oblidat la contrasenya</button><div class="autherror" id="autherror" role="status" aria-live="polite"></div><div class="hint">Accés restringit als dos comptes autoritzats.</div></div></div>
+<div class="authscreen" id="authscreen" style="display:flex"><div class="authcard"><div class="auth-language"><select class="language-select" id="auth-language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select></div><img class="studio-logo studio-logo-auth" src="./sn-studio-logo.png" alt="SN Studio" width="180" height="81" fetchpriority="high"><h1>Espai de treball privat</h1><p>Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.</p><form id="authform"><label>Correu electrònic</label><input id="auth-email" type="email" autocomplete="username" required><label>Contrasenya</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="btn" type="submit">Iniciar sessió</button></form><button class="btn light" id="signup-btn" type="button" style="width:100%;margin-top:9px">Crear compte amb aquest correu</button><button class="textbtn" id="password-reset-btn" type="button" style="display:block;margin:12px auto 0">He oblidat la contrasenya</button><div class="autherror" id="autherror" role="status" aria-live="polite"></div><div class="hint">Accés restringit als dos comptes autoritzats.</div></div></div>
 <div class="shell" id="app-shell" style="display:none">
-<header class="top"><img class="studio-logo studio-logo-header" src="/sn-studio-logo.svg" alt="SN Studio" width="138" height="62" fetchpriority="high"><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
+<header class="top"><img class="studio-logo studio-logo-header" src="./sn-studio-logo.png" alt="SN Studio" width="138" height="62" fetchpriority="high"><div class="topright"><div class="project-switcher"><select id="project-select" aria-label="Selecciona una marca" onchange="switchProject(this.value)"></select><button class="btn light small" type="button" onclick="createProject()">＋ Marca</button></div><select class="language-select" id="language-select" aria-label="Idioma" onchange="setLanguage(this.value)"><option value="ca">CAT</option><option value="es">ES</option></select><span class="cloudstatus" id="cloudstatus">Connectant…</span><span class="sub" id="signed-email"></span><button class="signout" onclick="signOut()">Sortir</button></div></header>
 <div class="layout"><aside><p class="workspace">WORKSPACE · MARQUES</p><nav class="nav">
-<button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="board"><span class="ico">▦</span> Tauler</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Galeria</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
+<button data-view="board"><span class="ico">▦</span> Tauler</button><button data-view="posts" class="active"><span class="ico">▤</span> Posts</button><button data-view="feed"><span class="ico">▥</span> Feed</button><button data-view="media"><span class="ico">▧</span> Galeria</button><button data-view="share"><span class="ico">↗</span> Compartir</button>
 </nav><div class="sidefoot">SARA &amp; NINA STUDIO · CREATIVE SPACE<br>Primera versió local</div></aside>
 <main class="main">
 <section id="view-posts"><div class="heading"><div><div class="eyebrow">01 / Content library</div><h1>Publicacions</h1><div class="sub">Desenvolupeu cada idea en una publicació completa.</div></div><button class="btn" onclick="openPost()">＋ Nova publicació</button></div>
@@ -316,7 +426,7 @@
 <div id="posts-calendar-view" class="hidden"><div class="planner-toolbar"><div class="planner-period"><h2 id="planner-period-label">Calendari</h2><button type="button" class="btn light small" onclick="goPlannerToday()">Avui</button></div><div class="planner-controls"><div class="planner-mode-switch"><button type="button" id="planner-month-button" class="active" onclick="setPlannerMode('month')">Mes</button><button type="button" id="planner-week-button" onclick="setPlannerMode('week')">Setmana</button></div><button type="button" class="planner-nav" aria-label="Anterior" onclick="shiftPlanner(-1)">‹</button><button type="button" class="planner-nav" aria-label="Següent" onclick="shiftPlanner(1)">›</button></div></div><div id="planner-calendar" class="planner-calendar"></div><div id="planner-unscheduled" class="planner-unscheduled"></div></div>
 </section>
 <section id="view-board" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Private workspace</div><h1>Tauler de l’equip</h1><div class="sub">Un espai privat per organitzar idees, tasques i continguts de l’equip.</div></div><button class="btn" type="button" onclick="openBoardColumn()">＋ Afegir llista</button></div><p class="kanban-help">Arrossega les targetes entre llistes i canvia l’ordre. Pots afegir llistes i canviar-ne el nom en qualsevol moment.</p><div id="kanban-board" class="kanban-board"></div></section>
-<section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>El nostre feed</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
+<section id="view-feed" class="hidden"><div class="heading"><div><div class="eyebrow">02 / Instagram preview</div><h1>Feed IG</h1><div class="sub">Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.</div></div><button class="btn light" onclick="showView('posts')">Veure publicacions</button></div><div class="toolbar"><span class="sub">PREVISUALITZACIÓ · GRAELLA 3 COLUMNES</span><span class="sub" id="feedcount"></span></div><p class="feed-help">Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.</p><div class="feed" id="feed"></div></section>
 <section id="view-media" class="hidden">
 <div class="heading"><div><div class="eyebrow">03 / Shared image library</div><h1>Galeria</h1><div class="sub">Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.</div></div><div><label class="btn" for="media-upload-input">＋ Pujar imatges</label><input id="media-upload-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden onchange="uploadMediaFromPage(this)"></div></div>
 <div class="media-toolbar"><div><strong id="media-count">0 imatges</strong><span class="sub" id="media-brand-label"></span></div><input id="media-search" type="search" placeholder="Cercar per nom…" oninput="renderMediaGrid()"></div>
@@ -340,7 +450,7 @@ const LANGUAGE_KEY='sara_nina_studio_language';
 const CA_ES={
 'Idioma':'Idioma','Espai de treball privat':'Espacio de trabajo privado','Inicia sessió amb el teu correu autoritzat per accedir al calendari compartit.':'Inicia sesión con tu correo autorizado para acceder al calendario compartido.','Correu electrònic':'Correo electrónico','Contrasenya':'Contraseña','Iniciar sessió':'Iniciar sesión','Crear compte amb aquest correu':'Crear cuenta con este correo','Accés restringit als dos comptes autoritzats.':'Acceso restringido a las dos cuentas autorizadas.',
 '＋ Marca':'＋ Marca','Connectant…':'Conectando…','Sortir':'Salir','WORKSPACE · MARQUES':'ESPACIO DE TRABAJO · MARCAS','Primera versió local':'Primera versión local','Compartir proposta':'Compartir propuesta','Crea un enllaç privat de revisió per a la clienta.':'Crea un enlace privado de revisión para la clienta.',
-'Publicacions':'Publicaciones','Desenvolupeu cada idea en una publicació completa.':'Desarrollad cada idea en una publicación completa.','＋ Nova publicació':'＋ Nueva publicación','DATA':'FECHA','DIA':'DÍA','HORA':'HORA','FORMAT':'FORMATO','PUBLICACIÓ':'PUBLICACIÓN','IMATGE':'IMAGEN','TEXT':'TEXTO','ESTAT':'ESTADO','ACCIONS':'ACCIONES','El nostre feed':'Nuestro feed','Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.':'Arrastra las publicaciones para ordenar la cuadrícula. Este orden también se refleja en Posts.','Veure publicacions':'Ver publicaciones','PREVISUALITZACIÓ · GRAELLA 3 COLUMNES':'VISTA PREVIA · CUADRÍCULA DE 3 COLUMNAS','Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.':'Arrastra una imagen y suéltala en la posición que quieras. El orden se guarda y también se aplica a la lista de Posts.','Encara no hi ha publicacions. Crea la primera amb «Nova publicació».':'Todavía no hay publicaciones. Crea la primera con «Nueva publicación».','Sense imatge':'Sin imagen','Sense títol':'Sin título','Sense text':'Sin texto','Eliminar':'Eliminar','Eliminar publicació':'Eliminar publicación',
+'Publicacions':'Publicaciones','Desenvolupeu cada idea en una publicació completa.':'Desarrollad cada idea en una publicación completa.','＋ Nova publicació':'＋ Nueva publicación','DATA':'FECHA','DIA':'DÍA','HORA':'HORA','FORMAT':'FORMATO','PUBLICACIÓ':'PUBLICACIÓN','IMATGE':'IMAGEN','TEXT':'TEXTO','ESTAT':'ESTADO','ACCIONS':'ACCIONES','Feed IG':'Feed IG','Arrossega les publicacions per ordenar la graella. Aquest ordre també es reflecteix a Posts.':'Arrastra las publicaciones para ordenar la cuadrícula. Este orden también se refleja en Posts.','Veure publicacions':'Ver publicaciones','PREVISUALITZACIÓ · GRAELLA 3 COLUMNES':'VISTA PREVIA · CUADRÍCULA DE 3 COLUMNAS','Arrossega una imatge i deixa-la a la posició que vulguis. L’ordre es desa i s’aplica també a la llista de Posts.':'Arrastra una imagen y suéltala en la posición que quieras. El orden se guarda y también se aplica a la lista de Posts.','Encara no hi ha publicacions. Crea la primera amb «Nova publicació».':'Todavía no hay publicaciones. Crea la primera con «Nueva publicación».','Sense imatge':'Sin imagen','Sense títol':'Sin título','Sense text':'Sin texto','Eliminar':'Eliminar','Eliminar publicació':'Eliminar publicación',
 'Biblioteca compartida d’imatges. Pugeu-les una vegada i reutilitzeu-les a qualsevol publicació.':'Biblioteca compartida de imágenes. Súbelas una vez y reutilízalas en cualquier publicación.','＋ Pujar imatges':'＋ Subir imágenes','Cercar per nom…':'Buscar por nombre…','Arrossega imatges aquí o selecciona-les des del teu ordinador':'Arrastra imágenes aquí o selecciónalas desde tu ordenador','JPG, PNG, WEBP, GIF o AVIF · Màxim 25 MB per imatge. Els fitxers es comparteixen amb l’altra editora.':'JPG, PNG, WEBP, GIF o AVIF · Máximo 25 MB por imagen. Los archivos se comparten con la otra editora.','Seleccionar fitxers':'Seleccionar archivos','Descarregar':'Descargar','Encara no hi ha imatges a la biblioteca d’aquesta marca. Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.':'Todavía no hay imágenes en la biblioteca de esta marca. Sube las primeras desde tu ordenador o añádelas desde una publicación.','No hi ha cap imatge amb aquest nom.':'No hay imágenes con ese nombre.','Carregant imatges…':'Cargando imágenes…',
 'Proposta visual amb validació':'Propuesta visual con validación','La clienta podrà consultar el feed i la llista completa de publicacions. A cada publicació podrà marcar OK, demanar modificacions o afegir una nota. Les respostes apareixeran aquí al vostre espai.':'La clienta podrá consultar el feed y la lista completa de publicaciones. En cada publicación podrá marcar OK, solicitar modificaciones o añadir una nota. Las respuestas aparecerán aquí en vuestro espacio.','Nom de la proposta':'Nombre de la propuesta','Missatge de presentació':'Mensaje de presentación','Hem preparat aquesta selecció d’idees i continguts per al perfil d’Instagram. Podeu revisar les publicacions al feed visual o consultar-ne totes les dades a la llista.':'Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis revisar las publicaciones en el feed visual o consultar todos sus datos en la lista.','↗ Crear / actualitzar enllaç':'↗ Crear / actualizar enlace','ENLLAÇ PER ENVIAR A LA CLIENTA':'ENLACE PARA ENVIAR A LA CLIENTA','Copiar':'Copiar','Obrir':'Abrir','El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s’esborren en actualitzar la proposta.':'El mismo enlace se mantiene al actualizar el contenido. Las respuestas de la clienta no se borran al actualizar la propuesta.','01 · Preparar':'01 · Preparar','Reviseu les publicacions i l’ordre del feed.':'Revisad las publicaciones y el orden del feed.','02 · Compartir':'02 · Compartir','Genereu l’enllaç privat de revisió.':'Generad el enlace privado de revisión.','03 · Validar':'03 · Validar','La clienta respon a cada publicació.':'La clienta responde a cada publicación.',
 'Nova nota':'Nueva nota','Editar nota':'Editar nota','Títol de la idea':'Título de la idea','Categoria':'Categoría','Notes i desenvolupament':'Notas y desarrollo','Escriviu aquí totes les idees, referències, guió, observacions...':'Escribe aquí todas las ideas, referencias, guion, observaciones...','Autora':'Autora','Imatge de referència':'Imagen de referencia','Cancel·lar':'Cancelar','Guardar nota':'Guardar nota','Nota guardada':'Nota guardada','Eliminar aquesta nota?':'¿Eliminar esta nota?','Nota eliminada':'Nota eliminada','Idea convertida en publicació':'Idea convertida en publicación',
@@ -395,6 +505,7 @@ function translateTextNode(node){
    ['Marca creada: ','Marca creada: ']
   ];
   for(const [from,to] of specials){if(trimmed.startsWith(from)){next=to+trimmed.slice(from.length);break}}
+  if(next===undefined){const prefix=Object.keys(map).filter(key=>key.endsWith(' ')&&trimmed.startsWith(key)).sort((a,b)=>b.length-a.length)[0];if(prefix)next=map[prefix]+trimmed.slice(prefix.length)}
  }
  if(next!==undefined){
   const parent=node.parentElement;
@@ -426,10 +537,29 @@ Object.assign(CA_ES,{
  'Totes les publicacions tenen una data assignada.':'Todas las publicaciones tienen una fecha asignada.',
  'No hi ha publicacions programades.':'No hay publicaciones programadas.'
 });
+Object.assign(CA_ES,{
+ "01 / Content library":"01 / Biblioteca de contenido",
+ "02 / Instagram preview":"02 / Vista previa de Instagram",
+ "02 / Private workspace":"02 / Espacio de trabajo privado",
+ "03 / Client approval":"03 / Aprobación de clientes",
+ "03 / Shared image library":"03 / Biblioteca compartida de imágenes",
+ "SARA & NINA STUDIO · CREATIVE SPACE":"SARA & NINA STUDIO · ESPACIO CREATIVO",
+ "0 imatges":"0 imágenes","Feed":"Feed","Posts":"Publicaciones","Post":"Publicación","notes":"notas",
+ "imatge":"imagen","imatges":"imágenes","imatges pujades correctament.":"imágenes subidas correctamente.",
+ "imatge pujada correctament.":"imagen subida correctamente.","imatges afegides a la publicació.":"imágenes añadidas a la publicación.",
+ "El mateix enllaç es manté quan actualitzeu el contingut. Les respostes de la clienta no s'esborren en actualitzar la proposta.":"El mismo enlace se mantiene al actualizar el contenido. Las respuestas de la clienta no se borran al actualizar la propuesta.",
+ "Hem preparat aquesta selecció d'idees i continguts per al perfil d'Instagram. Podeu obrir cada publicació clicant sobre la imatge per consultar-ne els detalls i deixar comentaris.":"Hemos preparado esta selección de ideas y contenidos para el perfil de Instagram. Podéis abrir cada publicación haciendo clic en la imagen para consultar sus detalles y dejar comentarios.",
+ "Pujant ":"Subiendo ","Format no admès: ":"Formato no admitido: "," supera el límit de 25 MB.":" supera el límite de 25 MB.",
+ "Cercar per nom…":"Buscar por nombre…","＋ Afegir llista":"＋ Añadir lista"
+});
+Object.assign(ES_CA,Object.fromEntries(Object.entries(CA_ES).map(([ca,es])=>[es,ca])));
 function setLanguage(language){
  currentLanguage=language==='es'?'es':'ca';
  localStorage.setItem(LANGUAGE_KEY,currentLanguage);
  document.documentElement.lang=currentLanguage;
+ const shareTitle=document.getElementById('sharetitle');
+ if(shareTitle){const caPrefix='Proposta de contingut · ',esPrefix='Propuesta de contenido · ';if(shareTitle.value.startsWith(caPrefix)||shareTitle.value.startsWith(esPrefix)){const suffix=shareTitle.value.slice(shareTitle.value.indexOf('·')+1).trim();shareTitle.value=(currentLanguage==='es'?esPrefix:caPrefix)+suffix}}
+ const shareIntro=document.getElementById('shareintro');if(shareIntro){const translated=currentLanguage==='es'?CA_ES[shareIntro.value]:ES_CA[shareIntro.value];if(translated!==undefined)shareIntro.value=translated}
  if(clientProposal&&document.getElementById('client-shell')?.style.display==='block'){
   const openId=clientOpenPostId;renderPublicProposal();if(openId)openClientPost(openId);
  }else{
@@ -518,6 +648,10 @@ async function syncPublishedClientProposals(){
    image:p.image||'',images:p.images|| (p.image?[p.image]:[])
   }));
   posts=await uploadEmbeddedImages(posts,new Map(),projectId);
+  const {data:mediaRows,error:mediaError}=await supabaseClient.from('studio_media_library').select('storage_path,file_name').eq('project_id',projectId);
+  if(mediaError)throw mediaError;
+  const namesByUrl=new Map((mediaRows||[]).map(item=>[mediaPublicUrl(item.storage_path),item.file_name]));
+  posts=posts.map(post=>({...post,imageNames:(post.images|| (post.image?[post.image]:[])).map(src=>namesByUrl.get(src)||'')}));
   const proposal={shareToken:token,title:meta.title||('Proposta de contingut · '+(project?.name||'')),
    intro:meta.intro||'Hem preparat aquesta selecció de continguts perquè la pugueu revisar.',
    projectName:project?.name||'',updatedAt:new Date().toISOString(),posts,feedback:existing?.data?.feedback||[]};
@@ -777,12 +911,12 @@ function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style
 function showView(v){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='board')renderTaskBoard();if(v==='share')renderShareLink();if(v==='media')loadMediaLibrary().catch(err=>{console.error(err);toast('No s’ha pogut carregar la galeria.')})}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 function render(){renderProjectControls();renderPosts();renderFeed();renderCalendar();renderTaskBoard()}
-function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' notes';let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
+function renderBoard(){let items=activeNotes().filter(n=>currentFilter==='all'||n.tag===currentFilter);document.getElementById('boardcount').textContent=items.length+' '+clientText('notes','notas');let el=document.getElementById('board');el.innerHTML=items.map(n=>`<article class="note" draggable="true" data-id="${n.id}" onclick="openNote('${n.id}')"><div class="tag">${esc(n.tag||'Altres')} · ${esc(n.author||'Equip')}</div><h3>${esc(n.title||'Sense títol')}</h3><p>${esc(n.text||'')}</p>${n.image?`<img src="${n.image}" alt="">`:''}<div class="note-actions"><button class="textbtn" onclick="event.stopPropagation();convertNote('${n.id}')">Convertir en post ↗</button><button class="textbtn" onclick="event.stopPropagation();deleteNote('${n.id}')">Eliminar</button></div></article>`).join('')+`<button class="addtile" onclick="openNote()">＋ Afegir una idea</button>`;
 el.querySelectorAll('.note').forEach(card=>{card.addEventListener('dragstart',()=>dragId=card.dataset.id);card.addEventListener('dragover',e=>e.preventDefault());card.addEventListener('drop',e=>{e.preventDefault();let target=card.dataset.id;let a=state.notes.findIndex(x=>x.id===dragId),b=state.notes.findIndex(x=>x.id===target);if(a>-1&&b>-1){let [it]=state.notes.splice(a,1);state.notes.splice(b,0,it);save()}})})}
 function mediaPublicUrl(path){return supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl}
 function safeMediaFileName(name){return (String(name||'imatge').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/-+/g,'-').slice(-100)||'imatge')}
 function prettyFileSize(bytes){const n=Number(bytes)||0;if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(0)+' KB';return (n/(1024*1024)).toFixed(1)+' MB'}
-function prettyMediaDate(value){if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString('ca-ES')}
+function prettyMediaDate(value){if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString(currentLanguage==='es'?'es-ES':'ca-ES')}
 async function registerMediaObject(path,fileName,mimeType,fileSize,projectId=state.activeProjectId){
  const {data,error}=await supabaseClient.from('studio_media_library').insert({project_id:projectId,storage_path:path,file_name:fileName,mime_type:mimeType||'image/jpeg',file_size:fileSize||0,uploaded_by:currentUser?.id||''}).select().single();
  if(error)throw error;return {...data,url:mediaPublicUrl(path)};
@@ -797,25 +931,50 @@ async function loadMediaLibrary(){
 function mediaIsUsed(item){const match=src=>String(src||'').includes(item.storage_path);return state.posts.some(p=>match(p.image)||(p.images||[]).some(match))||state.notes.some(n=>match(n.image))}
 function renderMediaGrid(){
  const el=document.getElementById('media-gallery');if(!el)return;const search=(document.getElementById('media-search')?.value||'').trim().toLowerCase();
- const filtered=mediaItems.filter(item=>!search||String(item.file_name||'').toLowerCase().includes(search));const count=document.getElementById('media-count');if(count)count.textContent=mediaItems.length+' '+(mediaItems.length===1?'imatge':'imatges');
+ const filtered=mediaItems.filter(item=>!search||String(item.file_name||'').toLowerCase().includes(search));const count=document.getElementById('media-count');if(count)count.textContent=mediaItems.length+' '+(mediaItems.length===1?clientText('imatge','imagen'):clientText('imatges','imágenes'));
  if(!filtered.length){el.innerHTML='<div class="media-empty">'+(search?'No hi ha cap imatge amb aquest nom.':'Encara no hi ha imatges a la galeria. Puja les primeres des de l’ordinador o afegeix-les des d’una publicació.')+'</div>';return}
- el.innerHTML=filtered.map(item=>{const used=mediaIsUsed(item);return '<article class="media-card"><img class="media-card-image" src="'+esc(item.url)+'" alt="'+esc(item.file_name)+'" loading="lazy"><div class="media-card-info"><div class="media-card-name" title="'+esc(item.file_name)+'">'+esc(item.file_name)+'</div><div class="media-card-meta">'+prettyFileSize(item.file_size)+' · '+prettyMediaDate(item.created_at)+'</div><div class="media-card-actions"><button type="button" data-download="'+esc(item.id)+'">Descarregar</button><button type="button" class="danger" data-delete="'+esc(item.id)+'" '+(used?'disabled':'')+'>Eliminar</button></div></div></article>'}).join('');
- el.querySelectorAll('[data-download]').forEach(button=>button.addEventListener('click',()=>downloadMedia(button.dataset.download)));el.querySelectorAll('[data-delete]').forEach(button=>button.addEventListener('click',()=>deleteMedia(button.dataset.delete)));
+ el.innerHTML=filtered.map(item=>{const used=mediaIsUsed(item);return '<article class="media-card" data-media-id="'+esc(item.id)+'"><img class="media-card-image" src="'+esc(item.url)+'" alt="'+esc(item.file_name)+'" loading="lazy"><div class="media-card-info"><div class="media-card-name" title="'+esc(item.file_name)+'">'+esc(item.file_name)+'</div><div class="media-card-meta">'+prettyFileSize(item.file_size)+' · '+prettyMediaDate(item.created_at)+'</div><div class="media-card-actions"><button type="button" data-edit-name="'+esc(item.id)+'">'+clientText('Canviar nom','Cambiar nombre')+'</button><button type="button" data-download="'+esc(item.id)+'">Descarregar</button><button type="button" class="danger" data-delete="'+esc(item.id)+'" '+(used?'disabled':'')+'>Eliminar</button></div></div></article>'}).join('');
+ el.querySelectorAll('[data-edit-name]').forEach(button=>button.addEventListener('click',()=>startMediaRename(button.dataset.editName)));
+ el.querySelectorAll('[data-download]').forEach(button=>button.addEventListener('click',()=>downloadMedia(button.dataset.download)));
+ el.querySelectorAll('[data-delete]').forEach(button=>button.addEventListener('click',()=>deleteMedia(button.dataset.delete)));
+}
+function startMediaRename(id){
+ const item=mediaItems.find(media=>media.id===id);if(!item)return;
+ const card=[...document.querySelectorAll('.media-card')].find(element=>element.dataset.mediaId===id);const label=card?.querySelector('.media-card-name');if(!label)return;
+ const extensionMatch=String(item.file_name||'').match(/(\.[^.]+)$/),extension=extensionMatch?extensionMatch[1]:'';
+ const base=extension?item.file_name.slice(0,-extension.length):item.file_name;
+ label.classList.add('is-editing');label.innerHTML='<form class="media-card-rename-form"><label>'+clientText('Nom per descarregar','Nombre para descargar')+'</label><div class="media-card-rename-row"><input type="text" maxlength="90" value="'+esc(base)+'" aria-label="'+clientText('Nom de la imatge','Nombre de la imagen')+'">'+(extension?'<span class="media-card-rename-extension">'+esc(extension)+'</span>':'')+'</div><div class="media-card-rename-actions"><button type="submit">'+clientText('Desar','Guardar')+'</button><button type="button" data-cancel-rename>'+clientText('Cancel·lar','Cancelar')+'</button></div></form>';
+ const form=label.querySelector('form'),input=form.querySelector('input');form.addEventListener('submit',event=>{event.preventDefault();saveMediaRename(id,input.value,extension,form)});form.querySelector('[data-cancel-rename]').addEventListener('click',()=>renderMediaGrid());input.focus();input.select();
+}
+async function saveMediaRename(id,value,extension,form){
+ const item=mediaItems.find(media=>media.id===id);if(!item)return;
+ const raw=String(value||'').trim().replace(/\.(?:jpe?g|png|webp|gif|avif)$/i,'');if(!raw){form.querySelector('input')?.focus();return}
+ const base=safeMediaFileName(raw).replace(/^-+|-+$/g,'');if(!base){toast(clientText('Escriu un nom vàlid.','Escribe un nombre válido.'));return}
+ const fileName=safeMediaFileName(base+extension),submit=form.querySelector('[type="submit"]');submit.disabled=true;
+ try{
+  const {data,error}=await supabaseClient.from('studio_media_library').update({file_name:fileName}).eq('id',id).select('id').maybeSingle();
+  if(error)throw error;if(!data)throw new Error(clientText('No s’ha pogut desar el nom. Revisa els permisos de la galeria.','No se pudo guardar el nombre. Revisa los permisos de la galería.'));
+  item.file_name=fileName;renderMediaGrid();
+  if(state.clientShareTokens?.[item.project_id]){
+   try{await syncPublishedClientProposals();toast(clientText('Nom desat i preview de la clienta actualitzat.','Nombre guardado y vista previa de la clienta actualizada.'))}
+   catch(error){console.error(error);toast(clientText('Nom desat. No s’ha pogut actualitzar el preview compartit.','Nombre guardado. No se pudo actualizar la vista previa compartida.'))}
+  }else toast(clientText('Nom de la imatge desat.','Nombre de la imagen guardado.'));
+ }catch(error){console.error(error);toast(error.message||clientText('No s’ha pogut canviar el nom.','No se pudo cambiar el nombre.'));submit.disabled=false}
 }
 async function uploadMediaFiles(files,{silent=false}={}){
  if(!supabaseClient||!currentUser||!remoteReady)throw new Error('Cal iniciar sessió per pujar imatges.');const chosen=[...files];if(!chosen.length)return [];
  const status=document.getElementById('media-upload-status'),uploaded=[];
- for(let i=0;i<chosen.length;i++){const file=chosen[i];if(!['image/jpeg','image/png','image/webp','image/gif','image/avif'].includes(file.type))throw new Error('Format no admès: '+file.name);if(file.size>25*1024*1024)throw new Error(file.name+' supera el límit de 25 MB.');const fileName=safeMediaFileName(file.name),path=state.activeProjectId+'/'+Date.now()+'-'+uid()+'-'+fileName;if(status&&!silent)status.textContent='Pujant '+(i+1)+' de '+chosen.length+': '+file.name;const {error:uploadError}=await supabaseClient.storage.from(MEDIA_BUCKET).upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});if(uploadError)throw uploadError;try{uploaded.push(await registerMediaObject(path,fileName,file.type,file.size,state.activeProjectId))}catch(err){await supabaseClient.storage.from(MEDIA_BUCKET).remove([path]);throw err}}
- if(!silent){if(status)status.textContent=uploaded.length+' imatge(s) pujades correctament.';toast(uploaded.length+' imatge(s) pujades correctament.')}if(!document.getElementById('view-media')?.classList.contains('hidden')){mediaItems=[...uploaded,...mediaItems.filter(old=>!uploaded.some(item=>item.id===old.id))];renderMediaGrid()}return uploaded;
+ for(let i=0;i<chosen.length;i++){const file=chosen[i];if(!['image/jpeg','image/png','image/webp','image/gif','image/avif'].includes(file.type))throw new Error(clientText('Format no admès: ','Formato no admitido: ')+file.name);if(file.size>25*1024*1024)throw new Error(file.name+clientText(' supera el límit de 25 MB.',' supera el límite de 25 MB.'));const fileName=safeMediaFileName(file.name),path=state.activeProjectId+'/'+Date.now()+'-'+uid()+'-'+fileName;if(status&&!silent)status.textContent=clientText('Pujant ','Subiendo ')+(i+1)+' '+clientText('de','de')+' '+chosen.length+': '+file.name;const {error:uploadError}=await supabaseClient.storage.from(MEDIA_BUCKET).upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});if(uploadError)throw uploadError;try{uploaded.push(await registerMediaObject(path,fileName,file.type,file.size,state.activeProjectId))}catch(err){await supabaseClient.storage.from(MEDIA_BUCKET).remove([path]);throw err}}
+ if(!silent){if(status)status.textContent=uploaded.length+' '+(uploaded.length===1?clientText('imatge pujada correctament.','imagen subida correctamente.'):clientText('imatges pujades correctament.','imágenes subidas correctamente.'));toast(uploaded.length+' '+(uploaded.length===1?clientText('imatge pujada correctament.','imagen subida correctamente.'):clientText('imatges pujades correctament.','imágenes subidas correctamente.')))}if(!document.getElementById('view-media')?.classList.contains('hidden')){mediaItems=[...uploaded,...mediaItems.filter(old=>!uploaded.some(item=>item.id===old.id))];renderMediaGrid()}return uploaded;
 }
 async function uploadMediaFromPage(input){try{await uploadMediaFiles(input.files);input.value=''}catch(err){console.error(err);const status=document.getElementById('media-upload-status');if(status)status.textContent=err.message||'No s’ha pogut pujar el fitxer.';toast(err.message||'No s’ha pogut pujar el fitxer.')}}
 async function downloadMedia(id){const item=mediaItems.find(x=>x.id===id);if(!item)return;try{const {data,error}=await supabaseClient.storage.from(MEDIA_BUCKET).download(item.storage_path);if(error)throw error;const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=item.file_name||'imatge';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(err){console.error(err);toast('No s’ha pogut descarregar aquesta imatge.')}}
-async function deleteMedia(id){const item=mediaItems.find(x=>x.id===id);if(!item)return;if(mediaIsUsed(item)){toast('No es pot eliminar: aquesta imatge està utilitzada en una publicació o nota.');return}if(!confirm('Eliminar definitivament «'+item.file_name+'» de la galeria?'))return;try{const {error:removeError}=await supabaseClient.storage.from(MEDIA_BUCKET).remove([item.storage_path]);if(removeError)throw removeError;const {error:deleteError}=await supabaseClient.from('studio_media_library').delete().eq('id',id);if(deleteError)throw deleteError;mediaItems=mediaItems.filter(x=>x.id!==id);renderMediaGrid();toast('Imatge eliminada de la galeria.')}catch(err){console.error(err);toast(err.message||'No s’ha pogut eliminar la imatge.')}}
+async function deleteMedia(id){const item=mediaItems.find(x=>x.id===id);if(!item)return;if(mediaIsUsed(item)){toast('No es pot eliminar: aquesta imatge està utilitzada en una publicació o nota.');return}if(!confirm(clientText('Eliminar definitivament «'+item.file_name+'» de la galeria?','¿Eliminar definitivamente «'+item.file_name+'» de la galería?')))return;try{const {error:removeError}=await supabaseClient.storage.from(MEDIA_BUCKET).remove([item.storage_path]);if(removeError)throw removeError;const {error:deleteError}=await supabaseClient.from('studio_media_library').delete().eq('id',id);if(deleteError)throw deleteError;mediaItems=mediaItems.filter(x=>x.id!==id);renderMediaGrid();toast('Imatge eliminada de la galeria.')}catch(err){console.error(err);toast(err.message||'No s’ha pogut eliminar la imatge.')}}
 async function openMediaPicker(){mediaPickerSelection=new Set();document.getElementById('media-picker-back').classList.add('show');await refreshMediaPicker()}
-async function refreshMediaPicker(){const grid=document.getElementById('media-picker-grid');if(!grid)return;const subtitle=document.getElementById('media-picker-subtitle');if(subtitle)subtitle.textContent='Biblioteca de '+activeProject().name+' · Pots seleccionar diverses imatges.';try{await loadMediaLibrary();renderMediaPicker()}catch(err){console.error(err);grid.innerHTML='<div class="media-picker-empty">No s’ha pogut carregar la galeria.</div>'}}
+async function refreshMediaPicker(){const grid=document.getElementById('media-picker-grid');if(!grid)return;const subtitle=document.getElementById('media-picker-subtitle');if(subtitle)subtitle.textContent=clientText('Biblioteca de ','Biblioteca de ')+activeProject().name+' · '+clientText('Pots seleccionar diverses imatges.','Puedes seleccionar varias imágenes.');try{await loadMediaLibrary();renderMediaPicker()}catch(err){console.error(err);grid.innerHTML='<div class="media-picker-empty">No s’ha pogut carregar la galeria.</div>'}}
 function renderMediaPicker(){const grid=document.getElementById('media-picker-grid');if(!grid)return;if(!mediaItems.length){grid.innerHTML='<div class="media-picker-empty">La galeria està buida. Tanca aquesta finestra i puja imatges a la galeria.</div>';return}grid.innerHTML=mediaItems.map(item=>'<button type="button" class="media-picker-card '+(mediaPickerSelection.has(item.id)?'selected':'')+'" data-media-id="'+esc(item.id)+'"><img src="'+esc(item.url)+'" alt="'+esc(item.file_name)+'"><span>'+esc(item.file_name)+(mediaPickerSelection.has(item.id)?' · Seleccionada':'')+'</span></button>').join('');grid.querySelectorAll('[data-media-id]').forEach(button=>button.addEventListener('click',()=>toggleMediaPickerItem(button.dataset.mediaId)))}
 function toggleMediaPickerItem(id){if(mediaPickerSelection.has(id))mediaPickerSelection.delete(id);else mediaPickerSelection.add(id);renderMediaPicker()}
-function applyMediaSelection(){const chosen=mediaItems.filter(item=>mediaPickerSelection.has(item.id)).map(item=>item.url);window.pendingGallery=[...(window.pendingGallery||[])];for(const url of chosen)if(!window.pendingGallery.includes(url))window.pendingGallery.push(url);drawGallery();closeMediaPicker();if(chosen.length)toast(chosen.length+' imatge(s) afegida(es) a la publicació.')}
+function applyMediaSelection(){const chosen=mediaItems.filter(item=>mediaPickerSelection.has(item.id)).map(item=>item.url);window.pendingGallery=[...(window.pendingGallery||[])];for(const url of chosen)if(!window.pendingGallery.includes(url))window.pendingGallery.push(url);drawGallery();closeMediaPicker();if(chosen.length)toast(chosen.length+' '+(chosen.length===1?clientText('imatge afegida a la publicació.','imagen añadida a la publicación.'):clientText('imatges afegides a la publicació.','imágenes añadidas a la publicación.')))}
 function closeMediaPicker(){const el=document.getElementById('media-picker-back');if(el)el.classList.remove('show');mediaPickerSelection.clear()}
 
 function formatIcon(type){return type==='Reel'?'▶':type==='Carrusel'?'▧':'▣'}
@@ -1109,8 +1268,8 @@ async function deleteBoardCard(id){
 
 function renderFeed(){
  const el=document.getElementById('feed'),posts=activePosts().filter(p=>!p.archived);
- document.getElementById('feedcount').textContent=posts.length+' publicacions · '+activeProject().name;
- el.innerHTML=posts.length?posts.map(p=>`<div class="feeditem" draggable="true" data-id="${p.id}" onclick="openPost('${p.id}')">${coverOf(p)?`<img src="${coverOf(p)}">`:`<div class="empty">Sense imatge</div>`}<span class="formatmark" title="${esc(p.type)}">${formatIcon(p.type)} ${p.type==='Carrusel'?'Carrusel':p.type==='Reel'?'Reel':'Post'}</span><div class="overlay">${esc(p.title||'Sense títol')} · ${esc(p.status||'Idea')} ${clientFeedbackBadge(p.id)}</div></div>`).join(''):'<div class="emptyfeed">Encara no hi ha publicacions.</div>';
+ document.getElementById('feedcount').textContent=posts.length+' '+clientText('publicacions','publicaciones')+' · '+activeProject().name;
+ el.innerHTML=posts.length?posts.map(p=>`<div class="feeditem" draggable="true" data-id="${p.id}" onclick="openPost('${p.id}')">${coverOf(p)?`<img src="${coverOf(p)}">`:`<div class="empty">Sense imatge</div>`}<span class="formatmark" title="${esc(p.type)}">${formatIcon(p.type)} ${p.type==='Carrusel'?clientText('Carrusel','Carrusel'):p.type==='Reel'?clientText('Reel','Reel'):clientText('Post','Publicación')}</span><div class="overlay">${esc(p.title||'Sense títol')} · ${esc(p.status||'Idea')} ${clientFeedbackBadge(p.id)}</div></div>`).join(''):'<div class="emptyfeed">Encara no hi ha publicacions.</div>';
  let dragged=null;
  el.querySelectorAll('.feeditem').forEach(card=>{
   card.addEventListener('dragstart',e=>{dragged=card.dataset.id;dragId=dragged;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragged)});
@@ -1169,7 +1328,7 @@ function openPost(id){
  </div>
  <div class="modalactions"><button type="button" class="btn light" onclick="${id?`if(confirm('Eliminar publicació?'))deletePost('${p.id}')`:'closeModal()'}">${id?'Eliminar':'Cancel·lar'}</button><button type="button" class="btn" onclick="savePostClick(this)">Guardar publicació</button></div></form>`);
 }
-function previewGallery(input){const files=[...(input.files||[])];if(!files.length)return;const base=[...(window.pendingGallery||[])];mediaUploadPending=uploadMediaFiles(files,{silent:true}).then(uploaded=>{window.pendingGallery=base.concat(uploaded.map(item=>item.url));drawGallery();toast(uploaded.length+' imatge(s) afegida(es) a la publicació i a la galeria.');return uploaded}).catch(err=>{console.error(err);toast(err.message||'No s’han pogut pujar les imatges.');throw err});mediaUploadPending.finally(()=>{input.value=''}).catch(()=>{})}
+function previewGallery(input){const files=[...(input.files||[])];if(!files.length)return;const base=[...(window.pendingGallery||[])];mediaUploadPending=uploadMediaFiles(files,{silent:true}).then(uploaded=>{window.pendingGallery=base.concat(uploaded.map(item=>item.url));drawGallery();toast(uploaded.length+' '+(uploaded.length===1?clientText('imatge afegida a la publicació i a la galeria.','imagen añadida a la publicación y a la galería.'):clientText('imatges afegides a la publicació i a la galeria.','imágenes añadidas a la publicación y a la galería.')));return uploaded}).catch(err=>{console.error(err);toast(err.message||'No s’han pogut pujar les imatges.');throw err});mediaUploadPending.finally(()=>{input.value=''}).catch(()=>{})}
 function drawGallery(){
  let el=document.getElementById('postgallery');if(!el)return;
  el.innerHTML=(window.pendingGallery||[]).map((src,i)=>`<div class="galleryitem"><img src="${src}"><span class="coverflag">${i===0?'Portada':'Imatge '+(i+1)}</span><button type="button" class="btn light small" onclick="moveImage(${i},-1)" ${i===0?'disabled':''}>↑</button><button type="button" class="btn light small" onclick="moveImage(${i},1)" ${i===(window.pendingGallery.length-1)?'disabled':''}>↓</button><button type="button" class="textbtn" onclick="removeImage(${i})">Eliminar</button></div>`).join('');
@@ -1353,6 +1512,8 @@ async function downloadPublicImage(button){
  }finally{button.disabled=false;button.textContent=original}
 }
 function clientImageFilename(post,index,src){
+ const savedName=post.imageNames?.[index];
+ if(savedName)return safeMediaFileName(savedName);
  const base=String(post.title||'imatge').trim().replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'imatge';
  let extension='jpg';
  try{const ext=new URL(src,location.href).pathname.split('.').pop().toLowerCase();if(['png','jpg','jpeg','webp','gif','avif'].includes(ext))extension=ext.replace('jpeg','jpg')}catch(e){}
@@ -1370,11 +1531,10 @@ function publicCarouselMarkup(post){
  const isCarousel=post.type==='Carrusel'&&images.length>1;
  const index=isCarousel?Math.max(0,Math.min(clientCarouselIndex,images.length-1)):0;
  const src=images[index],filename=clientImageFilename(post,index,src);
- const image='<img src="'+esc(src)+'" alt="'+esc(post.title||clientText('Imatge','Imagen'))+'">';
- const download='<button type="button" class="public-carousel-download" data-client-download-image data-image-src="'+esc(src)+'" data-image-filename="'+esc(filename)+'">'+clientText('Descarregar imatge','Descargar imagen')+'</button>';
- if(!isCarousel)return '<div class="public-carousel-single">'+image+download+'</div>';
+ const image='<button type="button" class="public-carousel-image-button" data-client-download-image data-image-src="'+esc(src)+'" data-image-filename="'+esc(filename)+'" aria-label="'+clientText('Descarregar imatge','Descargar imagen')+'"><img src="'+esc(src)+'" alt="'+esc(post.title||clientText('Imatge','Imagen'))+'"><span class="public-image-download-hint">↓ '+clientText('Descarregar','Descargar')+'</span></button>';
+ if(!isCarousel)return '<div class="public-carousel-single">'+image+'</div>';
  const dots=images.map((_,i)=>'<button type="button" class="public-carousel-dot '+(i===index?'active':'')+'" data-client-carousel-index="'+i+'" aria-label="'+clientText('Imatge','Imagen')+' '+(i+1)+'"></button>').join('');
- return '<div class="public-carousel" data-carousel-post="'+esc(post.id)+'"><div class="public-carousel-stage">'+image+download+'<span class="public-carousel-count">'+(index+1)+' / '+images.length+'</span></div><div class="public-carousel-controls"><button type="button" class="public-carousel-arrow" data-client-carousel-step="-1" '+(index===0?'disabled':'')+' aria-label="'+clientText('Imatge anterior','Imagen anterior')+'">‹</button><div class="public-carousel-dots">'+dots+'</div><button type="button" class="public-carousel-arrow" data-client-carousel-step="1" '+(index===images.length-1?'disabled':'')+' aria-label="'+clientText('Imatge següent','Imagen siguiente')+'">›</button></div></div>';
+ return '<div class="public-carousel" data-carousel-post="'+esc(post.id)+'"><div class="public-carousel-stage">'+image+'<span class="public-carousel-count">'+(index+1)+' / '+images.length+'</span></div><div class="public-carousel-controls"><button type="button" class="public-carousel-arrow" data-client-carousel-step="-1" '+(index===0?'disabled':'')+' aria-label="'+clientText('Imatge anterior','Imagen anterior')+'">‹</button><div class="public-carousel-dots">'+dots+'</div><button type="button" class="public-carousel-arrow" data-client-carousel-step="1" '+(index===images.length-1?'disabled':'')+' aria-label="'+clientText('Imatge següent','Imagen siguiente')+'">›</button></div></div>';
 }
 function renderClientCarousel(post){
  const media=document.getElementById('public-detail-media');
@@ -1391,23 +1551,24 @@ function publicFeedTileMarkup(post){
  const schedule=post.publishDate?publicationDateInfo(post.publishDate):null;
  const dateLabel=schedule?schedule.label:clientText('Data pendent','Fecha pendiente');
  const dateBadge='<span class="public-grid-date"><strong>'+esc(dateLabel)+'</strong>'+(post.publishTime?'<small>'+esc(post.publishTime)+'</small>':'')+'</span>';
- const download=cover?'<button type="button" class="public-grid-download" data-client-download-image data-image-src="'+esc(cover)+'" data-image-filename="'+esc(clientImageFilename(post,0,cover))+'" aria-label="'+clientText('Descarregar imatge','Descargar imagen')+'" title="'+clientText('Descarregar imatge','Descargar imagen')+'">↓</button>':'';
- return '<div class="public-grid-card"><button type="button" class="public-grid-tile" data-client-post-id="'+esc(post.id)+'" aria-label="'+esc(post.title||clientText('Obrir publicació','Abrir publicación'))+'">'+
+ return '<div class="public-grid-card" data-client-post-id="'+esc(post.id)+'"><button type="button" class="public-grid-tile" aria-label="'+clientText('Obrir publicació','Abrir publicación')+': '+esc(post.title||clientText('Sense títol','Sin título'))+'">'+
   (cover?'<img src="'+esc(cover)+'" alt="'+esc(post.title||'')+'" loading="lazy">':'<span class="public-grid-placeholder">'+clientText('Sense imatge','Sin imagen')+'</span>')+
-  '<span class="public-grid-format">'+format+'</span>'+
-  (images.length>1?'<span class="public-grid-stack">▧ '+images.length+'</span>':'')+dateBadge+
-  '<span class="public-grid-overlay"><strong>'+esc(post.title||clientText('Sense títol','Sin título'))+'</strong><small>'+esc(clientStatusLabel(post.status))+'</small></span></button>'+download+'</div>';
+  '<span class="public-grid-format">'+format+'</span>'+ (images.length>1?'<span class="public-grid-stack">▧ '+images.length+'</span>':'')+dateBadge+
+  '<span class="public-grid-overlay"><strong>'+esc(post.title||clientText('Sense títol','Sin título'))+'</strong><small>'+esc(clientStatusLabel(post.status))+' · '+clientText('Obrir publicació','Abrir publicación')+'</small></span></button></div>';
 }
 function clientPostDetailMarkup(post){
  const dateInfo=publicationDateInfo(post.publishDate);
  const schedule=post.publishDate
   ?'<div class="public-detail-schedule"><strong>'+esc(dateInfo.label)+'</strong>'+(post.publishTime?'<span class="public-detail-time">'+esc(post.publishTime)+'</span>':'')+'</div>'
   :'<div class="public-detail-schedule"><strong>'+clientText('Data pendent','Fecha pendiente')+'</strong></div>';
- const format=post.type==='Reel'?'REEL':post.type==='Carrusel'?'CARRUSEL':'POST';
- const series=post.type==='Reel'&&post.category?' · '+esc(post.category):'';
- const selected=clientSelectedPostImage(post);
- const panelDownload=selected.src?'<button type="button" class="public-detail-download" id="public-detail-download" data-client-download-image data-image-src="'+esc(selected.src)+'" data-image-filename="'+esc(selected.filename)+'">'+clientText('Descarregar imatge','Descargar imagen')+'</button>':'';
- return '<div class="public-detail-layout"><div class="public-detail-media" id="public-detail-media">'+publicCarouselMarkup(post)+'</div><div class="public-detail-copy"><div class="public-detail-topline"><span class="public-detail-type">'+format+series+'</span><span class="public-feed-format">'+esc(clientStatusLabel(post.status))+'</span></div>'+schedule+'<h2 class="public-detail-content-title">'+esc(post.title||clientText('Sense títol','Sin título'))+'</h2>'+panelDownload+(post.caption?'<p class="public-detail-caption">'+esc(post.caption)+'</p>':'')+(post.hashtags?'<p class="public-detail-hashtags">'+esc(post.hashtags)+'</p>':'')+clientFeedbackMarkup(post)+'</div></div>';
+ const isReel=post.type==='Reel';
+ const format=isReel?'REEL':post.type==='Carrusel'?'CARRUSEL':'POST';
+ const series=isReel&&post.category?' · '+esc(post.category):'';
+ const detailText=isReel?(post.reelCopy||''):(post.caption||'');
+ const detailCopy=detailText?(isReel
+  ?'<div class="public-detail-reel-instructions"><div class="public-detail-reel-label">'+clientText('INSTRUCCIONS DE PREPARACIÓ','INSTRUCCIONES DE PREPARACIÓN')+'</div><p class="public-detail-caption">'+esc(detailText)+'</p></div>'
+  :'<p class="public-detail-caption">'+esc(detailText)+'</p>'):(isReel?'<p class="public-detail-caption">'+clientText('Les instruccions d’aquest Reel encara no estan disponibles.','Las instrucciones de este Reel todavía no están disponibles.')+'</p>':'');
+ return '<div class="public-detail-layout"><div class="public-detail-media" id="public-detail-media">'+publicCarouselMarkup(post)+'</div><div class="public-detail-copy"><div class="public-detail-topline"><span class="public-detail-type">'+format+series+'</span><span class="public-feed-format">'+esc(clientStatusLabel(post.status))+'</span></div>'+schedule+'<h2 class="public-detail-content-title">'+esc(post.title||clientText('Sense títol','Sin título'))+'</h2>'+detailCopy+(post.hashtags?'<p class="public-detail-hashtags">'+esc(post.hashtags)+'</p>':'')+clientFeedbackMarkup(post)+'</div></div>';
 }
 function openClientPost(id){
  const post=(clientProposal?.posts||[]).find(p=>p.id===id);if(!post)return;
@@ -1423,7 +1584,7 @@ function closeClientPost(){
  document.body.style.overflow='';clientOpenPostId=null;
 }
 function bindClientPortalEvents(shell){
- shell.querySelectorAll('[data-client-post-id]').forEach(tile=>tile.addEventListener('click',()=>openClientPost(tile.dataset.clientPostId)));
+ shell.querySelectorAll('.public-grid-card[data-client-post-id]').forEach(card=>card.addEventListener('click',()=>openClientPost(card.dataset.clientPostId)));
  shell.querySelectorAll('[data-client-tab]').forEach(button=>button.addEventListener('click',()=>switchClientTab(button.dataset.clientTab)));
  shell.querySelectorAll('[data-close-client-post]').forEach(button=>button.addEventListener('click',closeClientPost));
  const languageSelect=shell.querySelector('#client-language-select');
@@ -1501,7 +1662,7 @@ function renderPublicProposal(){
  if(title==='Proposta de contingut')title=clientText('Proposta de contingut','Propuesta de contenido');
  else if(title.startsWith('Proposta de contingut · '))title=clientText('Proposta de contingut · ','Propuesta de contenido · ')+title.slice('Proposta de contingut · '.length);
  const intro=clientProposalIntro(clientProposal.intro);
- shell.innerHTML='<header class="public-header"><div class="public-brand-block"><img class="studio-logo studio-logo-public" src="/sn-studio-logo.svg" alt="SN Studio" width="160" height="72" fetchpriority="high"><div class="public-brand-caption">'+clientText('CONTINGUT I ESTRATÈGIA','CONTENIDO Y ESTRATEGIA')+'</div></div><div class="public-header-actions"><div class="public-updated"><span class="public-updated-label">'+clientText('Darrera actualització','Última actualización')+'</span><strong>'+esc(updated||'—')+'</strong></div><label class="public-language-picker"><span>'+clientText('Idioma','Idioma')+'</span><select class="language-select" id="client-language-select" aria-label="'+clientText('Idioma','Idioma')+'"><option value="ca" '+(currentLanguage==='ca'?'selected':'')+'>CAT</option><option value="es" '+(currentLanguage==='es'?'selected':'')+'>ES</option></select></label></div></header><section class="public-hero"><div class="public-hero-kicker">'+clientText('PROPOSTA DE CONTINGUT','PROPUESTA DE CONTENIDO')+' · '+esc(clientProposal.projectName||'')+'</div><h1 class="public-title">'+esc(title)+'</h1><p class="public-intro">'+esc(intro)+'</p></section><nav class="public-tabs"><button class="active" data-client-tab="feed">'+clientText('Feed visual','Feed visual')+'</button><button data-client-tab="reels">'+clientText('Reels','Reels')+'</button></nav><section id="public-feed"><div class="public-feed-toolbar"><h2 class="public-feed-heading">'+clientText('Vista del perfil','Vista del perfil')+'</h2><span class="public-feed-count">'+posts.length+' '+clientText('publicacions','publicaciones')+'</span></div><div class="public-feed-grid">'+(cards||'<p class="public-notfound">'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</div></section><section id="public-reels-view" class="public-reels-view hidden"><div class="public-reels-heading"><h2>'+clientText('Preparació dels Reels','Preparación de los Reels')+'</h2><p>'+clientText('Aquí trobareu els textos ampliats i les indicacions necessàries per preparar cada Reel.','Aquí encontraréis los textos ampliados y las indicaciones necesarias para preparar cada Reel.')+'</p><span>'+reels.length+' '+clientText('Reels preparats','Reels preparados')+'</span></div><div class="public-reels-list">'+reelsView+'</div></section><div id="client-post-modal" class="public-post-modal hidden"><div class="public-post-dialog"><button class="public-post-close" type="button" data-close-client-post aria-label="'+clientText('Tancar','Cerrar')+'">×</button><div id="client-post-detail"></div></div></div><footer class="public-footer">SARA &amp; NINA STUDIO · '+clientText('ESPAI DE REVISIÓ DE CONTINGUTS','ESPACIO DE REVISIÓN DE CONTENIDOS')+'</footer>';
+ shell.innerHTML='<header class="public-header"><div class="public-brand-block"><img class="studio-logo studio-logo-public" src="./sn-studio-logo.png" alt="SN Studio" width="160" height="72" fetchpriority="high"><div class="public-brand-caption">'+clientText('CONTINGUT I ESTRATÈGIA','CONTENIDO Y ESTRATEGIA')+'</div></div><div class="public-header-actions"><div class="public-updated"><span class="public-updated-label">'+clientText('Darrera actualització','Última actualización')+'</span><strong>'+esc(updated||'—')+'</strong></div><label class="public-language-picker"><span>'+clientText('Idioma','Idioma')+'</span><select class="language-select" id="client-language-select" aria-label="'+clientText('Idioma','Idioma')+'"><option value="ca" '+(currentLanguage==='ca'?'selected':'')+'>CAT</option><option value="es" '+(currentLanguage==='es'?'selected':'')+'>ES</option></select></label></div></header><section class="public-hero"><div class="public-hero-kicker">'+clientText('PROPOSTA DE CONTINGUT','PROPUESTA DE CONTENIDO')+' · '+esc(clientProposal.projectName||'')+'</div><h1 class="public-title">'+esc(title)+'</h1><p class="public-intro">'+esc(intro)+'</p></section><nav class="public-tabs"><button class="active" data-client-tab="feed">'+clientText('Feed visual','Feed visual')+'</button><button data-client-tab="reels">'+clientText('Reels','Reels')+'</button></nav><section id="public-feed"><div class="public-feed-toolbar"><h2 class="public-feed-heading">'+clientText('Vista del perfil','Vista del perfil')+'</h2><span class="public-feed-count">'+posts.length+' '+clientText('publicacions','publicaciones')+'</span></div><div class="public-feed-grid">'+(cards||'<p class="public-notfound">'+clientText('Encara no hi ha publicacions en aquesta proposta.','Todavía no hay publicaciones en esta propuesta.')+'</p>')+'</div></section><section id="public-reels-view" class="public-reels-view hidden"><div class="public-reels-heading"><h2>'+clientText('Preparació dels Reels','Preparación de los Reels')+'</h2><p>'+clientText('Aquí trobareu els textos ampliats i les indicacions necessàries per preparar cada Reel.','Aquí encontraréis los textos ampliados y las indicaciones necesarias para preparar cada Reel.')+'</p><span>'+reels.length+' '+clientText('Reels preparats','Reels preparados')+'</span></div><div class="public-reels-list">'+reelsView+'</div></section><div id="client-post-modal" class="public-post-modal hidden"><div class="public-post-dialog"><button class="public-post-close" type="button" data-close-client-post aria-label="'+clientText('Tancar','Cerrar')+'">×</button><div id="client-post-detail"></div></div></div><footer class="public-footer">SARA &amp; NINA STUDIO · '+clientText('ESPAI DE REVISIÓ DE CONTINGUTS','ESPACIO DE REVISIÓN DE CONTENIDOS')+'</footer>';
  bindClientPortalEvents(shell);
 }
 async function submitClientFeedback(postId,decision,button){
@@ -1551,70 +1712,3 @@ try{render()}catch(err){
 try{initLanguage()}catch(err){console.error('Error inicialitzant l’idioma:',err)}
 const mediaDropzone=document.querySelector('.media-upload-note');if(mediaDropzone){mediaDropzone.addEventListener('dragover',e=>{e.preventDefault();mediaDropzone.classList.add('drag-active')});mediaDropzone.addEventListener('dragleave',()=>mediaDropzone.classList.remove('drag-active'));mediaDropzone.addEventListener('drop',async e=>{e.preventDefault();mediaDropzone.classList.remove('drag-active');try{await uploadMediaFiles(e.dataTransfer.files)}catch(err){toast(err.message||'No s’han pogut pujar les imatges.')}})}
 </script></body></html>
-
-
-/* Client preview refinements: carousel, inline downloads and Reel preparation */
-.public-grid-card{position:relative;min-width:0;aspect-ratio:1/1}
-.public-grid-card .public-grid-tile{height:100%}
-.public-grid-download{position:absolute;right:8px;bottom:8px;z-index:3;width:30px;height:30px;display:grid;place-items:center;border:1px solid #ffffff99;border-radius:50%;background:#252521df;color:#fff;font-size:17px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0002}
-.public-grid-download:hover,.public-carousel-download:hover{background:#49483f}
-.public-carousel{display:grid;gap:12px;width:100%;align-content:start}
-.public-carousel-stage,.public-carousel-single{position:relative;display:grid;place-items:center;min-height:300px;background:#e7e4dc;border-radius:8px;overflow:hidden}
-.public-carousel-stage img,.public-carousel-single img{display:block;width:100%;max-height:590px;aspect-ratio:1/1;object-fit:contain}
-.public-carousel-count{position:absolute;top:10px;left:10px;padding:5px 8px;border-radius:20px;background:#282722d9;color:#fff;font-size:10px}
-.public-carousel-download{position:absolute;right:10px;bottom:10px;padding:8px 11px;border:0;border-radius:6px;background:#282722df;color:#fff;font-size:10px;cursor:pointer}
-.public-carousel-controls{display:flex;align-items:center;justify-content:center;gap:16px}
-.public-carousel-arrow{width:32px;height:32px;border:1px solid #d8d4ca;border-radius:50%;background:#fff;color:#36352f;font-size:22px;line-height:1;cursor:pointer}
-.public-carousel-arrow:disabled{opacity:.3;cursor:default}
-.public-carousel-dots{display:flex;align-items:center;gap:7px}
-.public-carousel-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#c9c5ba;cursor:pointer}
-.public-carousel-dot.active{background:#48463e;transform:scale(1.25)}
-.public-detail-type{display:inline-flex;align-items:center;padding:7px 10px;border-radius:5px;background:#282823;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em}
-.public-reels-view{max-width:820px;margin:0 auto}
-.public-reels-heading{padding:10px 0 18px;border-bottom:1px solid #e8e5dd;margin-bottom:16px}
-.public-reels-heading h2{font:25px Georgia,serif;font-weight:400;margin:0 0 7px}
-.public-reels-heading p{font-size:12px;color:#777;line-height:1.55;margin:0 0 10px}
-.public-reels-heading>span{font-size:10px;color:#9a927f;letter-spacing:.08em;text-transform:uppercase}
-.public-reels-list{display:grid;gap:13px}
-.public-reel-card{background:#fff;border:1px solid #e8e5dd;border-radius:9px;padding:20px 22px;box-shadow:0 2px 8px #302b2008}
-.public-reel-card-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
-.public-reel-label{padding:5px 8px;border-radius:4px;background:#282823;color:#fff;font-size:9px;font-weight:700;letter-spacing:.1em}
-.public-reel-date{margin-left:auto;font-size:10px;color:#969187}
-.public-reel-card h2{font:22px/1.2 Georgia,serif;font-weight:400;margin:0 0 13px}
-.public-reel-copy{font-size:13px;line-height:1.7;color:#56544d;white-space:pre-wrap;border-top:1px solid #eeece6;padding-top:14px}
-.public-reel-actions{display:flex;justify-content:flex-end;margin-top:14px}
-.public-reels-empty{padding:24px;background:#f7f6f2;border:1px dashed #dedbd2;border-radius:8px;color:#858177;font-size:12px;line-height:1.6}
-@media(max-width:760px){.public-carousel-stage,.public-carousel-single{min-height:220px}.public-reel-card{padding:16px}.public-reel-card h2{font-size:20px}}
-
-
-/* SN Studio brand mark */
-.studio-logo{display:block;object-fit:contain;flex:0 0 auto;max-width:100%}
-.studio-logo-header{width:138px;height:auto}
-.studio-logo-auth{width:180px;height:auto;margin:0 0 24px}
-.studio-logo-public{width:160px;height:auto}
-@media(max-width:850px){.studio-logo-header{width:126px}}
-@media(max-width:480px){.studio-logo-public{width:142px}.studio-logo-auth{width:164px}}
-
-
-/* Client post modal: keep media contained and post information readable */
-.public-detail-layout{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);min-height:0;max-height:calc(92vh - 2px);overflow:hidden}
-.public-detail-media{min-width:0;min-height:0;max-height:calc(92vh - 2px);overflow:auto;align-content:center;grid-template-columns:minmax(0,1fr)}
-.public-carousel,.public-carousel-single{min-width:0;width:100%}
-.public-carousel-stage,.public-carousel-single{min-height:0;max-height:62vh}
-.public-carousel-stage img,.public-carousel-single img{width:100%;height:auto;max-height:62vh;aspect-ratio:auto;object-fit:contain}
-.public-detail-copy{min-width:0;max-height:calc(92vh - 2px);overflow-y:auto;overscroll-behavior:contain}
-.public-detail-download{display:inline-flex;align-items:center;justify-content:center;margin:0 0 12px;padding:9px 12px;border:1px solid #d8d5cc;border-radius:6px;background:#fff;color:#4f4c44;font-size:11px;cursor:pointer}
-.public-detail-download:hover{background:#f0eee8}
-.reel-copy-editor{min-height:320px;line-height:1.6}
-.public-reel-copy.is-empty{min-height:140px;display:flex;align-items:center;padding:18px;border:1px dashed #dedbd2;border-radius:7px;background:#faf9f6;color:#9a978e;font-style:italic}
-@media(max-width:760px){
- .public-detail-layout{grid-template-columns:minmax(0,1fr);max-height:calc(94vh - 16px);overflow-y:auto}
- .public-detail-media{max-height:32vh;min-height:0;overflow:hidden;padding:8px;display:block}
- .public-carousel-stage,.public-carousel-single{min-height:0;max-height:29vh}
- .public-carousel-stage img,.public-carousel-single img{width:100%;height:auto;max-height:29vh;aspect-ratio:auto;object-fit:contain}
- .public-carousel-controls{gap:10px;margin-top:5px}
- .public-detail-copy{max-height:none;overflow:visible;padding:16px 18px 22px}
- .public-detail-content-title{font-size:23px;margin:6px 0 10px}
- .public-detail-copy .public-response{margin-top:14px;padding-top:12px}
- .public-detail-copy .public-response textarea{min-height:76px}
-}
